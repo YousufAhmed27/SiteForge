@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "name": "PulseStack",
+        "tags": [
+            "Edge",
+            "Pause",
+            "Dark"
+        ],
+        "url": "../library/notifications/pulsestack.txt"
+    },
+    {
+        "id": 2,
+        "name": "Light Mode Accent Toast",
+        "tags": [
+            "Light",
+            "Pill"
+        ],
+        "url": "../library/notifications/light mode accent toast.txt"
+    },
+    {
+        "id": 3,
+        "name": "Cyber Arcade",
+        "tags": [
+            "Gaming",
+            "Neon"
+        ],
+        "url": "../library/notifications/cyber arcade.txt"
+    },
+    {
+        "id": 4,
+        "name": "Private Banking",
+        "tags": [
+            "Bank",
+            "Security"
+        ],
+        "url": "../library/notifications/private banking.txt"
+    },
+    {
+        "id": 5,
+        "name": "Dev Console",
+        "tags": [
+            "Developer",
+            "Console",
+            "Dark"
+        ],
+        "url": "../library/notifications/dev console.txt"
+    },
+    {
+        "id": 6,
+        "name": "3D Accordion & Action Chained Quantum",
+        "tags": [
+            "Holographic",
+            "Accordion"
+        ],
+        "url": "../library/notifications/3d accordion & action chained quantum.txt"
+    }
+]

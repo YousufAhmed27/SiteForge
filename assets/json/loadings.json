@@ -1,0 +1,192 @@
+[
+    {
+        "id": 1,
+        "name": "Basic",
+        "tags": [
+            "Basic",
+            "Simple"
+        ],
+        "url": "../library/loadings/basic.txt"
+    },
+    {
+        "id": 2,
+        "name": "Bounce",
+        "tags": [
+            "Bounce",
+            "Simple"
+        ],
+        "url": "../library/loadings/bounce.txt"
+    },
+    {
+        "id": 3,
+        "name": "Fade",
+        "tags": [
+            "Fade",
+            "Simple"
+        ],
+        "url": "../library/loadings/fade.txt"
+    },
+    {
+        "id": 4,
+        "name": "Wave",
+        "tags": [
+            "Wave",
+            "Simple"
+        ],
+        "url": "../library/loadings/wave.txt"
+    },
+    {
+        "id": 5,
+        "name": "Multi-Direction",
+        "tags": [
+            "Basic",
+            "Simple"
+        ],
+        "url": "../library/loadings/multidirection.txt"
+    },
+    {
+        "id": 6,
+        "name": "Chase",
+        "tags": [
+            "Chase",
+            "Simple"
+        ],
+        "url": "../library/loadings/chase.txt"
+    },
+    {
+        "id": 7,
+        "name": "Dots",
+        "tags": [
+            "Basic",
+            "Simple"
+        ],
+        "url": "../library/loadings/dots.txt"
+    },
+    {
+        "id": 8,
+        "name": "Sibling",
+        "tags": [
+            "Basic",
+            "Simple"
+        ],
+        "url": "../library/loadings/sibling.txt"
+    },
+    {
+        "id": 9,
+        "name": "Split",
+        "tags": [
+            "Basic",
+            "Simple"
+        ],
+        "url": "../library/loadings/split.txt"
+    },
+    {
+        "id": 10,
+        "name": "Waterfall",
+        "tags": [
+            "Waterfall",
+            "Simple"
+        ],
+        "url": "../library/loadings/waterfall.txt"
+    },
+    {
+        "id": 11,
+        "name": "Solar System",
+        "tags": [
+            "Star",
+            "Simple"
+        ],
+        "url": "../library/loadings/star.txt"
+    },
+    {
+        "id": 12,
+        "name": "Capsule",
+        "tags": [
+            "Capsule",
+            "Simple"
+        ],
+        "url": "../library/loadings/capsule.txt"
+    },
+    {
+        "id": 13,
+        "name": "Waterfall Drops",
+        "tags": [
+            "Waterfall",
+            "Simple"
+        ],
+        "url": "../library/loadings/waterfall-c.txt"
+    },
+    {
+        "id": 14,
+        "name": "Quantum Chrono Loader",
+        "tags": [
+            "Star"
+        ],
+        "url": "../library/loadings/quantum chrono loader.txt"
+    },
+    {
+        "id": 15,
+        "name": "Monolith Equilibrium",
+        "tags": [
+            "Seesaw",
+            "Cube",
+            "Light"
+        ],
+        "url": "../library/loadings/monolith equilibrium.txt"
+    },
+    {
+        "id": 16,
+        "name": "Abyssal Medusa",
+        "tags": [
+            "Jellyfish",
+            "Sea"
+        ],
+        "url": "../library/loadings/abyssal medusa.txt"
+    },
+    {
+        "id": 17,
+        "name": "Celestial Astrolabe",
+        "tags": [
+            "Brass",
+            "Sci-Fi",
+            "Octagon"
+        ],
+        "url": "../library/loadings/celestial astrolabe.txt"
+    },
+    {
+        "id": 18,
+        "name": "Terraced Cascade",
+        "tags": [
+            "Waterfall",
+            "Cascade"
+        ],
+        "url": "../library/loadings/terraced cascade.txt"
+    },
+    {
+        "id": 19,
+        "name": "Origami Facet",
+        "tags": [
+            "Triangles",
+            "Origami"
+        ],
+        "url": "../library/loadings/origami facet.txt"
+    },
+    {
+        "id": 20,
+        "name": "Synthwave Spectrum",
+        "tags": [
+            "Neon",
+            "Dark"
+        ],
+        "url": "../library/loadings/synthwave spectrum.txt"
+    },
+    {
+        "id": 21,
+        "name": "Hex Honeycomb",
+        "tags": [
+            "Honeycomb",
+            "Hexagon"
+        ],
+        "url": "../library/loadings/Hex Honeycomb.txt"
+    }
+]

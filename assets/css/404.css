@@ -1,0 +1,194 @@
+/* Main 404 Stage */
+.not-found-stage {
+    flex: 1;
+    background: var(--gradient-hero);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 1.5rem 5rem;
+}
+
+.not-found-inner {
+    max-width: 780px;
+    width: 100%;
+    text-align: center;
+}
+
+.error-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-accent-glow);
+    border: 1px solid var(--border-strong);
+    color: #c7d2fe;
+    font-size: 0.825rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.error-code {
+    font-size: clamp(5rem, 15vw, 8.5rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.75rem;
+    user-select: none;
+}
+
+.not-found-inner h1 {
+    font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+    font-weight: 800;
+    color: var(--text-light);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+}
+
+.not-found-inner>p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 540px;
+    margin: 0 auto 2rem;
+}
+
+/* Action Buttons */
+.action-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+/* Quick Category Finder Card */
+.quick-finder {
+    background-color: var(--bg-surface);
+    color: var(--text-dark);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
+    text-align: left;
+}
+
+.finder-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.finder-header h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.finder-search {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 300px;
+}
+
+.finder-search input {
+    width: 100%;
+    padding: 0.55rem 0.9rem 0.55rem 2.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-light);
+    background-color: #f8fafc;
+    color: var(--text-dark);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.finder-search input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    background-color: #ffffff;
+}
+
+.finder-search svg {
+    position: absolute;
+    left: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--text-dark-muted);
+    pointer-events: none;
+}
+
+.category-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.cat-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: #f8fafc;
+    border: 1px solid var(--border-light);
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.cat-link:hover {
+    border-color: var(--primary);
+    background-color: rgba(99, 102, 241, 0.06);
+    transform: translateY(-1px);
+}
+
+.cat-link svg {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.cat-link.is-hidden {
+    display: none;
+}
+
+.empty-filter-msg {
+    display: none;
+    text-align: center;
+    padding: 1rem 0 0.25rem;
+    font-size: 0.9rem;
+    color: var(--text-dark-muted);
+}
+
+.empty-filter-msg.is-visible {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .category-pills {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .category-pills {
+        grid-template-columns: 1fr;
+    }
+
+    .finder-search {
+        max-width: 100%;
+    }
+}

@@ -1,0 +1,48 @@
+[
+    {
+        "id": 1,
+        "name": "Pagination System Simple",
+        "tags": [
+            "Text",
+            "Light"
+        ],
+        "url": "../library/paginations/pagination system simple.txt"
+    },
+    {
+        "id": 2,
+        "name": "Slate & Amber Sliding",
+        "tags": [
+            "Amber",
+            "Dark"
+        ],
+        "url": "../library/paginations/slate & amber sliding.txt"
+    },
+    {
+        "id": 3,
+        "name": "Midnight Amber Pill",
+        "tags": [
+            "Amber",
+            "Dark"
+        ],
+        "url": "../library/paginations/midnight amber pill.txt"
+    },
+    {
+        "id": 4,
+        "name": "SiteForge Pagination",
+        "tags": [
+            "Dark"
+        ],
+        "url": "../library/paginations/siteforge pagination.txt"
+    },
+    {
+        "id": 5,
+        "name": "Cyber HUD Neon",
+        "tags": [
+            "Cyberpunk",
+            "Neon",
+            "Clip",
+            "Gaming"
+        ],
+        "url": "../library/paginations/cyber hud neon.txt"
+    }
+]

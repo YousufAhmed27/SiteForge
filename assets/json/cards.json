@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "name": "Pro Studio Pricing",
+        "tags": [
+            "Pricing",
+            "Subscription",
+            "Dark"
+        ],
+        "url": "../library/cards/pro studio pricing.txt"
+    },
+    {
+        "id": 2,
+        "name": "Ateiler Collective Team Pricing",
+        "tags": [
+            "Pricing",
+            "Seat",
+            "Range",
+            "Team",
+            "Warm",
+            "Light"
+        ],
+        "url": "../library/cards/ateiler collective team pricing.txt"
+    },
+    {
+        "id": 3,
+        "name": "Aether Studio Headphones E-Commerce",
+        "tags": [
+            "E-Commerce",
+            "Product",
+            "Varient",
+            "Wishlist",
+            "Dark"
+        ],
+        "url": "../library/cards/aether studio headphones e-commerce.txt"
+    },
+    {
+        "id": 4,
+        "name": "Distributed System Course",
+        "tags": [
+            "Course",
+            "Pricing",
+            "Dark"
+        ],
+        "url": "../library/cards/distributed system course.txt"
+    },
+    {
+        "id": 5,
+        "name": "Course Pricing",
+        "tags": [
+            "Course",
+            "Pricing",
+            "Mentor",
+            "Dark"
+        ],
+        "url": "../library/cards/course pricing.txt"
+    }
+]

@@ -1,0 +1,222 @@
+/* Main Content */
+.section-heading {
+    text-align: center;
+    margin-bottom: 2.25rem;
+}
+
+.section-heading h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-light);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.45rem;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 0.975rem;
+}
+
+/* Core Principles Grid */
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.surface-card {
+    background-color: var(--bg-surface);
+    color: var(--text-dark);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
+}
+
+.principle-card {
+    padding: 1.75rem;
+}
+
+.icon-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(99, 102, 241, 0.12);
+    color: var(--primary);
+    margin-bottom: 1.1rem;
+}
+
+.principle-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.principle-card p {
+    font-size: 0.94rem;
+    color: var(--text-dark-muted);
+}
+
+/* Story & Workflow Stack */
+.content-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.story-card h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.85rem;
+}
+
+.story-card p {
+    color: var(--text-dark-muted);
+    font-size: 0.98rem;
+    margin-bottom: 1rem;
+}
+
+.story-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* 3-Step Workflow Grid */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.step-item {
+    background-color: #f8fafc;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    font-size: 0.825rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.step-item h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.35rem;
+}
+
+.step-item p {
+    font-size: 0.9rem;
+    color: var(--text-dark-muted);
+    margin-bottom: 0;
+}
+
+/* Dark Showcase Card for CSS Custom Properties */
+.theme-showcase {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.theme-showcase h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+}
+
+.theme-showcase p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 1rem;
+}
+
+.theme-showcase p:last-child {
+    margin-bottom: 0;
+}
+
+.code-snippet {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: #e2e8f0;
+    background-color: var(--bg-dark);
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    overflow-x: auto;
+}
+
+.code-comment {
+    color: #64748b;
+}
+
+.code-var {
+    color: #a5b4fc;
+}
+
+.code-val {
+    color: #34d399;
+}
+
+/* Community CTA Banner */
+.cta-banner {
+    background: var(--gradient-accent-glow);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.cta-banner h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 0.65rem;
+}
+
+.cta-banner p {
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 1.5rem;
+    font-size: 0.975rem;
+}
+
+@media (max-width: 860px) {
+
+    .principles-grid,
+    .steps-grid,
+    .theme-showcase {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .surface-card {
+        padding: 1.5rem;
+    }
+}

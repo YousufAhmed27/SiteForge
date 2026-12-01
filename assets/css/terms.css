@@ -1,0 +1,118 @@
+/* Summary Pillars Grid */
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.surface-card {
+    background-color: var(--bg-surface);
+    color: var(--text-dark);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
+}
+
+.pillar-card {
+    padding: 1.65rem;
+}
+
+.icon-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(99, 102, 241, 0.12);
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.pillar-card h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.45rem;
+}
+
+.pillar-card p {
+    font-size: 0.925rem;
+    color: var(--text-dark-muted);
+}
+
+/* Detailed Sections */
+.legal-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.legal-section h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+}
+
+.legal-section p {
+    color: var(--text-dark-muted);
+    font-size: 0.975rem;
+    margin-bottom: 0.9rem;
+}
+
+.legal-section p:last-child {
+    margin-bottom: 0;
+}
+
+.terms-list {
+    margin: 0.5rem 0 0.9rem 1.25rem;
+    color: var(--text-dark-muted);
+    font-size: 0.96rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.terms-list strong {
+    color: var(--text-dark);
+}
+
+.legal-section a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal-section a:hover {
+    color: var(--primary-hover);
+}
+
+.callout-note {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: #f8fafc;
+    border-left: 4px solid var(--primary);
+    color: var(--text-dark-muted);
+    font-size: 0.925rem;
+}
+
+.callout-note strong {
+    color: var(--text-dark);
+}
+
+@media (max-width: 840px) {
+    .pillars-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .surface-card {
+        padding: 1.5rem;
+    }
+}

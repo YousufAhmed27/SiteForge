@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Templates — Vanilla HTML, CSS &amp; JS | SiteForge</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Browse, preview, and download complete, self-contained vanilla HTML, CSS, and JavaScript website templates—developer portfolios, SaaS landing pages, documentation sites, and product showcases with zero external dependencies.">
+    <meta name="keywords"
+        content="HTML CSS website templates, vanilla JS templates, responsive landing page templates, developer portfolio template, single-file website templates, zero dependency templates, SiteForge">
+    <meta name="author" content="Yousuf Gamal Eldeen">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <link rel="canonical" href="https://yousufahmed27.github.io/siteforge/categories/templates.html">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Website Templates — Vanilla HTML, CSS &amp; JS | SiteForge">
+    <meta property="og:description"
+        content="Self-contained, MIT-licensed vanilla HTML, CSS, and JavaScript full-page website templates ready to customize and deploy with zero dependencies.">
+    <meta property="og:url" content="https://yousufahmed27.github.io/siteforge/categories/templates.html">
+    <meta property="og:image" content="https://yousufahmed27.github.io/siteforge/assets/img/og-image.webp">
+    <meta property="og:site_name" content="SiteForge">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Website Templates — Vanilla HTML, CSS &amp; JS | SiteForge">
+    <meta name="twitter:description"
+        content="Self-contained, MIT-licensed vanilla HTML, CSS, and JavaScript full-page website templates ready to customize and deploy with zero dependencies.">
+    <meta name="twitter:image" content="https://yousufahmed27.github.io/siteforge/assets/img/og-image.webp">
+    <meta name="twitter:creator" content="">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="../site.webmanifest">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon.webp">
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.webp">
+    <link rel="icon" type="image/png" sizes="512x512" href="../assets/icons/icon-512.webp">
+    <link rel="icon" type="image/png" sizes="1024x1024" href="../assets/icons/1024.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.webp">
+    <link rel="shortcut icon" href="../assets/icons/icon-192.webp">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" id="structuredData">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Website Templates — SiteForge",
+        "description": "Browse, preview, and download complete, self-contained vanilla HTML, CSS, and JavaScript website templates—developer portfolios, SaaS landing pages, documentation sites, and product showcases with zero external dependencies.",
+        "url": "https://yousufahmed27.github.io/siteforge/categories/templates.html",
+        "inLanguage": "en",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "SiteForge",
+            "url": "https://yousufahmed27.github.io/siteforge/"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Yousuf Gamal Eldeen",
+            "url": "https://yousufahmed27.github.io/portfolio",
+            "sameAs": [
+                "https://github.com/YousufAhmed27",
+                "https://linkedin.com/in/yousuf-gamal-eldeen-6545a3281/"
+            ]
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/filter.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body data-page="templates">
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">100% Vanilla HTML, CSS &amp; JS</div>
+            <h1>Website Templates</h1>
+            <p>Browse templates by layout and style, filter by tags, or jump across pages.</p>
+        </div>
+    </section>
+
+    <!-- Template Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Template Preview</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="preview-controls">
+                    <div class="size-controls">
+                        <button class="size-btn active" data-size="desktop" id="setPreviewSize">
+                            <i class="fas fa-desktop"></i> Desktop
+                        </button>
+                        <button class="size-btn" data-size="tablet" id="setPreviewSize">
+                            <i class="fas fa-tablet-alt"></i> Tablet
+                        </button>
+                        <button class="size-btn" data-size="mobile" id="setPreviewSize">
+                            <i class="fas fa-mobile-alt"></i> Mobile
+                        </button>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn external-btn" id="previewTemplate">
+                            <i class="fas fa-external-link-alt"></i> Preview
+                        </button>
+                    </div>
+                </div>
+
+                <div class="preview-container">
+                    <iframe id="previewFrame" class="preview-frame desktop" sandbox="allow-scripts"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/filterMain.js"></script>
+    <script src="../assets/js/template.js"></script>
+</body>
+
+</html>

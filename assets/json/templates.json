@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "name": "Vespera",
+        "tags": [
+            "Landing",
+            "Cards",
+            "Subscription",
+            "Food",
+            "Beverage"
+        ],
+        "url": "../library/templates/Vespera.html",
+        "img": "../library/templates/Vespera.png"
+    },
+    {
+        "id": 2,
+        "name": "Veltrix",
+        "tags": [
+            "Landing",
+            "Pricing",
+            "Dark"
+        ],
+        "url": "../library/templates/Veltrix.html",
+        "img": "../library/templates/Veltrix.png"
+    },
+    {
+        "id": 3,
+        "name": "Aetherium Observatory",
+        "tags": [
+            "Sidebar",
+            "Dashboard",
+            "Dark",
+            "Space"
+        ],
+        "url": "../library/templates/Aetherium Observatory.html",
+        "img": "../library/templates/Aetherium Observatory.png"
+    }
+]

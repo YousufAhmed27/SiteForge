@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Submit a Component or Template — SiteForge</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Submit your original, MIT-licensed vanilla HTML, CSS, and JavaScript components or website templates to SiteForge via a public GitHub or Google Drive link.">
+    <meta name="keywords"
+        content="submit UI component, contribute website template, SiteForge submission, MIT license contribution, vanilla HTML CSS JS submission, Yousuf Gamal Eldeen">
+    <meta name="author" content="Yousuf Gamal Eldeen">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <link rel="canonical" href="https://yousufahmed27.github.io/siteforge/submit.html">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Submit a Component or Template — SiteForge">
+    <meta property="og:description"
+        content="Share your zero-dependency vanilla HTML, CSS, and JavaScript components or templates with the SiteForge library under the MIT License.">
+    <meta property="og:url" content="https://yousufahmed27.github.io/siteforge/submit.html">
+    <meta property="og:image" content="https://yousufahmed27.github.io/siteforge/assets/img/og-image.webp">
+    <meta property="og:site_name" content="SiteForge">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Submit a Component or Template — SiteForge">
+    <meta name="twitter:description"
+        content="Share your zero-dependency vanilla HTML, CSS, and JavaScript components or templates with the SiteForge library under the MIT License.">
+    <meta name="twitter:image" content="https://yousufahmed27.github.io/siteforge/assets/img/og-image.webp">
+    <meta name="twitter:creator" content="">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="./site.webmanifest">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon.webp">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.webp">
+    <link rel="icon" type="image/png" sizes="512x512" href="./assets/icons/icon-512.webp">
+    <link rel="icon" type="image/png" sizes="1024x1024" href="./assets/icons/1024.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.webp">
+    <link rel="shortcut icon" href="./assets/icons/icon-192.webp">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" id="structuredData">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Submit a Component or Template — SiteForge",
+        "description": "Submit your original, MIT-licensed vanilla HTML, CSS, and JavaScript components or website templates to SiteForge via a public GitHub or Google Drive link.",
+        "url": "https://yousufahmed27.github.io/siteforge/submit.html",
+        "inLanguage": "en",
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": "SiteForge",
+            "url": "https://yousufahmed27.github.io/siteforge/"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Yousuf Gamal Eldeen",
+            "url": "https://yousufahmed27.github.io/portfolio",
+            "sameAs": [
+                "https://github.com/YousufAhmed27",
+                "https://linkedin.com/in/yousuf-gamal-eldeen-6545a3281/"
+            ]
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/submit.css">
+</head>
+
+<body data-nav="submit">
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Community Contributions &bull; MIT Licensed</div>
+            <h1>Submit Your Template or Component</h1>
+            <p>Share clean, self-contained HTML, CSS, and JavaScript building blocks with developers worldwide—complete
+                with contributor credit and review follow-ups.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <!-- Submission Form Card -->
+        <section class="surface-card" aria-label="Component submission form">
+            <div id="submitAlert" class="form-alert" role="alert" aria-live="polite"></div>
+
+            <form id="submitWorkForm" novalidate>
+                <!-- Honeypot -->
+                <div class="hp-field" aria-hidden="true">
+                    <label for="companyTrap">Leave blank</label>
+                    <input type="text" id="companyTrap" name="companyTrap" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <!-- Step 1: Contributor & Follow-Up Details -->
+                <div class="section-block">
+                    <div class="block-heading">
+                        <h2>1. Contributor &amp; Contact Details</h2>
+                        <span class="step-pill">Verification &amp; Credit</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="authorName">Your Name or Creator Handle <span class="req-star">*</span></label>
+                            <input type="text" id="authorName" name="authorName"
+                                placeholder="e.g., Sara Nabil or @sara_ui" required minlength="2" maxlength="80" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authorEmail">Contact Email Address <span class="req-star">*</span></label>
+                            <input type="email" id="authorEmail" name="authorEmail" placeholder="you@example.com"
+                                required />
+                            <span class="field-hint">Used to ask review questions or notify you when published.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authorProfileUrl">GitHub, Portfolio, or Live Demo URL</label>
+                            <input type="url" id="authorProfileUrl" name="authorProfileUrl"
+                                placeholder="https://github.com/yourhandle" />
+                            <span class="field-hint">Helps verify ownership and can be linked as your credit.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="altContact">Backup Contact (Discord / X / LinkedIn)</label>
+                            <input type="text" id="altContact" name="altContact"
+                                placeholder="e.g., Discord: sara#1024 or @sara_ui" maxlength="100" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reviewFollowUp">How Should We Reach You During Review? <span
+                                    class="req-star">*</span></label>
+                            <select id="reviewFollowUp" name="reviewFollowUp" required>
+                                <option value="email-and-alt">Email first (or backup handle if needed)</option>
+                                <option value="email-only">Email only</option>
+                                <option value="notify-on-publish">Only message me when published or if changes are
+                                    needed</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="creditPreference">Public Attribution Preference <span
+                                    class="req-star">*</span></label>
+                            <select id="creditPreference" name="creditPreference" required>
+                                <option value="name-and-link">Show my name/handle + profile link on the component
+                                </option>
+                                <option value="name-only">Show my name/handle only (no external link)</option>
+                                <option value="anonymous">Publish anonymously (Community Contributor)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Component Metadata -->
+                <div class="section-block">
+                    <div class="block-heading">
+                        <h2>2. Component Details &amp; Category</h2>
+                        <span class="step-pill">Catalog Info</span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="componentTitle">Component or Template Title <span
+                                    class="req-star">*</span></label>
+                            <input type="text" id="componentTitle" name="componentTitle"
+                                placeholder="e.g., Glassmorphism Pricing Grid" required minlength="3" maxlength="90" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="componentCategory">Category <span class="req-star">*</span></label>
+                            <select id="componentCategory" name="componentCategory" required>
+                                <option value="">Choose a category...</option>
+                                <option value="Website Template">Website Template (Full HTML Page)</option>
+                                <option value="Navigations">Navigations</option>
+                                <option value="Footers">Footers</option>
+                                <option value="Notifications">Notifications</option>
+                                <option value="Page Sections">Page Sections</option>
+                                <option value="Cards & UI Blocks">Cards &amp; UI Blocks</option>
+                                <option value="Forms & Inputs">Forms &amp; Inputs</option>
+                                <option value="Pagination">Pagination</option>
+                                <option value="Loading">Loading</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hasExternalDeps">External Libraries or Fonts Used? <span
+                                    class="req-star">*</span></label>
+                            <select id="hasExternalDeps" name="hasExternalDeps" required>
+                                <option value="none">None — 100% Pure Vanilla HTML / CSS / JS</option>
+                                <option value="yes">Yes — Uses external icons, fonts, or CDN assets</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="responsiveReady">Responsive Support <span class="req-star">*</span></label>
+                            <select id="responsiveReady" name="responsiveReady" required>
+                                <option value="mobile-and-desktop">Tested on both Mobile &amp; Desktop viewports
+                                </option>
+                                <option value="fluid-block">Fluid / container-responsive block</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group form-group--full external-details" id="externalDetailsBox">
+                            <label for="externalDepsList">List External Assets &amp; Their Licenses <span
+                                    class="req-star">*</span></label>
+                            <input type="text" id="externalDepsList" name="externalDepsList"
+                                placeholder="e.g., Font Awesome Free 6.5 (CC BY 4.0 / SIL OFL), Google Fonts Inter (OFL)"
+                                maxlength="250" />
+                            <span class="field-hint">Required when external libraries are included so users know which
+                                third-party licenses apply.</span>
+                        </div>
+
+                        <div class="form-group form-group--full">
+                            <label for="componentSummary">Short Description &amp; Customization Notes <span
+                                    class="req-star">*</span></label>
+                            <textarea id="componentSummary" name="componentSummary"
+                                placeholder="Briefly describe what this component does, key CSS variables inside its parent container, or any usage notes..."
+                                required minlength="20" maxlength="800"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Self-Contained Source Code & Live Sandbox -->
+                <div class="section-block">
+                    <div class="block-heading">
+                        <h2>3. Code Link &amp; Access</h2>
+                        <span class="step-pill">GitHub or Public Drive</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="codeSourceUrl">GitHub Repo / Gist or Public Google Drive Link <span
+                                class="req-star">*</span></label>
+                        <input type="url" id="codeSourceUrl" name="codeSourceUrl"
+                            placeholder="https://github.com/user/repo/blob/main/component.html or https://drive.google.com/..."
+                            required />
+                        <span class="field-hint">
+                            Provide a direct link to your <code>.html</code> file on GitHub (repo, Gist, or raw) or a
+                            public Google Drive file.
+                        </span>
+                    </div>
+
+                    <label class="check-row" style="margin-top: 0.75rem;">
+                        <input type="checkbox" id="publicLinkCheck" name="publicLinkCheck" required />
+                        <span><strong>Public Link Confirmation:</strong> I confirm this link is publicly accessible (for
+                            example, set to <em>Anyone with the link can view</em> on Google Drive or in a public GitHub
+                            repo/Gist) and is not a private file or folder that requires login access.</span>
+                    </label>
+                </div>
+
+                <!-- Step 4: Originality & MIT Release Confirmation -->
+                <div class="verify-box">
+                    <label class="check-row">
+                        <input type="checkbox" id="originalWorkCheck" name="originalWorkCheck" required />
+                        <span><strong>Original Work Verification:</strong> I confirm I created this code myself (or hold
+                            full rights to distribute it) and it does not contain stolen templates, proprietary
+                            frameworks, or obfuscated/malicious scripts.</span>
+                    </label>
+
+                    <label class="check-row">
+                        <input type="checkbox" id="mitReleaseCheck" name="mitReleaseCheck" required />
+                        <span><strong>MIT License Release:</strong> I agree to publish this submission on SiteForge
+                            under the <a href="./license.html">MIT License</a> and <a href="./terms.html">Terms of
+                                Service</a>, allowing developers to use and modify it freely.</span>
+                    </label>
+
+                    <label class="check-row">
+                        <input type="checkbox" id="contactPermissionCheck" name="contactPermissionCheck" required />
+                        <span>I consent to SiteForge contacting me via my provided email or backup handle regarding code
+                            review, edits, or publication updates (per the <a href="./privacy.html">Privacy
+                                Policy</a>).</span>
+                    </label>
+                </div>
+
+                <div class="submit-row">
+                    <span class="draft-status" id="draftStatus">Auto-saves draft locally in your browser.</span>
+                    <button type="submit" class="submit-btn" id="submitWorkBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span>Submit Work for Review</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Sidebar Guidelines -->
+        <aside class="sidebar-stack" aria-label="Submission guidelines">
+            <div class="surface-card side-card">
+                <h3>Submission Checklist</h3>
+                <p>Follow these packaging rules so your work passes review quickly:</p>
+                <ul class="side-list">
+                    <li><strong>Single-File Ready:</strong> Keep HTML, <code>&lt;style&gt;</code>, and
+                        <code>&lt;script&gt;</code> inside one parent container (e.g.,
+                        <code>&lt;div id="PricingGrid"&gt;</code>), or a full <code>.html</code> page for Website
+                        Templates.
+                    </li>
+                    <li><strong>Parent-Scoped Variables:</strong> Define CSS variables on your parent container ID—never
+                        rely on SiteForge's global <code>:root</code> tokens.</li>
+                    <li><strong>No Build Steps:</strong> Code must run directly in modern browsers without npm, Sass,
+                        Tailwind, or JS frameworks.</li>
+                    <li><strong>Disclose External Assets:</strong> If your snippet loads Font Awesome or Google Fonts,
+                        select "Yes" under external libraries and list their licenses.</li>
+                </ul>
+            </div>
+
+            <div class="surface-card side-card">
+                <h3>What Happens After You Submit?</h3>
+                <ul class="side-list">
+                    <li><strong>1. Tracking ID Issued:</strong> You receive a <code>SUB-XXXXXX</code> reference code
+                        immediately.</li>
+                    <li><strong>2. Code &amp; Security Review:</strong> We test responsiveness, clean up formatting if
+                        needed, and verify MIT compatibility.</li>
+                    <li><strong>3. Direct Follow-Up:</strong> If we need a quick tweak or once your component goes live,
+                        we message you via your preferred contact channel.</li>
+                </ul>
+            </div>
+
+            <div class="dark-note-card">
+                <h3>Need to Report an Issue Instead?</h3>
+                <p>Spotted a bug on an existing component or have a question before submitting?</p>
+                <a href="./contact.html" style="color: #a5b4fc; font-weight: 700; text-decoration: underline;">Go to
+                    Contact &amp; Support &rarr;</a>
+            </div>
+        </aside>
+
+    </main>
+
+    <script src="./assets/js/submit.js"></script>
+    <script src="./assets/js/main.js"></script>
+</body>
+
+</html>

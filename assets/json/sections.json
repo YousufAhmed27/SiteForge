@@ -1,0 +1,48 @@
+[
+    {
+        "id": 1,
+        "name": "Nebula Pulse",
+        "tags": [
+            "Hero",
+            "Dark",
+            "Cyber"
+        ],
+        "url": "../library/sections/nebula pulse.txt"
+    },
+    {
+        "id": 2,
+        "name": "Solaris Editorial Monography",
+        "tags": [
+            "Hero",
+            "Warm"
+        ],
+        "url": "../library/sections/solaris editorial monography.txt"
+    },
+    {
+        "id": 3,
+        "name": "Velvet Atelier",
+        "tags": [
+            "Hero",
+            "Product"
+        ],
+        "url": "../library/sections/velvet atelier.txt"
+    },
+    {
+        "id": 4,
+        "name": "Ember Drop VIP Voucher",
+        "tags": [
+            "CTA Banner",
+            "VIP"
+        ],
+        "url": "../library/sections/ember drop vip voucher.txt"
+    },
+    {
+        "id": 5,
+        "name": "Accordion Vaule Q&A",
+        "tags": [
+            "FAQ",
+            "Warm"
+        ],
+        "url": "../library/sections/accordion vaule q&a.txt"
+    }
+]

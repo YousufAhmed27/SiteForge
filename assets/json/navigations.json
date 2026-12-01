@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "name": "Frost Glide",
+        "tags": [
+            "Glassmorph",
+            "Dark",
+            "Navbar"
+        ],
+        "url": "../library/navigations/frosted glide.txt"
+    },
+    {
+        "id": 2,
+        "name": "Terracotta Capsule",
+        "tags": [
+            "Pill",
+            "Light",
+            "Sliding"
+        ],
+        "url": "../library/navigations/terracotta capsule.txt"
+    }
+]
