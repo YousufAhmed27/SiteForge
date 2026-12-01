@@ -1,0 +1,715 @@
+<div id="Footer-1">
+    <style>
+        /* ==========================================================================
+           CSS Custom Properties & Design Tokens (Deep Forest & Mint Editorial Theme)
+           ========================================================================== */
+        #Footer-1 {
+            --bg-footer: #0b1914;
+            --bg-surface: #12261f;
+            --bg-input: #08120e;
+            --text-primary: #f2f7f4;
+            --text-secondary: #9cb3a8;
+            --text-muted: #657d72;
+            --accent-mint: #34d399;
+            --accent-hover: #10b981;
+            --accent-glow: rgba(52, 211, 153, 0.16);
+            --border-color: #1d382e;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-footer);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            border-top: 1px solid var(--border-color);
+            box-sizing: border-box;
+        }
+
+        #Footer-1 *,
+        #Footer-1 *::before,
+        #Footer-1 *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==========================================================================
+           Main Footer Layout & Newsletter Banner
+           ========================================================================== */
+        #Footer-1 .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 1.5rem 2.5rem;
+            background-color: var(--bg-footer);
+        }
+
+        #Footer-1 .footer-top-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem 2.25rem;
+            margin-bottom: 4rem;
+        }
+
+        #Footer-1 .banner-copy h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+            text-align: start;
+            color: var(--text-primary);
+        }
+
+        #Footer-1 .banner-copy p {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            line-height: 1.5;
+        }
+
+        #Footer-1 .newsletter-form {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 360px;
+            position: relative;
+        }
+
+        #Footer-1 .newsletter-input {
+            flex: 1;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        #Footer-1 .newsletter-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        #Footer-1 .newsletter-input:focus {
+            border-color: var(--accent-mint);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        #Footer-1 .newsletter-btn {
+            background-color: var(--accent-mint);
+            color: #062117;
+            border: none;
+            padding: 0.8rem 1.35rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color var(--transition-smooth), transform 0.2s ease;
+        }
+
+        #Footer-1 .newsletter-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        #Footer-1 .newsletter-feedback {
+            position: absolute;
+            bottom: -1.55rem;
+            left: 0.25rem;
+            font-size: 0.8rem;
+            color: var(--accent-mint);
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        #Footer-1 .newsletter-feedback.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           Footer Multi-Column Grid
+           ========================================================================== */
+        #Footer-1 .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        #Footer-1 .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        #Footer-1 .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-mint), #059669);
+            color: #062117;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #Footer-1 .brand-tagline {
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            line-height: 1.65;
+            max-width: 310px;
+            margin-bottom: 1.5rem;
+        }
+
+        #Footer-1 .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        #Footer-1 .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-mint);
+            box-shadow: 0 0 8px var(--accent-mint);
+        }
+
+        /* Link Columns */
+        #Footer-1 .col-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            margin-bottom: 1.15rem;
+            cursor: default;
+            text-align: left;
+        }
+
+        #Footer-1 .col-chevron {
+            display: none;
+            color: var(--text-secondary);
+            transition: transform var(--transition-smooth);
+        }
+
+        #Footer-1 .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        #Footer-1 .footer-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        #Footer-1 .footer-link:hover {
+            color: var(--accent-mint);
+            transform: translateX(3px);
+        }
+
+        #Footer-1 .badge-new {
+            background-color: var(--accent-glow);
+            color: var(--accent-mint);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.15rem 0.45rem;
+            border-radius: 6px;
+        }
+
+        /* ==========================================================================
+           Bottom Legal, Socials & Back-to-Top Bar
+           ========================================================================== */
+        #Footer-1 .footer-bottom {
+            padding-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        #Footer-1 .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        #Footer-1 .bottom-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        #Footer-1 .social-list {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            list-style: none;
+        }
+
+        #Footer-1 .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        #Footer-1 .social-link:hover {
+            color: var(--accent-mint);
+            border-color: var(--accent-mint);
+            transform: translateY(-2px);
+        }
+
+        #Footer-1 .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.825rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        #Footer-1 .back-to-top:hover {
+            border-color: var(--accent-mint);
+            color: var(--accent-mint);
+        }
+
+        /* ==========================================================================
+           Responsive Mobile Styles
+           ========================================================================== */
+        @media (max-width: 860px) {
+            #Footer-1 .footer-container {
+                padding: 3rem 1.25rem 2rem;
+            }
+
+            #Footer-1 .footer-top-banner {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1.5rem;
+                margin-bottom: 2.5rem;
+                gap: 1.25rem;
+            }
+
+            #Footer-1 .newsletter-form {
+                min-width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            #Footer-1 .newsletter-feedback {
+                position: static;
+                margin-top: 0.25rem;
+            }
+
+            #Footer-1 .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+                padding-bottom: 2rem;
+            }
+
+            #Footer-1 .brand-col {
+                padding-bottom: 2rem;
+                border-bottom: 1px solid var(--border-color);
+                margin-bottom: 0.5rem;
+            }
+
+            #Footer-1 .footer-col {
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            #Footer-1 .col-header {
+                padding: 1.1rem 0;
+                margin-bottom: 0;
+                cursor: pointer;
+            }
+
+            #Footer-1 .col-chevron {
+                display: inline-flex;
+            }
+
+            #Footer-1 .footer-col.open .col-chevron {
+                transform: rotate(180deg);
+                color: var(--accent-mint);
+            }
+
+            #Footer-1 .footer-links {
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+                transition: max-height 0.35s ease, opacity 0.25s ease, padding-bottom 0.35s ease;
+            }
+
+            #Footer-1 .footer-col.open .footer-links {
+                max-height: 260px;
+                opacity: 1;
+                padding-bottom: 1.25rem;
+            }
+
+            #Footer-1 .footer-bottom {
+                flex-direction: column-reverse;
+                align-items: flex-start;
+                gap: 1.25rem;
+            }
+
+            #Footer-1 .bottom-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        /* ==========================================================================
+           Remove this part this acts like media query using class
+           ========================================================================== */
+        #Footer-1 {
+            width: 100%;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        #Footer-1.is_mobile {
+            width: 768px;
+        }
+
+        #Footer-1.is_mobile .footer-container {
+            padding: 3rem 1.25rem 2rem;
+        }
+
+        #Footer-1.is_mobile .footer-top-banner {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            gap: 1.25rem;
+        }
+
+        #Footer-1.is_mobile .newsletter-form {
+            min-width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        #Footer-1.is_mobile .newsletter-feedback {
+            position: static;
+            margin-top: 0.25rem;
+        }
+
+        #Footer-1.is_mobile .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+            padding-bottom: 2rem;
+        }
+
+        #Footer-1.is_mobile .brand-col {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.5rem;
+        }
+
+        #Footer-1.is_mobile .footer-col {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        #Footer-1.is_mobile .col-header {
+            padding: 1.1rem 0;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        #Footer-1.is_mobile .col-chevron {
+            display: inline-flex;
+        }
+
+        #Footer-1.is_mobile .footer-col.open .col-chevron {
+            transform: rotate(180deg);
+            color: var(--accent-mint);
+        }
+
+        #Footer-1.is_mobile .footer-links {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.35s ease, opacity 0.25s ease, padding-bottom 0.35s ease;
+        }
+
+        #Footer-1.is_mobile .footer-col.open .footer-links {
+            max-height: 260px;
+            opacity: 1;
+            padding-bottom: 1.25rem;
+        }
+
+        #Footer-1.is_mobile .footer-bottom {
+            flex-direction: column-reverse;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+
+        #Footer-1.is_mobile .bottom-actions {
+            width: 100%;
+            justify-content: space-between;
+        }
+    </style>
+
+    <footer class="footer-container">
+        <!-- Newsletter Highlight Banner -->
+        <div class="footer-top-banner">
+            <div class="banner-copy">
+                <h3>Stay ahead of clean architecture</h3>
+                <p>Monthly engineering dispatches, component patterns, and zero-dependency UI releases.</p>
+            </div>
+
+            <form class="newsletter-form" id="newsletterForm1" novalidate>
+                <input type="email" class="newsletter-input" id="newsletterInput1" placeholder="you@domain.com"
+                    aria-label="Email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+                <span class="newsletter-feedback" id="newsletterFeedback1" role="status" aria-live="polite"></span>
+            </form>
+        </div>
+
+        <!-- Main Columns Grid -->
+        <div class="footer-grid">
+            <!-- Brand Info Column -->
+            <div class="brand-col">
+                <a class="footer-brand" data-link="Verdant">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 19h20L12 2z"></path>
+                            <path d="M12 10v9"></path>
+                        </svg>
+                    </span>
+                    <span>Verdant UI</span>
+                </a>
+                <p class="brand-tagline">
+                    Modular, framework-agnostic web primitives engineered for speed, accessibility, and enduring
+                    design.
+                </p>
+                <div class="status-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>All Systems Operational</span>
+                </div>
+            </div>
+
+            <!-- Product Column -->
+            <div class="footer-col">
+                <button type="button" class="col-header" aria-expanded="false">
+                    <span>Product</span>
+
+                    <div class="col-chevron"
+                        style="transform:rotate(-45deg);width:10px;height:10px;background:transparent;border-bottom:3px solid #9cb3a8; border-left:3px solid #9cb3a8">
+                    </div>
+                </button>
+                <ul class="footer-links">
+                    <li><a class="footer-link">Components</a></li>
+                    <li><a class="footer-link">Design Tokens <span class="badge-new">v2.4</span></a></li>
+                    <li><a class="footer-link">Templates</a></li>
+                    <li><a class="footer-link">Changelog</a></li>
+                </ul>
+            </div>
+
+            <!-- Resources Column -->
+            <div class="footer-col">
+                <button type="button" class="col-header" aria-expanded="false">
+                    <span>Resources</span>
+                    <div class="col-chevron"
+                        style="transform:rotate(-45deg);width:10px;height:10px;background:transparent;border-bottom:3px solid #9cb3a8; border-left:3px solid #9cb3a8">
+                    </div>
+                </button>
+                <ul class="footer-links">
+                    <li><a class="footer-link">Documentation</a></li>
+                    <li><a class="footer-link">Accessibility Guide</a></li>
+                    <li><a class="footer-link">Performance Lab</a></li>
+                    <li><a class="footer-link">Community Forum</a></li>
+                </ul>
+            </div>
+
+            <!-- Company Column -->
+            <div class="footer-col">
+                <button type="button" class="col-header" aria-expanded="false">
+                    <span>Company</span>
+                    <div class="col-chevron"
+                        style="transform:rotate(-45deg);width:10px;height:10px;background:transparent;border-bottom:3px solid #9cb3a8; border-left:3px solid #9cb3a8">
+                    </div>
+                </button>
+                <ul class="footer-links">
+                    <li><a class="footer-link">About Studio</a></li>
+                    <li><a class="footer-link">Open Source</a></li>
+                    <li><a class="footer-link">Privacy Policy</a></li>
+                    <li><a class="footer-link">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <p class="copyright">&copy; <span id="footerYear1">2026</span> Verdant UI. Crafted in pure HTML, CSS
+                &amp; JS.</p>
+
+            <div class="bottom-actions">
+                <ul class="social-list" aria-label="Social Links">
+                    <li>
+                        <a class="social-link" aria-label="GitHub">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                </path>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="social-link" aria-label="X (Twitter)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="social-link" aria-label="LinkedIn">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+
+                <button type="button" class="back-to-top" id="backToTop1" aria-label="Scroll back to top">
+                    <span>Top</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="19" x2="12" y2="5"></line>
+                        <polyline points="5 12 12 5 19 12"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        try {
+            const Footer1 = document.querySelector('#Footer-1');
+            const newsletterForm1 = Footer1.querySelector('#newsletterForm1');
+            const newsletterInput1 = Footer1.querySelector('#newsletterInput1');
+            const newsletterFeedback1 = Footer1.querySelector('#newsletterFeedback1');
+            const colHeaders1 = Footer1.querySelectorAll('.col-header');
+            const backToTop1 = Footer1.querySelector('#backToTop1');
+
+            const MOBILE_BREAKPOINT_F1 = 860;
+
+            function isFooterMobile() {
+                return window.innerWidth <= MOBILE_BREAKPOINT_F1 || Footer1.classList.contains('is_mobile');
+            }
+
+            // Mobile Accordion Toggle for Footer Link Columns
+            colHeaders1.forEach((header) => {
+                header.addEventListener('click', () => {
+                    if (!isFooterMobile()) return;
+
+                    const parentCol = header.closest('.footer-col');
+                    const isOpen = parentCol.classList.contains('open');
+
+                    // Close other open accordions
+                    Footer1.querySelectorAll('.footer-col.open').forEach((openCol) => {
+                        if (openCol !== parentCol) {
+                            openCol.classList.remove('open');
+                            openCol.querySelector('.col-header').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+
+                    parentCol.classList.toggle('open', !isOpen);
+                    header.setAttribute('aria-expanded', String(!isOpen));
+                });
+            });
+
+            // Newsletter Subscription Validation & Feedback
+            if (newsletterForm1) {
+                newsletterForm1.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    const emailVal = newsletterInput1.value.trim();
+                    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+                    if (!isValid) {
+                        newsletterFeedback1.textContent = 'Please enter a valid email address.';
+                        newsletterFeedback1.style.color = '#f87171';
+                        newsletterFeedback1.classList.add('visible');
+                        newsletterInput1.focus();
+                        return;
+                    }
+
+                    newsletterFeedback1.textContent = 'Subscribed! Check your inbox for confirmation.';
+                    newsletterFeedback1.style.color = '#34d399';
+                    newsletterFeedback1.classList.add('visible');
+                    newsletterInput1.value = '';
+
+                    setTimeout(() => {
+                        newsletterFeedback1.classList.remove('visible');
+                    }, 4000);
+                });
+            }
+
+            // Smooth Scroll Back to Top
+            if (backToTop1) {
+                backToTop1.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        } catch (error) {
+            console.error('Footer-1 initialization error:', error);
+        }
+    </script>
+</div>

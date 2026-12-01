@@ -1,0 +1,284 @@
+<div id="Origami-Facet-Loader" class="loading" role="status" aria-live="polite" aria-label="Loading Origami Facet">
+    <style>
+        /* ==========================================================================
+    ORIGAMI FACET LOADER - SCOPED STYLES
+    ========================================================================== */
+        #Origami-Facet-Loader {
+            --washi-cream: #fdf8ee;
+            --washi-warm: #f3e8d2;
+            --indigo-dye: #1e3a5f;
+            --persimmon-ink: #d95d39;
+            --matcha-fold: #5b8c6a;
+            --text-ink: #1e293b;
+            --text-soft: #78716c;
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 420px;
+            padding: 40px 24px;
+            box-sizing: border-box;
+            background: radial-gradient(circle at 50% 45%, var(--washi-cream) 0%, var(--washi-warm) 100%);
+            color: var(--text-ink);
+            font-family: "Courier New", Courier, monospace;
+            border-radius: 16px;
+            border: 1px solid rgba(30, 58, 95, 0.14);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #Origami-Facet-Loader *,
+        #Origami-Facet-Loader *::before,
+        #Origami-Facet-Loader *::after {
+            box-sizing: border-box;
+        }
+
+        /* Folding Paper Stage */
+        #Origami-Facet-Loader .ofl-stage {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            cursor: pointer;
+        }
+
+        #Origami-Facet-Loader .ofl-flap {
+            position: absolute;
+            width: 84px;
+            height: 84px;
+            top: 50%;
+            left: 50%;
+            transform-origin: 0% 0%;
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+
+        #Origami-Facet-Loader .ofl-flap-1 {
+            background: var(--indigo-dye);
+            animation: ofl-fold-nw 2.4s ease-in-out infinite;
+        }
+
+        #Origami-Facet-Loader .ofl-flap-2 {
+            background: var(--persimmon-ink);
+            transform-origin: 100% 0%;
+            left: calc(50% - 84px);
+            clip-path: polygon(100% 0, 100% 100%, 0 0);
+            animation: ofl-fold-ne 2.4s ease-in-out 0.3s infinite;
+        }
+
+        #Origami-Facet-Loader .ofl-flap-3 {
+            background: var(--matcha-fold);
+            transform-origin: 0% 100%;
+            top: calc(50% - 84px);
+            clip-path: polygon(0 0, 100% 100%, 0 100%);
+            animation: ofl-fold-sw 2.4s ease-in-out 0.6s infinite;
+        }
+
+        #Origami-Facet-Loader .ofl-flap-4 {
+            background: #c89d54;
+            transform-origin: 100% 100%;
+            top: calc(50% - 84px);
+            left: calc(50% - 84px);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+            animation: ofl-fold-se 2.4s ease-in-out 0.9s infinite;
+        }
+
+        /* Caption */
+        #Origami-Facet-Loader .ofl-caption {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        #Origami-Facet-Loader .ofl-label {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--indigo-dye);
+        }
+
+        #Origami-Facet-Loader .ofl-step {
+            font-size: 11px;
+            color: var(--text-soft);
+            letter-spacing: 0.1em;
+        }
+
+        /* Pause State */
+        #Origami-Facet-Loader.pause,
+        #Origami-Facet-Loader.pause *,
+        #Origami-Facet-Loader.pause *::before,
+        #Origami-Facet-Loader.pause *::after {
+            animation-play-state: paused !important;
+            transition: none !important;
+        }
+
+        #Origami-Facet-Loader.pause .ofl-stage {
+            cursor: default;
+        }
+
+        #Origami-Facet-Loader.pause .ofl-label {
+            color: var(--persimmon-ink);
+        }
+
+        /* Keyframes */
+        @keyframes ofl-fold-nw {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(45deg) scale(0.86);
+            }
+        }
+
+        @keyframes ofl-fold-ne {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(-45deg) scale(0.86);
+            }
+        }
+
+        @keyframes ofl-fold-sw {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(-45deg) scale(0.86);
+            }
+        }
+
+        @keyframes ofl-fold-se {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(45deg) scale(0.86);
+            }
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 640px) {
+            #Origami-Facet-Loader {
+                min-height: 350px;
+                padding: 32px 16px;
+                border-radius: 12px;
+            }
+
+            #Origami-Facet-Loader .ofl-stage {
+                transform: scale(0.82);
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==========================================================================
+    MOBILE PREVIEW MIRROR (.is_mobile)
+    ========================================================================== */
+        #Origami-Facet-Loader {
+            width: 100%;
+            position: relative;
+        }
+
+        #Origami-Facet-Loader.is_mobile {
+            min-height: 350px;
+            padding: 32px 16px;
+            border-radius: 12px;
+        }
+
+        #Origami-Facet-Loader.is_mobile .ofl-stage {
+            transform: scale(0.82);
+            margin-bottom: 16px;
+        }
+    </style>
+
+    <div class="ofl-stage" title="Click to toggle pause">
+        <div class="ofl-flap ofl-flap-1"></div>
+        <div class="ofl-flap ofl-flap-2"></div>
+        <div class="ofl-flap ofl-flap-3"></div>
+        <div class="ofl-flap ofl-flap-4"></div>
+    </div>
+
+    <div class="ofl-caption">
+        <div class="ofl-label">FOLDING FACETS</div>
+        <div class="ofl-step">CREASE <span class="ofl-crease">01/08</span> &bull; WASHI SHEET</div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('#Origami-Facet-Loader');
+            if (!root) return;
+
+            const labelEl = root.querySelector('.ofl-label');
+            const creaseEl = root.querySelector('.ofl-crease');
+            const stageEl = root.querySelector('.ofl-stage');
+
+            let crease = 1;
+            let timerId = null;
+
+            function isPaused() {
+                return root.classList.contains('pause');
+            }
+
+            function render() {
+                if (labelEl) {
+                    labelEl.textContent = isPaused() ? 'CREASE HELD' : 'FOLDING FACETS';
+                }
+                if (creaseEl) {
+                    creaseEl.textContent = String(crease).padStart(2, '0') + '/08';
+                }
+            }
+
+            function schedule() {
+                if (timerId) window.clearTimeout(timerId);
+                if (isPaused()) return;
+                timerId = window.setTimeout(() => {
+                    if (isPaused()) return;
+                    crease = crease >= 8 ? 1 : crease + 1;
+                    render();
+                    schedule();
+                }, 320);
+            }
+
+            const observer = new MutationObserver(() => {
+                render();
+                if (isPaused()) {
+                    if (timerId) window.clearTimeout(timerId);
+                } else {
+                    schedule();
+                }
+            });
+
+            observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+            if (stageEl) {
+                stageEl.addEventListener('click', () => {
+                    root.classList.toggle('pause');
+                });
+            }
+
+            render();
+            schedule();
+        })();
+    </script>
+</div>

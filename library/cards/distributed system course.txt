@@ -1,0 +1,409 @@
+<div id="PricingCard-4">
+  <style>
+    #PricingCard-4 {
+      --pc4-bg: #0f172a;
+      --pc4-surface: #1e293b;
+      --pc4-surface-alt: #162032;
+      --pc4-border: rgba(148, 163, 184, 0.22);
+      --pc4-accent: #38bdf8;
+      --pc4-accent-soft: rgba(56, 189, 248, 0.14);
+      --pc4-accent-glow: rgba(56, 189, 248, 0.22);
+      --pc4-text-main: #f8fafc;
+      --pc4-text-muted: #94a3b8;
+      --pc4-emerald: #34d399;
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    #PricingCard-4 *,
+    #PricingCard-4 *::before,
+    #PricingCard-4 *::after {
+      box-sizing: inherit;
+    }
+
+    #PricingCard-4 .pc4-card {
+      background: linear-gradient(165deg, var(--pc4-surface) 0%, var(--pc4-bg) 100%);
+      border: 1px solid var(--pc4-border);
+      border-radius: 20px;
+      padding: 28px;
+      color: var(--pc4-text-main);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55), 0 0 24px -6px var(--pc4-accent-glow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    #PricingCard-4 .pc4-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pc4-accent);
+    }
+
+    #PricingCard-4 .pc4-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    #PricingCard-4 .pc4-level {
+      background: var(--pc4-accent-soft);
+      color: var(--pc4-accent);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    #PricingCard-4 .pc4-rating {
+      font-size: 0.8rem;
+      color: var(--pc4-text-muted);
+      font-weight: 600;
+    }
+
+    #PricingCard-4 .pc4-rating strong {
+      color: var(--pc4-text-main);
+    }
+
+    #PricingCard-4 .pc4-title {
+      margin: 0 0 8px 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    #PricingCard-4 .pc4-desc {
+      margin: 0 0 18px 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--pc4-text-muted);
+    }
+
+    #PricingCard-4 .pc4-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--pc4-surface-alt);
+      border: 1px solid var(--pc4-border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #PricingCard-4 .pc4-stat-val {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--pc4-text-main);
+    }
+
+    #PricingCard-4 .pc4-stat-lbl {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--pc4-text-muted);
+      margin-top: 2px;
+    }
+
+    #PricingCard-4 .pc4-tiers {
+      display: flex;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--pc4-border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 20px;
+      gap: 4px;
+    }
+
+    #PricingCard-4 .pc4-tier-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--pc4-text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    #PricingCard-4 .pc4-tier-btn.is-active {
+      background: var(--pc4-surface);
+      color: var(--pc4-text-main);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    #PricingCard-4 .pc4-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    #PricingCard-4 .pc4-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    #PricingCard-4 .pc4-original {
+      font-size: 1rem;
+      color: var(--pc4-text-muted);
+      text-decoration: line-through;
+    }
+
+    #PricingCard-4 .pc4-access-note {
+      font-size: 0.8rem;
+      color: var(--pc4-emerald);
+      margin: 0 0 20px 0;
+      min-height: 1.2em;
+    }
+
+    #PricingCard-4 .pc4-cta {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--pc4-accent);
+      color: #0f172a;
+      font-size: 0.925rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.15s ease;
+      margin-bottom: 22px;
+    }
+
+    #PricingCard-4 .pc4-cta:hover {
+      filter: brightness(1.08);
+    }
+
+    #PricingCard-4 .pc4-cta:active {
+      transform: scale(0.985);
+    }
+
+    #PricingCard-4 .pc4-syllabus-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pc4-text-muted);
+      margin: 0 0 12px 0;
+    }
+
+    #PricingCard-4 .pc4-syllabus {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #PricingCard-4 .pc4-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--pc4-text-main);
+    }
+
+    #PricingCard-4 .pc4-check {
+      width: 17px;
+      height: 17px;
+      color: var(--pc4-accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 480px) {
+      #PricingCard-4 {
+        padding: 12px;
+      }
+
+      #PricingCard-4 .pc4-card {
+        padding: 22px 18px;
+        border-radius: 16px;
+      }
+
+      #PricingCard-4 .pc4-stats {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 6px;
+        padding: 10px 14px;
+      }
+
+      #PricingCard-4 .pc4-price {
+        font-size: 2.15rem;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+    #PricingCard-4.is_mobile {
+      width: 100%;
+      max-width: 375px;
+      padding: 12px;
+    }
+
+    #PricingCard-4.is_mobile .pc4-card {
+      padding: 22px 18px;
+      border-radius: 16px;
+    }
+
+    #PricingCard-4.is_mobile .pc4-stats {
+      grid-template-columns: 1fr;
+      text-align: left;
+      gap: 6px;
+      padding: 10px 14px;
+    }
+
+    #PricingCard-4.is_mobile .pc4-price {
+      font-size: 2.15rem;
+    }
+  </style>
+
+  <article class="pc4-card" aria-label="Full-Stack Systems Course Pricing">
+    <div class="pc4-top-meta">
+      <span class="pc4-level">Intermediate</span>
+      <span class="pc4-rating"><strong>4.9</strong> (1,420 students)</span>
+    </div>
+
+    <h3 class="pc4-title">Distributed Systems &amp; API Architecture</h3>
+    <p class="pc4-desc">Master queues, caching strategies, fault tolerance, and observability by shipping production microservices.</p>
+
+    <div class="pc4-stats">
+      <div>
+        <span class="pc4-stat-val">28 hrs</span>
+        <span class="pc4-stat-lbl">On-demand video</span>
+      </div>
+      <div>
+        <span class="pc4-stat-val">8 Labs</span>
+        <span class="pc4-stat-lbl">Hands-on projects</span>
+      </div>
+      <div>
+        <span class="pc4-stat-val">Certificate</span>
+        <span class="pc4-stat-lbl">Included</span>
+      </div>
+    </div>
+
+    <div class="pc4-tiers" role="group" aria-label="Course enrollment options">
+      <button
+        type="button"
+        class="pc4-tier-btn is-active"
+        data-tier="Self-Paced"
+        data-price="$129"
+        data-original="$179"
+        data-note="Lifetime access + 8 guided coding labs"
+        aria-pressed="true"
+      >
+        Self-Paced
+      </button>
+      <button
+        type="button"
+        class="pc4-tier-btn"
+        data-tier="Cohort + Reviews"
+        data-price="$249"
+        data-original="$329"
+        data-note="Includes live office hours &amp; code reviews"
+        aria-pressed="false"
+      >
+        Cohort
+      </button>
+    </div>
+
+    <div class="pc4-price-row">
+      <span class="pc4-price">$129</span>
+      <span class="pc4-original">$179</span>
+    </div>
+    <p class="pc4-access-note">Lifetime access + 8 guided coding labs</p>
+
+    <button type="button" class="pc4-cta">Enroll Now &mdash; $129</button>
+
+    <h4 class="pc4-syllabus-title">Course highlights</h4>
+    <ul class="pc4-syllabus">
+      <li class="pc4-item">
+        <svg class="pc4-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+        </svg>
+        <span>Idempotent APIs, rate limiting &amp; retries</span>
+      </li>
+      <li class="pc4-item">
+        <svg class="pc4-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+        </svg>
+        <span>Event-driven messaging &amp; dead-letter queues</span>
+      </li>
+      <li class="pc4-item">
+        <svg class="pc4-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+        </svg>
+        <span>Redis caching patterns &amp; database sharding</span>
+      </li>
+      <li class="pc4-item">
+        <svg class="pc4-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+        </svg>
+        <span>Structured logging, metrics &amp; distributed tracing</span>
+      </li>
+    </ul>
+  </article>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#PricingCard-4');
+      if (!root) return;
+
+      const tierBtns = root.querySelectorAll('.pc4-tier-btn');
+      const priceEl = root.querySelector('.pc4-price');
+      const originalEl = root.querySelector('.pc4-original');
+      const noteEl = root.querySelector('.pc4-access-note');
+      const ctaBtn = root.querySelector('.pc4-cta');
+
+      let selectedTier = 'Self-Paced';
+
+      tierBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const price = btn.getAttribute('data-price');
+          const original = btn.getAttribute('data-original');
+          const note = btn.getAttribute('data-note');
+          const tier = btn.getAttribute('data-tier');
+          if (!price || !tier) return;
+
+          selectedTier = tier;
+
+          tierBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+
+          if (priceEl) priceEl.textContent = price;
+          if (originalEl && original) originalEl.textContent = original;
+          if (noteEl && note) noteEl.textContent = note;
+          if (ctaBtn) ctaBtn.textContent = `Enroll Now — ${price}`;
+        });
+      });
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', () => {
+          const originalText = ctaBtn.textContent;
+          ctaBtn.textContent = `Enrolled (${selectedTier}) ✓`;
+          setTimeout(() => {
+            ctaBtn.textContent = originalText;
+          }, 1600);
+        });
+      }
+    })();
+  </script>
+</div>

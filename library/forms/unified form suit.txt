@@ -1,0 +1,1212 @@
+<div id="Forms-1">
+  <style>
+    /* ==========================================================================
+       CSS Custom Properties & Base Container
+       ========================================================================== */
+    #Forms-1 {
+      --fs-bg-outer: #f4f6f9;
+      --fs-bg-card: #ffffff;
+      --fs-bg-input: #f9fafb;
+      --fs-bg-input-hover: #f3f4f6;
+      --fs-text-main: #111827;
+      --fs-text-muted: #6b7280;
+      --fs-text-light: #9ca3af;
+      --fs-border: #d1d5db;
+      --fs-border-focus: #4f46e5;
+      --fs-primary: #4f46e5;
+      --fs-primary-hover: #4338ca;
+      --fs-primary-soft: rgba(79, 70, 229, 0.12);
+      --fs-error: #dc2626;
+      --fs-error-soft: rgba(220, 38, 38, 0.1);
+      --fs-success: #059669;
+      --fs-success-bg: #ecfdf5;
+      --fs-success-border: #a7f3d0;
+      --fs-radius-sm: 8px;
+      --fs-radius-md: 12px;
+      --fs-radius-lg: 18px;
+      --fs-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      --fs-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--fs-text-main);
+      background-color: var(--fs-bg-outer);
+      padding: 40px 20px;
+      box-sizing: border-box;
+      width: 100%;
+      line-height: 1.5;
+    }
+
+    #Forms-1 *,
+    #Forms-1 *::before,
+    #Forms-1 *::after {
+      box-sizing: border-box;
+    }
+
+    /* ==========================================================================
+       Card & Header Layout
+       ========================================================================== */
+    #Forms-1 .fs-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--fs-bg-card);
+      border-radius: var(--fs-radius-lg);
+      box-shadow: var(--fs-shadow);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      overflow: hidden;
+    }
+
+    #Forms-1 .fs-header {
+      padding: 32px 36px 24px;
+      border-bottom: 1px solid #f3f4f6;
+      background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+    }
+
+    #Forms-1 .fs-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--fs-primary);
+      background: var(--fs-primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    #Forms-1 .fs-title {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--fs-text-main);
+      letter-spacing: -0.02em;
+    }
+
+    #Forms-1 .fs-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--fs-text-muted);
+    }
+
+    /* ==========================================================================
+       Form Grid & Sections
+       ========================================================================== */
+    #Forms-1 .fs-form {
+      padding: 32px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    #Forms-1 .fs-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #Forms-1 .fs-section-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--fs-text-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    #Forms-1 .fs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    #Forms-1 .fs-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    #Forms-1 .fs-field.fs-full {
+      grid-column: 1 / -1;
+    }
+
+    #Forms-1 .fs-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--fs-text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #Forms-1 .fs-req {
+      color: var(--fs-error);
+      margin-left: 3px;
+    }
+
+    #Forms-1 .fs-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--fs-text-muted);
+    }
+
+    /* ==========================================================================
+       Standard Text, Email, Password, Number, Tel, URL, Date, Time, Select
+       ========================================================================== */
+    #Forms-1 .fs-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    #Forms-1 .fs-input,
+    #Forms-1 .fs-select,
+    #Forms-1 .fs-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--fs-text-main);
+      background-color: var(--fs-bg-input);
+      border: 1.5px solid var(--fs-border);
+      border-radius: var(--fs-radius-sm);
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color var(--fs-transition), background-color var(--fs-transition), box-shadow var(--fs-transition);
+    }
+
+    #Forms-1 .fs-input:hover,
+    #Forms-1 .fs-select:hover,
+    #Forms-1 .fs-textarea:hover {
+      background-color: var(--fs-bg-input-hover);
+    }
+
+    #Forms-1 .fs-input:focus,
+    #Forms-1 .fs-select:focus,
+    #Forms-1 .fs-textarea:focus {
+      background-color: #ffffff;
+      border-color: var(--fs-border-focus);
+      box-shadow: 0 0 0 3.5px var(--fs-primary-soft);
+    }
+
+    #Forms-1 .fs-input::placeholder,
+    #Forms-1 .fs-textarea::placeholder {
+      color: var(--fs-text-light);
+    }
+
+    #Forms-1 .fs-has-prefix .fs-input {
+      padding-left: 36px;
+    }
+
+    #Forms-1 .fs-prefix-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--fs-text-muted);
+      font-size: 14px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    #Forms-1 .fs-has-suffix .fs-input {
+      padding-right: 44px;
+    }
+
+    #Forms-1 .fs-suffix-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--fs-text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color var(--fs-transition), background-color var(--fs-transition);
+    }
+
+    #Forms-1 .fs-suffix-btn:hover {
+      color: var(--fs-text-main);
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    /* Custom Select Arrow */
+    #Forms-1 .fs-select {
+      appearance: none;
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Textarea */
+    #Forms-1 .fs-textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       Range Slider & Color Picker
+       ========================================================================== */
+    #Forms-1 .fs-range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--fs-bg-input);
+      border: 1.5px solid var(--fs-border);
+      border-radius: var(--fs-radius-sm);
+      padding: 9px 14px;
+    }
+
+    #Forms-1 .fs-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    #Forms-1 .fs-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--fs-primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    #Forms-1 .fs-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    #Forms-1 .fs-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--fs-primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    #Forms-1 .fs-range-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fs-primary);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    #Forms-1 .fs-color-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--fs-bg-input);
+      border: 1.5px solid var(--fs-border);
+      border-radius: var(--fs-radius-sm);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: border-color var(--fs-transition);
+    }
+
+    #Forms-1 .fs-color-wrap:focus-within {
+      border-color: var(--fs-border-focus);
+      box-shadow: 0 0 0 3.5px var(--fs-primary-soft);
+    }
+
+    #Forms-1 .fs-color {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    #Forms-1 .fs-color::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    #Forms-1 .fs-color::-webkit-color-swatch {
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 6px;
+    }
+
+    #Forms-1 .fs-color-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fs-text-main);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       Radio Group & Checkbox Cards / Pills
+       ========================================================================== */
+    #Forms-1 .fs-choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #Forms-1 .fs-choice-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--fs-bg-input);
+      border: 1.5px solid var(--fs-border);
+      border-radius: var(--fs-radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--fs-text-main);
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--fs-transition);
+    }
+
+    #Forms-1 .fs-choice-pill:hover {
+      background: var(--fs-bg-input-hover);
+      border-color: #9ca3af;
+    }
+
+    #Forms-1 .fs-choice-pill input {
+      accent-color: var(--fs-primary);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    #Forms-1 .fs-choice-pill:has(input:checked) {
+      background: var(--fs-primary-soft);
+      border-color: var(--fs-primary);
+      color: var(--fs-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       Toggle Switch
+       ========================================================================== */
+    #Forms-1 .fs-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--fs-bg-input);
+      border: 1.5px solid var(--fs-border);
+      border-radius: var(--fs-radius-sm);
+      gap: 16px;
+    }
+
+    #Forms-1 .fs-switch-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #Forms-1 .fs-switch-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fs-text-main);
+    }
+
+    #Forms-1 .fs-switch-desc {
+      font-size: 12.5px;
+      color: var(--fs-text-muted);
+    }
+
+    #Forms-1 .fs-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    #Forms-1 .fs-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    #Forms-1 .fs-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #d1d5db;
+      border-radius: 999px;
+      transition: var(--fs-transition);
+    }
+
+    #Forms-1 .fs-slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: var(--fs-transition);
+    }
+
+    #Forms-1 .fs-switch input:checked + .fs-slider {
+      background-color: var(--fs-primary);
+    }
+
+    #Forms-1 .fs-switch input:focus-visible + .fs-slider {
+      box-shadow: 0 0 0 3.5px var(--fs-primary-soft);
+    }
+
+    #Forms-1 .fs-switch input:checked + .fs-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* ==========================================================================
+       File Upload Dropzone
+       ========================================================================== */
+    #Forms-1 .fs-file-drop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: var(--fs-bg-input);
+      border: 1.5px dashed var(--fs-border);
+      border-radius: var(--fs-radius-md);
+      cursor: pointer;
+      transition: all var(--fs-transition);
+    }
+
+    #Forms-1 .fs-file-drop:hover,
+    #Forms-1 .fs-file-drop.is-dragover {
+      background: var(--fs-primary-soft);
+      border-color: var(--fs-primary);
+    }
+
+    #Forms-1 .fs-file-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    #Forms-1 .fs-file-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--fs-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      margin-bottom: 8px;
+    }
+
+    #Forms-1 .fs-file-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--fs-text-main);
+    }
+
+    #Forms-1 .fs-file-label span {
+      color: var(--fs-primary);
+      text-decoration: underline;
+    }
+
+    #Forms-1 .fs-file-meta {
+      font-size: 12px;
+      color: var(--fs-text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       Validation & Error States
+       ========================================================================== */
+    #Forms-1 .fs-error-msg {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--fs-error);
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    #Forms-1 .fs-field.has-error .fs-error-msg {
+      display: flex;
+    }
+
+    #Forms-1 .fs-field.has-error .fs-input,
+    #Forms-1 .fs-field.has-error .fs-select,
+    #Forms-1 .fs-field.has-error .fs-textarea,
+    #Forms-1 .fs-field.has-error .fs-file-drop,
+    #Forms-1 .fs-field.has-error .fs-choice-pill {
+      border-color: var(--fs-error);
+      background-color: #fffafa;
+    }
+
+    #Forms-1 .fs-field.has-error .fs-input:focus,
+    #Forms-1 .fs-field.has-error .fs-select:focus,
+    #Forms-1 .fs-field.has-error .fs-textarea:focus {
+      box-shadow: 0 0 0 3.5px var(--fs-error-soft);
+    }
+
+    /* ==========================================================================
+       Submission Feedback Banner & Actions
+       ========================================================================== */
+    #Forms-1 .fs-feedback-banner {
+      display: none;
+      padding: 16px 18px;
+      border-radius: var(--fs-radius-md);
+      font-size: 14px;
+      align-items: flex-start;
+      gap: 12px;
+      animation: fsFadeIn 0.25s ease-out;
+    }
+
+    #Forms-1 .fs-feedback-banner.is-success {
+      display: flex;
+      background-color: var(--fs-success-bg);
+      border: 1.5px solid var(--fs-success-border);
+      color: #065f46;
+    }
+
+    #Forms-1 .fs-feedback-banner.is-error {
+      display: flex;
+      background-color: #fef2f2;
+      border: 1.5px solid #fecaca;
+      color: #991b1b;
+    }
+
+    #Forms-1 .fs-feedback-icon {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    #Forms-1 .fs-feedback-content strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    #Forms-1 .fs-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    #Forms-1 .fs-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: var(--fs-radius-sm);
+      cursor: pointer;
+      transition: all var(--fs-transition);
+      border: 1.5px solid transparent;
+    }
+
+    #Forms-1 .fs-btn-secondary {
+      background: #ffffff;
+      color: var(--fs-text-main);
+      border-color: var(--fs-border);
+    }
+
+    #Forms-1 .fs-btn-secondary:hover {
+      background: var(--fs-bg-input);
+      border-color: #9ca3af;
+    }
+
+    #Forms-1 .fs-btn-primary {
+      background: var(--fs-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    #Forms-1 .fs-btn-primary:hover {
+      background: var(--fs-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    #Forms-1 .fs-btn-primary:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fsFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       Responsive Media Queries
+       ========================================================================== */
+    @media (max-width: 768px) {
+      #Forms-1 {
+        padding: 20px 12px;
+      }
+
+      #Forms-1 .fs-header {
+        padding: 24px 20px 18px;
+      }
+
+      #Forms-1 .fs-title {
+        font-size: 20px;
+      }
+
+      #Forms-1 .fs-form {
+        padding: 22px 20px 26px;
+        gap: 22px;
+      }
+
+      #Forms-1 .fs-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      #Forms-1 .fs-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      #Forms-1 .fs-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+    #Forms-1.is_mobile {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 20px 12px;
+    }
+
+    #Forms-1.is_mobile .fs-header {
+      padding: 24px 20px 18px;
+    }
+
+    #Forms-1.is_mobile .fs-title {
+      font-size: 20px;
+    }
+
+    #Forms-1.is_mobile .fs-form {
+      padding: 22px 20px 26px;
+      gap: 22px;
+    }
+
+    #Forms-1.is_mobile .fs-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    #Forms-1.is_mobile .fs-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+
+    #Forms-1.is_mobile .fs-btn {
+      width: 100%;
+      text-align: center;
+    }
+  </style>
+
+  <div class="fs-card">
+    <div class="fs-header">
+      <span class="fs-badge">Unified Input Suite</span>
+      <h2 class="fs-title">Project &amp; Account Registration</h2>
+      <p class="fs-subtitle">Complete the details below. Every input type shares a unified design system with instant client-side validation.</p>
+    </div>
+
+    <form class="fs-form" novalidate>
+      <!-- Section 1: Identity & Credentials -->
+      <div class="fs-section">
+        <h3 class="fs-section-title">1. Identity &amp; Contact</h3>
+        <div class="fs-grid">
+          <!-- Text Input -->
+          <div class="fs-field" data-validate="required">
+            <label class="fs-label" for="fs-fullname">Full Name <span class="fs-req">*</span></label>
+            <div class="fs-input-wrap">
+              <input class="fs-input" type="text" id="fs-fullname" name="fullname" placeholder="e.g. Jordan Vance" required />
+            </div>
+            <span class="fs-error-msg">Please enter your full name.</span>
+          </div>
+
+          <!-- Email Input -->
+          <div class="fs-field" data-validate="email">
+            <label class="fs-label" for="fs-email">Work Email <span class="fs-req">*</span></label>
+            <div class="fs-input-wrap">
+              <input class="fs-input" type="email" id="fs-email" name="email" placeholder="jordan@company.com" required />
+            </div>
+            <span class="fs-error-msg">Please enter a valid email address.</span>
+          </div>
+
+          <!-- Password Input with Show/Hide Toggle -->
+          <div class="fs-field" data-validate="password">
+            <label class="fs-label" for="fs-password">
+              <span>Passphrase <span class="fs-req">*</span></span>
+              <span class="fs-hint">Min. 8 chars</span>
+            </label>
+            <div class="fs-input-wrap fs-has-suffix">
+              <input class="fs-input" type="password" id="fs-password" name="password" placeholder="••••••••" minlength="8" required />
+              <button type="button" class="fs-suffix-btn" data-toggle-pw aria-label="Toggle password visibility">Show</button>
+            </div>
+            <span class="fs-error-msg">Passphrase must be at least 8 characters long.</span>
+          </div>
+
+          <!-- Telephone Input -->
+          <div class="fs-field" data-validate="tel">
+            <label class="fs-label" for="fs-phone">Phone Number <span class="fs-req">*</span></label>
+            <div class="fs-input-wrap">
+              <input class="fs-input" type="tel" id="fs-phone" name="phone" placeholder="+1 (555) 234-5678" required />
+            </div>
+            <span class="fs-error-msg">Enter a valid phone number (at least 7 digits).</span>
+          </div>
+
+          <!-- URL Input -->
+          <div class="fs-field" data-validate="url">
+            <label class="fs-label" for="fs-website">
+              <span>Portfolio / Website</span>
+              <span class="fs-hint">Optional</span>
+            </label>
+            <div class="fs-input-wrap">
+              <input class="fs-input" type="url" id="fs-website" name="website" placeholder="https://example.com" />
+            </div>
+            <span class="fs-error-msg">Please enter a valid URL starting with http:// or https://.</span>
+          </div>
+
+          <!-- Search Input with Datalist -->
+          <div class="fs-field">
+            <label class="fs-label" for="fs-city">
+              <span>Primary Hub (Search)</span>
+              <span class="fs-hint">Autocomplete</span>
+            </label>
+            <div class="fs-input-wrap fs-has-prefix">
+              <span class="fs-prefix-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input class="fs-input" type="search" id="fs-city" name="city" list="fs-hub-list" placeholder="Search city..." />
+              <datalist id="fs-hub-list">
+                <option value="New York, USA"></option>
+                <option value="London, UK"></option>
+                <option value="Cairo, Egypt"></option>
+                <option value="Tokyo, Japan"></option>
+                <option value="Berlin, Germany"></option>
+              </datalist>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Scheduling & Parameters -->
+      <div class="fs-section">
+        <h3 class="fs-section-title">2. Scheduling &amp; Configuration</h3>
+        <div class="fs-grid">
+          <!-- Select Dropdown -->
+          <div class="fs-field" data-validate="required">
+            <label class="fs-label" for="fs-role">Department / Role <span class="fs-req">*</span></label>
+            <select class="fs-select" id="fs-role" name="role" required>
+              <option value="">Select a department...</option>
+              <option value="engineering">Product Engineering</option>
+              <option value="design">UI/UX Design Systems</option>
+              <option value="operations">Cloud Operations</option>
+              <option value="marketing">Growth &amp; Analytics</option>
+            </select>
+            <span class="fs-error-msg">Please select a department from the list.</span>
+          </div>
+
+          <!-- Number Input -->
+          <div class="fs-field" data-validate="number">
+            <label class="fs-label" for="fs-seats">Team Seats (1–50) <span class="fs-req">*</span></label>
+            <div class="fs-input-wrap">
+              <input class="fs-input" type="number" id="fs-seats" name="seats" min="1" max="50" value="5" required />
+            </div>
+            <span class="fs-error-msg">Please choose a seat count between 1 and 50.</span>
+          </div>
+
+          <!-- Date Input -->
+          <div class="fs-field" data-validate="required">
+            <label class="fs-label" for="fs-date">Kickoff Date <span class="fs-req">*</span></label>
+            <input class="fs-input" type="date" id="fs-date" name="date" required />
+            <span class="fs-error-msg">Please choose a kickoff date.</span>
+          </div>
+
+          <!-- Time Input -->
+          <div class="fs-field">
+            <label class="fs-label" for="fs-time">Preferred Sync Time</label>
+            <input class="fs-input" type="time" id="fs-time" name="time" value="10:30" />
+          </div>
+
+          <!-- Range Slider -->
+          <div class="fs-field">
+            <label class="fs-label" for="fs-budget">
+              <span>Monthly Allocation</span>
+              <span class="fs-hint">Slide to adjust</span>
+            </label>
+            <div class="fs-range-wrap">
+              <input class="fs-range" type="range" id="fs-budget" name="budget" min="500" max="10000" step="250" value="3500" />
+              <span class="fs-range-val" data-range-output>$3,500</span>
+            </div>
+          </div>
+
+          <!-- Color Picker -->
+          <div class="fs-field">
+            <label class="fs-label" for="fs-brandcolor">
+              <span>Workspace Accent</span>
+              <span class="fs-hint">Brand swatch</span>
+            </label>
+            <label class="fs-color-wrap" for="fs-brandcolor">
+              <input class="fs-color" type="color" id="fs-brandcolor" name="brandcolor" value="#4f46e5" />
+              <span class="fs-color-hex" data-color-output>#4F46E5</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Preferences & Attachments -->
+      <div class="fs-section">
+        <h3 class="fs-section-title">3. Preferences &amp; Brief</h3>
+
+        <!-- Radio Group -->
+        <div class="fs-field" data-validate="radio">
+          <label class="fs-label">Deployment Environment <span class="fs-req">*</span></label>
+          <div class="fs-choice-group">
+            <label class="fs-choice-pill">
+              <input type="radio" name="env" value="cloud" />
+              <span>Managed Cloud</span>
+            </label>
+            <label class="fs-choice-pill">
+              <input type="radio" name="env" value="hybrid" />
+              <span>Hybrid VPC</span>
+            </label>
+            <label class="fs-choice-pill">
+              <input type="radio" name="env" value="onprem" />
+              <span>On-Premises</span>
+            </label>
+          </div>
+          <span class="fs-error-msg">Please select one deployment environment.</span>
+        </div>
+
+        <!-- Checkbox Group -->
+        <div class="fs-field">
+          <label class="fs-label">Enabled Modules</label>
+          <div class="fs-choice-group">
+            <label class="fs-choice-pill">
+              <input type="checkbox" name="modules" value="analytics" checked />
+              <span>Real-Time Telemetry</span>
+            </label>
+            <label class="fs-choice-pill">
+              <input type="checkbox" name="modules" value="sso" />
+              <span>SAML / SSO</span>
+            </label>
+            <label class="fs-choice-pill">
+              <input type="checkbox" name="modules" value="webhooks" />
+              <span>Event Webhooks</span>
+            </label>
+            <label class="fs-choice-pill">
+              <input type="checkbox" name="modules" value="audit" />
+              <span>Audit Logs</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- File Upload -->
+        <div class="fs-field" data-validate="file">
+          <label class="fs-label" for="fs-file">
+            <span>Architecture Brief (PDF or PNG)</span>
+            <span class="fs-hint">Max 5MB</span>
+          </label>
+          <div class="fs-file-drop" data-file-drop>
+            <input class="fs-file-input" type="file" id="fs-file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
+            <div class="fs-file-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            </div>
+            <div class="fs-file-label" data-file-name><span>Click to upload</span> or drag and drop</div>
+            <div class="fs-file-meta">Optional supporting specification document</div>
+          </div>
+          <span class="fs-error-msg">File exceeds the 5MB size limit.</span>
+        </div>
+
+        <!-- Textarea -->
+        <div class="fs-field" data-validate="textarea">
+          <label class="fs-label" for="fs-notes">
+            <span>Project Objectives <span class="fs-req">*</span></span>
+            <span class="fs-hint" data-char-count>0 / 300</span>
+          </label>
+          <textarea class="fs-textarea" id="fs-notes" name="notes" maxlength="300" placeholder="Briefly describe your goals, timeline constraints, or custom requirements..." required></textarea>
+          <span class="fs-error-msg">Please write at least 10 characters describing your objectives.</span>
+        </div>
+
+        <!-- Toggle Switch -->
+        <div class="fs-field" data-validate="terms">
+          <div class="fs-switch-row">
+            <div class="fs-switch-text">
+              <span class="fs-switch-title">Accept Service Terms &amp; Telemetry Policy <span class="fs-req">*</span></span>
+              <span class="fs-switch-desc">Confirm that you agree to the platform usage guidelines.</span>
+            </div>
+            <label class="fs-switch" aria-label="Accept terms">
+              <input type="checkbox" id="fs-terms" name="terms" required />
+              <span class="fs-slider"></span>
+            </label>
+          </div>
+          <span class="fs-error-msg">You must enable this toggle to submit the form.</span>
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div class="fs-feedback-banner" role="status" aria-live="polite" data-feedback-banner>
+        <div class="fs-feedback-icon" data-feedback-icon></div>
+        <div class="fs-feedback-content" data-feedback-content></div>
+      </div>
+
+      <!-- Submit & Reset Actions -->
+      <div class="fs-actions">
+        <button type="reset" class="fs-btn fs-btn-secondary">Reset Form</button>
+        <button type="submit" class="fs-btn fs-btn-primary">Submit Registration</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#Forms-1');
+      if (!root) return;
+
+      const form = root.querySelector('.fs-form');
+      const banner = root.querySelector('[data-feedback-banner]');
+      const bannerIcon = root.querySelector('[data-feedback-icon]');
+      const bannerContent = root.querySelector('[data-feedback-content]');
+
+      // 1. Password Show/Hide Toggle
+      const pwToggle = root.querySelector('[data-toggle-pw]');
+      const pwInput = root.querySelector('#fs-password');
+      if (pwToggle && pwInput) {
+        pwToggle.addEventListener('click', function () {
+          const isPassword = pwInput.type === 'password';
+          pwInput.type = isPassword ? 'text' : 'password';
+          pwToggle.textContent = isPassword ? 'Hide' : 'Show';
+        });
+      }
+
+      // 2. Range Slider Live Value
+      const rangeInput = root.querySelector('#fs-budget');
+      const rangeOutput = root.querySelector('[data-range-output]');
+      if (rangeInput && rangeOutput) {
+        const updateRange = () => {
+          const formatted = Number(rangeInput.value).toLocaleString('en-US');
+          rangeOutput.textContent = '$' + formatted;
+        };
+        rangeInput.addEventListener('input', updateRange);
+      }
+
+      // 3. Color Picker Live Hex
+      const colorInput = root.querySelector('#fs-brandcolor');
+      const colorOutput = root.querySelector('[data-color-output]');
+      if (colorInput && colorOutput) {
+        colorInput.addEventListener('input', function () {
+          colorOutput.textContent = colorInput.value.toUpperCase();
+        });
+      }
+
+      // 4. Textarea Character Counter
+      const notesInput = root.querySelector('#fs-notes');
+      const charCount = root.querySelector('[data-char-count]');
+      if (notesInput && charCount) {
+        notesInput.addEventListener('input', function () {
+          charCount.textContent = `${notesInput.value.length} / 300`;
+        });
+      }
+
+      // 5. File Upload Dropzone & Preview
+      const fileDrop = root.querySelector('[data-file-drop]');
+      const fileInput = root.querySelector('#fs-file');
+      const fileNameLabel = root.querySelector('[data-file-name]');
+      if (fileDrop && fileInput && fileNameLabel) {
+        ['dragenter', 'dragover'].forEach((evt) => {
+          fileDrop.addEventListener(evt, (e) => {
+            e.preventDefault();
+            fileDrop.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          fileDrop.addEventListener(evt, () => {
+            fileDrop.classList.remove('is-dragover');
+          });
+        });
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const sizeKB = Math.round(file.size / 1024);
+            fileNameLabel.innerHTML = `Selected: <span>${file.name}</span> (${sizeKB} KB)`;
+          } else {
+            fileNameLabel.innerHTML = `<span>Click to upload</span> or drag and drop`;
+          }
+        });
+      }
+
+      // 6. Field-level Validation Engine
+      const fields = Array.from(root.querySelectorAll('.fs-field[data-validate]'));
+
+      function validateField(field) {
+        const rule = field.getAttribute('data-validate');
+        let isValid = true;
+
+        if (rule === 'required') {
+          const input = field.querySelector('input, select');
+          isValid = input && input.value.trim() !== '';
+        } else if (rule === 'email') {
+          const input = field.querySelector('input');
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          isValid = input && emailRegex.test(input.value.trim());
+        } else if (rule === 'password') {
+          const input = field.querySelector('input');
+          isValid = input && input.value.length >= 8;
+        } else if (rule === 'tel') {
+          const input = field.querySelector('input');
+          const digits = (input.value.match(/\d/g) || []).length;
+          isValid = digits >= 7;
+        } else if (rule === 'url') {
+          const input = field.querySelector('input');
+          const val = input.value.trim();
+          if (val === '') {
+            isValid = true; // optional field
+          } else {
+            try {
+              const parsed = new URL(val);
+              isValid = parsed.protocol === 'http:' || parsed.protocol === 'https:';
+            } catch (_) {
+              isValid = false;
+            }
+          }
+        } else if (rule === 'number') {
+          const input = field.querySelector('input');
+          const num = Number(input.value);
+          isValid = input.value !== '' && !Number.isNaN(num) && num >= 1 && num <= 50;
+        } else if (rule === 'radio') {
+          const checked = field.querySelector('input[type="radio"]:checked');
+          isValid = Boolean(checked);
+        } else if (rule === 'file') {
+          const input = field.querySelector('input[type="file"]');
+          if (input.files && input.files.length > 0) {
+            isValid = input.files[0].size <= 5 * 1024 * 1024; // 5MB
+          } else {
+            isValid = true;
+          }
+        } else if (rule === 'textarea') {
+          const textarea = field.querySelector('textarea');
+          isValid = textarea && textarea.value.trim().length >= 10;
+        } else if (rule === 'terms') {
+          const checkbox = field.querySelector('input[type="checkbox"]');
+          isValid = checkbox && checkbox.checked;
+        }
+
+        if (isValid) {
+          field.classList.remove('has-error');
+        } else {
+          field.classList.add('has-error');
+        }
+        return isValid;
+      }
+
+      // Live re-validation when user interacts with fields
+      fields.forEach((field) => {
+        const inputs = field.querySelectorAll('input, select, textarea');
+        inputs.forEach((el) => {
+          const eventType = el.type === 'radio' || el.type === 'checkbox' || el.type === 'file' || el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(eventType, function () {
+            if (field.classList.contains('has-error')) {
+              validateField(field);
+            }
+          });
+          el.addEventListener('blur', function () {
+            validateField(field);
+          });
+        });
+      });
+
+      // 7. Prevent Real Submission & Provide Detailed Feedback
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        let firstInvalidField = null;
+        let errorCount = 0;
+
+        fields.forEach((field) => {
+          const valid = validateField(field);
+          if (!valid) {
+            errorCount++;
+            if (!firstInvalidField) firstInvalidField = field;
+          }
+        });
+
+        if (errorCount > 0) {
+          banner.className = 'fs-feedback-banner is-error';
+          bannerIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+          bannerContent.innerHTML = `<strong>Submission Blocked (${errorCount} ${errorCount === 1 ? 'issue' : 'issues'} found)</strong>Please review and correct the highlighted fields above before submitting.`;
+
+          if (firstInvalidField) {
+            const focusTarget = firstInvalidField.querySelector('input, select, textarea');
+            if (focusTarget) focusTarget.focus();
+          }
+        } else {
+          const nameVal = root.querySelector('#fs-fullname').value.trim();
+          const roleSelect = root.querySelector('#fs-role');
+          const roleText = roleSelect.options[roleSelect.selectedIndex].text;
+
+          banner.className = 'fs-feedback-banner is-success';
+          bannerIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+          bannerContent.innerHTML = `<strong>Form Submitted Successfully!</strong>Thank you, ${nameVal}. Your registration for <em>${roleText}</em> has been validated and recorded locally (no network request sent).`;
+        }
+      });
+
+      // 8. Reset Handler
+      form.addEventListener('reset', function () {
+        setTimeout(() => {
+          fields.forEach((field) => field.classList.remove('has-error'));
+          banner.className = 'fs-feedback-banner';
+          if (rangeOutput && rangeInput) rangeOutput.textContent = '$' + Number(rangeInput.value).toLocaleString('en-US');
+          if (colorOutput && colorInput) colorOutput.textContent = colorInput.value.toUpperCase();
+          if (charCount) charCount.textContent = '0 / 300';
+          if (fileNameLabel) fileNameLabel.innerHTML = `<span>Click to upload</span> or drag and drop`;
+          if (pwInput && pwToggle) {
+            pwInput.type = 'password';
+            pwToggle.textContent = 'Show';
+          }
+        }, 0);
+      });
+    })();
+  </script>
+</div>

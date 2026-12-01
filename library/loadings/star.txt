@@ -1,0 +1,81 @@
+<div class="loading" id="Star">
+    <style>
+        @keyframes Basic {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading#Star.pause,
+        .loading#Star.pause div {
+            animation-play-state: paused;
+        }
+
+        .loading#Star {
+            --back: rgb(36, 64, 185);
+            --select: #6b85a5;
+            --star: 30px;
+            --orbit: 55px;
+
+            width: var(--star);
+            height: var(--star);
+            border-radius: 50%;
+            background-color: var(--back);
+            position: relative;
+        }
+
+        .loading#Star div {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+
+            width: var(--orbit);
+            height: var(--orbit);
+
+            border-radius: 50%;
+            border-top: 3px solid var(--select);
+            border-left: 3px solid transparent;
+
+            animation: Basic 1.5s infinite linear reverse;
+        }
+
+        .loading#Star div::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 3px;
+
+            width: 10px;
+            height: 10px;
+
+            border-radius: 50%;
+            background-color: var(--select);
+        }
+
+        .loading#Star div:nth-of-type(2) {
+            animation-duration: 3s;
+            width: calc(var(--orbit) *2);
+            height: calc(var(--orbit) *2);
+        }
+
+        .loading#Star div:nth-of-type(2)::after {
+            top: 8px;
+            left: 12px;
+        }
+
+        .loading#Star div:nth-of-type(3) {
+            animation-duration: 5s;
+            width: calc(var(--orbit) *3);
+            height: calc(var(--orbit) *3);
+        }
+
+        .loading#Star div:nth-of-type(3)::after {
+            top: 20px;
+            left: 16px;
+        }
+    </style>
+    <div></div>
+    <div></div>
+    <div></div>
+</div>

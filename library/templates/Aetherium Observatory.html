@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetherium Observatory — Orbital Telemetry & Deep Space Portal</title>
+    <style>
+        /* =====================================================================
+           1. CSS CUSTOM PROPERTIES (DEEP SPACE OBSIDIAN & TELEMETRY CYAN PALETTE)
+        ====================================================================== */
+        :root {
+            --bg-canvas: #0b0f17;
+            --bg-surface: #121826;
+            --bg-well: #1b2436;
+            --bg-tint: #151d2e;
+            --bg-ink: #06b6d4;
+            --bg-ink-hover: #0891b2;
+            --bg-accent-soft: #162338;
+            --bg-badge: rgba(11, 15, 23, 0.95);
+
+            --border-strong: #334155;
+            --border-base: #1e293b;
+            --border-subtle: #172033;
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --text-inverse: #061018;
+            --text-highlight: #38bdf8;
+            --status-ok: #10b981;
+
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+            --radius-xs: 0.25rem;
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-full: 9999px;
+
+            --topbar-height: 4rem;
+            --sidebar-width: 15.5rem;
+            --sidebar-collapsed-width: 4.5rem;
+            --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.28);
+            --shadow-drawer: 0 20px 35px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        /* =====================================================================
+           2. RESET & BASE DOCUMENT STYLES
+        ====================================================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* =====================================================================
+           3. TYPOGRAPHY & CONTENT BLOCK UTILITIES
+        ====================================================================== */
+        .tag-mono {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-highlight);
+        }
+
+        .meta-mono {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+        }
+
+        .content-copy {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .content-heading-sm {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        .w-90 {
+            width: 90%;
+        }
+
+        .w-80 {
+            width: 80%;
+        }
+
+        .w-70 {
+            width: 70%;
+        }
+
+        .w-60 {
+            width: 60%;
+        }
+
+        .w-45 {
+            width: 45%;
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        /* =====================================================================
+           4. TOP UTILITY HEADER BAR
+        ====================================================================== */
+        .utility-header {
+            position: sticky;
+            top: 0;
+            z-index: 45;
+            height: var(--topbar-height);
+            background-color: var(--bg-surface);
+            border-bottom: 2px solid var(--border-base);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 1024px) {
+            .utility-header {
+                padding: 0 1.5rem;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .rail-toggle-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-base);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .rail-toggle-btn:hover {
+            background-color: var(--bg-well);
+            border-color: var(--border-strong);
+        }
+
+        .rail-toggle-btn svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+        }
+
+        .brand-mark {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-ink);
+            color: var(--text-inverse);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .brand-label-box {
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-base);
+        }
+
+        .header-search-block {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+            max-width: 28rem;
+            height: 2.5rem;
+            padding: 0 0.875rem;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-strong);
+        }
+
+        @media (min-width: 640px) {
+            .header-search-block {
+                display: flex;
+            }
+        }
+
+        .search-left-cluster {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            width: 100%;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-shortcut-pill {
+            padding: 0.15rem 0.45rem;
+            border-radius: var(--radius-xs);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-base);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-icon-block {
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .action-icon-block:hover {
+            border-color: var(--bg-ink);
+            color: var(--text-primary);
+        }
+
+        .action-dot {
+            position: absolute;
+            top: 0.35rem;
+            right: 0.35rem;
+            width: 0.4rem;
+            height: 0.4rem;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-ink);
+        }
+
+        .avatar-block {
+            height: 2.4rem;
+            padding: 0 0.75rem;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-ink);
+            color: var(--text-inverse);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .avatar-circle {
+            width: 1.35rem;
+            height: 1.35rem;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-surface);
+            color: var(--text-highlight);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.58rem;
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           5. APP-SHELL WORKSPACE (SIDEBAR RAIL + MAIN STAGE)
+        ====================================================================== */
+        .app-shell {
+            display: flex;
+            flex: 1;
+            position: relative;
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 48;
+            background-color: rgba(6, 10, 18, 0.72);
+            backdrop-filter: blur(3px);
+        }
+
+        @media (min-width: 1024px) {
+            .drawer-backdrop {
+                display: none !important;
+            }
+        }
+
+        .sidebar-rail {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+            width: var(--sidebar-width);
+            background-color: var(--bg-surface);
+            border-right: 2px solid var(--border-base);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem 0.75rem;
+            transform: translateX(-100%);
+            transition: transform 0.25s ease, width 0.22s ease;
+            box-shadow: var(--shadow-drawer);
+        }
+
+        .sidebar-rail.is-mobile-open {
+            transform: translateX(0);
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar-rail {
+                position: sticky;
+                top: var(--topbar-height);
+                height: calc(100vh - var(--topbar-height));
+                transform: translateX(0);
+                box-shadow: none;
+                z-index: 30;
+                flex-shrink: 0;
+            }
+
+            body.rail-collapsed .sidebar-rail {
+                width: var(--sidebar-collapsed-width);
+            }
+
+            body.rail-collapsed .rail-item-text,
+            body.rail-collapsed .rail-section-title,
+            body.rail-collapsed .rail-footer-card {
+                display: none;
+            }
+
+            body.rail-collapsed .rail-nav-item {
+                justify-content: center;
+                padding: 0.65rem 0;
+            }
+        }
+
+        .rail-mobile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 0.875rem;
+            margin-bottom: 0.875rem;
+            border-bottom: 1px solid var(--border-base);
+        }
+
+        @media (min-width: 1024px) {
+            .rail-mobile-header {
+                display: none;
+            }
+        }
+
+        .rail-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .rail-section-title {
+            padding: 0 0.5rem 0.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .rail-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0.65rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .rail-nav-item:hover {
+            background-color: var(--bg-well);
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .rail-nav-item--active {
+            background-color: var(--bg-ink);
+            border-color: var(--bg-ink);
+            color: var(--text-inverse);
+        }
+
+        .rail-nav-item--active:hover {
+            background-color: var(--bg-ink-hover);
+            color: var(--text-inverse);
+        }
+
+        .rail-icon-box {
+            width: 1.65rem;
+            height: 1.65rem;
+            border-radius: var(--radius-xs);
+            border: 1px solid currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .rail-item-text {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .rail-footer-card {
+            padding: 0.875rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .rail-progress-track {
+            height: 0.5rem;
+            width: 100%;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-well);
+            overflow: hidden;
+        }
+
+        .rail-progress-fill {
+            height: 100%;
+            width: 84%;
+            background-color: var(--bg-ink);
+            border-radius: var(--radius-full);
+        }
+
+        /* =====================================================================
+           6. MAIN STAGE CONTENT CONTAINER
+        ====================================================================== */
+        .main-stage {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stage-inner {
+            width: 100%;
+            max-width: 84rem;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .stage-inner {
+                padding: 2rem 1.75rem 3.5rem;
+                gap: 2.75rem;
+            }
+        }
+
+        /* =====================================================================
+           7. SECTION A: FULL-WIDTH TOP BANNER / CAROUSEL BLOCK
+        ====================================================================== */
+        .carousel-banner {
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-base);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-xs);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .carousel-banner {
+                padding: 1.75rem 2rem;
+            }
+        }
+
+        .banner-meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-base);
+        }
+
+        .carousel-stage {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .carousel-stage {
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 2rem;
+            }
+        }
+
+        .carousel-copy-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .pill-badge {
+            align-self: flex-start;
+            padding: 0.25rem 0.7rem;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-well);
+            border: 1px solid var(--border-strong);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--text-highlight);
+        }
+
+        .banner-title-block {
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-accent-soft);
+            border: 1px solid var(--border-base);
+            padding: 0.75rem 1rem;
+        }
+
+        .banner-title-text {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        .skel-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .banner-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding-top: 0.25rem;
+        }
+
+        .btn-solid-block {
+            height: 2.65rem;
+            padding: 0 1.25rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-ink);
+            border: none;
+            color: var(--text-inverse);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-solid-block:hover {
+            background-color: var(--bg-ink-hover);
+        }
+
+        .btn-dashed-block {
+            height: 2.65rem;
+            padding: 0 1.25rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn-dashed-block:hover {
+            border-color: var(--bg-ink);
+            background-color: var(--bg-well);
+        }
+
+        .carousel-visual-frame {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            border-radius: var(--radius-md);
+            background: radial-gradient(circle at 70% 30%, #164e63 0%, #0f172a 60%, #090d16 100%);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1.25rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .orbital-ring {
+            width: 6.5rem;
+            height: 6.5rem;
+            border-radius: 50%;
+            border: 1px dashed rgba(56, 189, 248, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .orbital-core {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #7dd3fc, #0284c7);
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+        }
+
+        .carousel-controls-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-base);
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .dot-indicator {
+            width: 0.55rem;
+            height: 0.55rem;
+            border-radius: var(--radius-full);
+            background-color: var(--border-strong);
+            border: none;
+            transition: width 0.2s ease, background-color 0.2s ease;
+        }
+
+        .dot-indicator--active {
+            width: 1.65rem;
+            background-color: var(--bg-ink);
+        }
+
+        .carousel-arrows {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .arrow-box {
+            width: 2rem;
+            height: 2rem;
+            border-radius: var(--radius-xs);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-base);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+        }
+
+        .arrow-box:hover {
+            border-color: var(--bg-ink);
+            color: var(--text-highlight);
+        }
+
+        /* =====================================================================
+           8. SECTION B: ASYMMETRIC BENTO GRID SECTION
+        ====================================================================== */
+        .section-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bento-featured {
+                grid-column: span 2;
+            }
+
+            .bento-wide {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-auto-rows: minmax(11.5rem, auto);
+            }
+
+            .bento-featured {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+
+            .bento-stat-a {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .bento-stat-b {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .bento-tall-list {
+                grid-column: span 1;
+                grid-row: span 2;
+            }
+
+            .bento-square-visual {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .bento-wide {
+                grid-column: span 3;
+                grid-row: span 1;
+            }
+        }
+
+        .bento-tile {
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-base);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-xs);
+            transition: border-color 0.18s ease;
+        }
+
+        .bento-tile:hover {
+            border-color: var(--border-strong);
+        }
+
+        .bento-tile--tinted {
+            background-color: var(--bg-tint);
+            border-style: solid;
+        }
+
+        .tile-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .tile-corner-tag {
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius-xs);
+            background-color: var(--bg-well);
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 600;
+            color: var(--text-highlight);
+        }
+
+        .featured-canvas-box {
+            flex: 1;
+            min-height: 11rem;
+            border-radius: var(--radius-md);
+            background: linear-gradient(180deg, #0d1522 0%, #132238 100%);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            gap: 0.75rem;
+        }
+
+        .telemetry-grid-lines {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+        }
+
+        .telemetry-readout {
+            background-color: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border-base);
+            border-radius: var(--radius-xs);
+            padding: 0.5rem 0.65rem;
+        }
+
+        .telemetry-val {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .metric-number-box {
+            height: 2.75rem;
+            width: 82%;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-accent-soft);
+            border: 1px solid var(--border-base);
+            display: flex;
+            align-items: center;
+            padding: 0 0.75rem;
+        }
+
+        .metric-big-num {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .sparkline-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.35rem;
+            height: 2.5rem;
+            padding-top: 0.5rem;
+        }
+
+        .spark-bar {
+            flex: 1;
+            border-radius: 2px 2px 0 0;
+            background-color: var(--border-strong);
+        }
+
+        .spark-bar--peak {
+            background-color: var(--bg-ink);
+        }
+
+        .mini-feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .mini-feed-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.55rem 0.65rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-base);
+        }
+
+        .mini-dot-square {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: var(--radius-xs);
+            background-color: var(--bg-well);
+            border: 1px solid var(--border-strong);
+            color: var(--text-highlight);
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feed-item-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .square-ratio-box {
+            flex: 1;
+            min-height: 6.5rem;
+            border-radius: var(--radius-md);
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.16) 0%, rgba(15, 23, 42, 0.9) 75%);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .wide-tile-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @media (min-width: 640px) {
+            .wide-tile-body {
+                grid-template-columns: 1.4fr 1fr;
+            }
+        }
+
+        .wide-pills-cluster {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .chip-block {
+            padding: 0.4rem 0.75rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-primary);
+        }
+
+        /* =====================================================================
+           9. SECTION C: HORIZONTAL SCROLLING / MULTI-COLUMN MEDIA STRIP
+        ====================================================================== */
+        .media-strip-wrapper {
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-base);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .media-strip-wrapper {
+                padding: 1.5rem;
+            }
+        }
+
+        .media-scroll-track {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(15.5rem, 78%);
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .media-scroll-track {
+                grid-auto-columns: minmax(16rem, 44%);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .media-scroll-track {
+                grid-auto-flow: row;
+                grid-template-columns: repeat(4, 1fr);
+                overflow-x: visible;
+                padding-bottom: 0;
+            }
+        }
+
+        .media-card-item {
+            scroll-snap-align: start;
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-base);
+            border-radius: var(--radius-md);
+            padding: 0.875rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            transition: border-color 0.18s ease;
+        }
+
+        .media-card-item:hover {
+            border-color: var(--bg-ink);
+        }
+
+        .media-thumb-box {
+            aspect-ratio: 4 / 3;
+            width: 100%;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .thumb-nebula-1 {
+            background: radial-gradient(circle at 30% 35%, #0e7490 0%, #1e1b4b 55%, #090d16 100%);
+        }
+
+        .thumb-nebula-2 {
+            background: radial-gradient(circle at 65% 40%, #b45309 0%, #31102f 55%, #090d16 100%);
+        }
+
+        .thumb-nebula-3 {
+            background: radial-gradient(circle at 45% 50%, #047857 0%, #0f172a 60%, #090d16 100%);
+        }
+
+        .thumb-nebula-4 {
+            background: radial-gradient(circle at 50% 30%, #4338ca 0%, #172554 55%, #090d16 100%);
+        }
+
+        .media-card-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* =====================================================================
+           10. SECTION D: MULTI-ROW STRUCTURED FOOTER WITH NEWSLETTER BLOCK
+        ====================================================================== */
+        .editorial-footer {
+            background-color: var(--bg-surface);
+            border-top: 2px solid var(--border-base);
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 84rem;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-container {
+                padding: 2.5rem 1.75rem;
+            }
+        }
+
+        .footer-newsletter-row {
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-newsletter-row {
+                grid-template-columns: 1.2fr 1fr;
+                padding: 1.5rem 2rem;
+            }
+        }
+
+        .newsletter-form-blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+
+        @media (min-width: 480px) {
+            .newsletter-form-blocks {
+                flex-direction: row;
+            }
+        }
+
+        .input-block {
+            flex: 1;
+            height: 2.65rem;
+            padding: 0 0.875rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .input-block:focus {
+            border-color: var(--bg-ink);
+        }
+
+        .footer-directory-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid var(--border-base);
+        }
+
+        @media (min-width: 640px) {
+            .footer-directory-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-directory-row {
+                grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            }
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-col-badge {
+            align-self: flex-start;
+            padding: 0.25rem 0.6rem;
+            border-radius: var(--radius-xs);
+            background-color: var(--bg-well);
+            border: 1px solid var(--border-base);
+        }
+
+        .footer-links-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-link-bar {
+            height: 1.65rem;
+            border-radius: var(--radius-xs);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            padding: 0 0.65rem;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .footer-link-bar:hover {
+            border-color: var(--bg-ink);
+            color: var(--text-primary);
+        }
+
+        .footer-bottom-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.875rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-bottom-row {
+                flex-direction: row;
+            }
+        }
+
+        .legal-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .legal-pill {
+            padding: 0.3rem 0.65rem;
+            border-radius: var(--radius-xs);
+            background-color: var(--bg-tint);
+            border: 1px solid var(--border-base);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+        }
+
+        .legal-pill--status {
+            color: var(--status-ok);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        /* =====================================================================
+           11. FLOATING LIVE VIEWPORT BREAKPOINT INDICATOR BADGE
+        ====================================================================== */
+        .viewport-badge {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 60;
+            background-color: var(--bg-badge);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 0.5rem 0.875rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            user-select: none;
+        }
+
+        .live-pulse {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: var(--radius-full);
+            background-color: var(--text-highlight);
+            animation: beacon 1.8s infinite;
+        }
+
+        .bp-tier-label {
+            font-weight: 700;
+            color: var(--text-highlight);
+        }
+
+        .bp-sep {
+            color: var(--text-muted);
+        }
+
+        @keyframes beacon {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================================
+         SECTION 1: TOP UTILITY HEADER BAR
+    ====================================================================== -->
+    <header class="utility-header">
+        <div class="header-left">
+            <!-- Collapsible Rail / Slide-Out Drawer Toggle Button -->
+            <button id="rail-toggle-btn" type="button" class="rail-toggle-btn" aria-label="Toggle navigation sidebar"
+                aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                </svg>
+            </button>
+
+            <!-- Brand Logo Lockup -->
+            <a href="#" class="brand-lockup" aria-label="Aetherium Observatory Home">
+                <div class="brand-mark">AE//0</div>
+                <div class="brand-label-box">
+                    <span class="tag-mono">AETHERIUM ARRAY</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Global Catalog Search Bar -->
+        <div class="header-search-block" role="search">
+            <div class="search-left-cluster">
+                <span class="meta-mono">[Q]</span>
+                <input id="catalog-search" type="text" class="search-input"
+                    placeholder="Search NORAD ID, exoplanet, or deep-sky sector..."
+                    aria-label="Search telemetry catalog">
+            </div>
+            <span class="search-shortcut-pill">CMD + K</span>
+        </div>
+
+        <!-- Right Utility Action Icon Blocks -->
+        <div class="header-actions">
+            <button type="button" class="action-icon-block" title="Spectrometer Band Filter">BAND</button>
+            <button type="button" class="action-icon-block" title="Solar Flare & Transit Alerts">
+                ALRT
+                <span class="action-dot"></span>
+            </button>
+            <div class="avatar-block" title="Lead Flight Director: Dr. Elena Vance">
+                <span class="avatar-circle">EV</span>
+                <span>FLT-01</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECTION 2: APP-SHELL WORKSPACE (SIDEBAR RAIL + MAIN STAGE)
+    ====================================================================== -->
+    <div class="app-shell">
+
+        <!-- Mobile / Tablet Backdrop -->
+        <div id="drawer-backdrop" class="drawer-backdrop is-hidden"></div>
+
+        <!-- Collapsible Left Sidebar Navigation Rail -->
+        <aside id="sidebar-rail" class="sidebar-rail" aria-label="Workspace Navigation">
+            <div>
+                <!-- Mobile Drawer Header with Close Button -->
+                <div class="rail-mobile-header">
+                    <span class="tag-mono">FLIGHT CONSOLE</span>
+                    <button id="drawer-close-btn" type="button" class="rail-toggle-btn"
+                        aria-label="Close navigation drawer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Primary Rail Group -->
+                <div class="rail-group">
+                    <div class="rail-section-title">OBSERVATORY DECKS</div>
+                    <a href="#top-banner" class="rail-nav-item rail-nav-item--active">
+                        <span class="rail-icon-box">01</span>
+                        <span class="rail-item-text">MISSION BRIEFING</span>
+                    </a>
+                    <a href="#bento-section" class="rail-nav-item">
+                        <span class="rail-icon-box">02</span>
+                        <span class="rail-item-text">TELEMETRY MATRIX</span>
+                    </a>
+                    <a href="#media-strip" class="rail-nav-item">
+                        <span class="rail-icon-box">03</span>
+                        <span class="rail-item-text">DEEP SKY PLATES</span>
+                    </a>
+                    <a href="#footer-section" class="rail-nav-item">
+                        <span class="rail-icon-box">04</span>
+                        <span class="rail-item-text">GROUND STATIONS</span>
+                    </a>
+                </div>
+
+                <!-- Secondary Rail Group -->
+                <div class="rail-group">
+                    <div class="rail-section-title">SUBSYSTEMS</div>
+                    <a href="#bento-section" class="rail-nav-item">
+                        <span class="rail-icon-box">L2</span>
+                        <span class="rail-item-text">LAGRANGE RELAY</span>
+                    </a>
+                    <a href="#media-strip" class="rail-nav-item">
+                        <span class="rail-icon-box">IR</span>
+                        <span class="rail-item-text">INFRARED ARCHIVE</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sidebar Bottom Dish Uplink Quota Widget -->
+            <div class="rail-footer-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="tag-mono">DSN BANDWIDTH</span>
+                    <span class="meta-mono">84%</span>
+                </div>
+                <div class="rail-progress-track">
+                    <div class="rail-progress-fill"></div>
+                </div>
+                <span class="meta-mono">Goldstone 70m Dish • 14.2 Gbps</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Stage + Footer -->
+        <div class="main-stage">
+            <main class="stage-inner">
+
+                <!-- 2A. FULL-WIDTH TOP BANNER / CAROUSEL BLOCK -->
+                <section id="top-banner" class="carousel-banner" aria-label="Featured Mission Dispatch">
+                    <div class="banner-meta-strip">
+                        <span class="tag-mono">SECTOR 01 // ACTIVE MISSION DISPATCH &amp; ORBITAL INSERTION</span>
+                        <span id="banner-telemetry-tag" class="meta-mono">EPOCH 2026.324 • ALTITUDE 1.5M KM (SUN-EARTH
+                            L2)</span>
+                    </div>
+
+                    <div class="carousel-stage">
+                        <div class="carousel-copy-stack">
+                            <span id="banner-badge" class="pill-badge">PRIORITY TELEMETRY • PROBE HELIOS-IX</span>
+                            <div class="banner-title-block w-100">
+                                <h1 id="banner-title" class="banner-title-text">Helios-IX Solar Corona Probe Enters
+                                    Perihelion Window</h1>
+                            </div>
+                            <div class="skel-stack">
+                                <p id="banner-desc" class="content-copy">
+                                    High-gain Ka-band downlink confirmed from 6.1 million km solar offset. Magnetometer
+                                    arrays are capturing real-time Alfven wave turbulence across active sunspot region
+                                    AR-4192.
+                                </p>
+                            </div>
+                            <div class="banner-cta-group">
+                                <a href="#bento-section" class="btn-solid-block">INSPECT LIVE TELEMETRY</a>
+                                <a href="#media-strip" class="btn-dashed-block">DOWNLOAD FITS DATA</a>
+                            </div>
+                        </div>
+
+                        <div class="carousel-visual-frame">
+                            <div class="orbital-ring">
+                                <div class="orbital-core"></div>
+                            </div>
+                            <span id="banner-visual-title" class="tag-mono">[ LIVE ORBITAL VECTOR: 0.041 AU ]</span>
+                            <span id="banner-visual-sub" class="meta-mono">Thermal Shield Temp: 1,370°C • Bus Core:
+                                21.4°C</span>
+                        </div>
+                    </div>
+
+                    <div class="carousel-controls-bar">
+                        <div class="carousel-dots" aria-label="Mission slide selector">
+                            <button type="button" class="dot-indicator dot-indicator--active" data-slide="0"
+                                aria-label="Slide 1"></button>
+                            <button type="button" class="dot-indicator" data-slide="1" aria-label="Slide 2"></button>
+                            <button type="button" class="dot-indicator" data-slide="2" aria-label="Slide 3"></button>
+                            <button type="button" class="dot-indicator" data-slide="3" aria-label="Slide 4"></button>
+                        </div>
+                        <div class="carousel-arrows">
+                            <button id="prev-slide-btn" type="button" class="arrow-box"
+                                aria-label="Previous mission">&lt;</button>
+                            <button id="next-slide-btn" type="button" class="arrow-box"
+                                aria-label="Next mission">&gt;</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2B. ASYMMETRIC BENTO GRID SECTION -->
+                <section id="bento-section" aria-label="Observatory Telemetry Bento Grid">
+                    <div class="section-header-row">
+                        <div>
+                            <span class="tag-mono">SECTOR 02 // REAL-TIME ARRAY TELEMETRY</span>
+                            <div class="meta-mono">Synchronized Sub-Millimeter &amp; Optical Sensor Matrix</div>
+                        </div>
+                        <span class="pill-badge">6 ACTIVE SUBSYSTEMS</span>
+                    </div>
+
+                    <div class="bento-grid">
+                        <!-- Tile 1: Large Featured Block (2x2 on Desktop) -->
+                        <article class="bento-tile bento-featured">
+                            <div class="tile-top-bar">
+                                <span class="tag-mono">ARRAY 01 // SPECTROSCOPIC TRANSIT MONITOR</span>
+                                <span class="tile-corner-tag">TARGET: KEPLER-186F</span>
+                            </div>
+                            <div class="featured-canvas-box">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span class="tag-mono">ATMOSPHERIC ABSORPTION SPECTRUM (1.1 – 5.3 µm)</span>
+                                    <span class="meta-mono" style="color: var(--status-ok);">● LOCKED</span>
+                                </div>
+                                <div class="telemetry-grid-lines">
+                                    <div class="telemetry-readout">
+                                        <div class="meta-mono">H2O VAPOR</div>
+                                        <div class="telemetry-val">142 ppm</div>
+                                    </div>
+                                    <div class="telemetry-readout">
+                                        <div class="meta-mono">CH4 TRACE</div>
+                                        <div class="telemetry-val">18.4 ppb</div>
+                                    </div>
+                                    <div class="telemetry-readout">
+                                        <div class="meta-mono">SIGNAL SNR</div>
+                                        <div class="telemetry-val">41.8 dB</div>
+                                    </div>
+                                </div>
+                                <span class="meta-mono">Integration Window: 4h 18m • Interferometer Baseline: 16.4
+                                    km</span>
+                            </div>
+                            <div class="skel-stack">
+                                <h2 class="content-heading-sm">Near-Infrared Transmission Spectroscopy Pass #408</h2>
+                                <p class="content-copy">
+                                    Atmospheric limb refraction confirms distinct water-vapor absorption bands during
+                                    secondary eclipse ingress without stellar spot contamination.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Tile 2: Metric / Stat Block A (1x1) -->
+                        <article class="bento-tile bento-stat-a">
+                            <div class="tile-top-bar">
+                                <span class="tag-mono">SOLAR FLUX</span>
+                                <span class="tile-corner-tag">+14.2 SFU</span>
+                            </div>
+                            <div class="metric-number-box">
+                                <span class="metric-big-num">168.4 sfu</span>
+                            </div>
+                            <div class="sparkline-bars" aria-hidden="true">
+                                <span class="spark-bar" style="height: 40%;"></span>
+                                <span class="spark-bar" style="height: 65%;"></span>
+                                <span class="spark-bar" style="height: 50%;"></span>
+                                <span class="spark-bar" style="height: 85%;"></span>
+                                <span class="spark-bar spark-bar--peak" style="height: 100%;"></span>
+                                <span class="spark-bar" style="height: 70%;"></span>
+                            </div>
+                        </article>
+
+                        <!-- Tile 3: Tall Stacked List / Feed Block (1x2 on Desktop) -->
+                        <article class="bento-tile bento-tall-list">
+                            <div class="tile-top-bar">
+                                <span class="tag-mono">TRANSIT LOG</span>
+                                <span class="tile-corner-tag">UTC LIVE</span>
+                            </div>
+                            <div class="mini-feed-list">
+                                <div class="mini-feed-row">
+                                    <span class="mini-dot-square">01</span>
+                                    <div class="skel-stack w-100">
+                                        <div class="feed-item-title">ISS-Zarya Meridian Pass</div>
+                                        <div class="meta-mono">Elev 78° • Mag -3.8 • 17:12 UTC</div>
+                                    </div>
+                                </div>
+                                <div class="mini-feed-row">
+                                    <span class="mini-dot-square">02</span>
+                                    <div class="skel-stack w-100">
+                                        <div class="feed-item-title">2026-XQ4 Near-Earth Flyby</div>
+                                        <div class="meta-mono">Dist 1.8 LD • Vel 19.4 km/s</div>
+                                    </div>
+                                </div>
+                                <div class="mini-feed-row">
+                                    <span class="mini-dot-square">03</span>
+                                    <div class="skel-stack w-100">
+                                        <div class="feed-item-title">Pulsar PSR B1919+21 Sync</div>
+                                        <div class="meta-mono">Period 1.337s • Drift 0.002 ns</div>
+                                    </div>
+                                </div>
+                                <div class="mini-feed-row">
+                                    <span class="mini-dot-square">04</span>
+                                    <div class="skel-stack w-100">
+                                        <div class="feed-item-title">Europa Clipper Ka-Downlink</div>
+                                        <div class="meta-mono">Canberra DSN-43 • 22:05 UTC</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#media-strip" class="btn-dashed-block w-100" style="height: 2.1rem;">OPEN EPHEMERIS
+                                LOG</a>
+                        </article>
+
+                        <!-- Tile 4: Metric / Stat Block B (1x1) -->
+                        <article class="bento-tile bento-stat-b">
+                            <div class="tile-top-bar">
+                                <span class="tag-mono">SEEING INDEX</span>
+                                <span class="tile-corner-tag">0.42 ARCSEC</span>
+                            </div>
+                            <div class="metric-number-box">
+                                <span class="metric-big-num">99.4% CLR</span>
+                            </div>
+                            <div class="skel-stack">
+                                <span class="meta-mono">Atacama Plateau • PWV 0.65 mm</span>
+                                <span class="meta-mono">Adaptive Optics Loop: 2.4 kHz</span>
+                            </div>
+                        </article>
+
+                        <!-- Tile 5: Square Visual Block (1x1) -->
+                        <article class="bento-tile bento-square-visual bento-tile--tinted">
+                            <div class="tile-top-bar">
+                                <span class="tag-mono">MAGNETOSPHERE</span>
+                                <span class="tile-corner-tag">KP-3</span>
+                            </div>
+                            <div class="square-ratio-box">
+                                <span class="tag-mono">Bz: -2.4 nT</span>
+                                <span class="meta-mono">Solar Wind: 412 km/s</span>
+                            </div>
+                        </article>
+
+                        <!-- Tile 6: Wide Horizontal Summary Block (3x1 on Desktop) -->
+                        <article class="bento-tile bento-wide bento-tile--tinted">
+                            <div class="tile-top-bar">
+                                <span class="tag-mono">ARRAY 06 // ACTIVE INTERFEROMETER NODES &amp; WAVELENGTH
+                                    BANDS</span>
+                                <span class="tile-corner-tag">4 GLOBAL SITES</span>
+                            </div>
+                            <div class="wide-tile-body">
+                                <div class="skel-stack">
+                                    <h3 class="content-heading-sm">Very Long Baseline Interferometry (VLBI) Synchronized
+                                    </h3>
+                                    <p class="content-copy">Hydrogen maser atomic clocks aligned within 4 picoseconds
+                                        across Atacama, Mauna Kea, La Palma, and Sutherland.</p>
+                                </div>
+                                <div class="wide-pills-cluster">
+                                    <span class="chip-block">H-ALPHA 656nm</span>
+                                    <span class="chip-block">O-III 500.7nm</span>
+                                    <span class="chip-block">SUB-MM 850µm</span>
+                                    <span class="chip-block">X-RAY 2–10keV</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 2C. HORIZONTAL SCROLLING / MULTI-COLUMN MEDIA GALLERY STRIP -->
+                <section id="media-strip" class="media-strip-wrapper" aria-label="Calibrated Deep Sky Plates">
+                    <div class="section-header-row">
+                        <div>
+                            <span class="tag-mono">SECTOR 03 // CALIBRATED DEEP-SKY SURVEY PLATES</span>
+                            <div class="meta-mono">False-Color Narrowband Composites • 16-Bit Radiometric FITS</div>
+                        </div>
+                        <span class="pill-badge">SURVEY BATCH 2026-Q4</span>
+                    </div>
+
+                    <div class="media-scroll-track">
+                        <!-- Media Item 01 -->
+                        <article class="media-card-item">
+                            <div class="media-thumb-box thumb-nebula-1">
+                                <span class="tag-mono">NGC 3372</span>
+                                <span class="meta-mono">RA 10h 45m • DEC -59° 52'</span>
+                            </div>
+                            <h3 class="media-card-title">Carina Pillar Ionization Front</h3>
+                            <span class="meta-mono">Exp: 18.5 hrs • Hubble Palette (SHO)</span>
+                        </article>
+
+                        <!-- Media Item 02 -->
+                        <article class="media-card-item">
+                            <div class="media-thumb-box thumb-nebula-2">
+                                <span class="tag-mono">MESSIER 87*</span>
+                                <span class="meta-mono">RA 12h 30m • DEC +12° 23'</span>
+                            </div>
+                            <h3 class="media-card-title">Relativistic Jet Polarimetry Map</h3>
+                            <span class="meta-mono">Freq: 230 GHz • Angular Res: 20 µas</span>
+                        </article>
+
+                        <!-- Media Item 03 -->
+                        <article class="media-card-item">
+                            <div class="media-thumb-box thumb-nebula-3">
+                                <span class="tag-mono">IC 1805</span>
+                                <span class="meta-mono">RA 02h 32m • DEC +61° 27'</span>
+                            </div>
+                            <h3 class="media-card-title">Melotte 15 Stellar Nursery Core</h3>
+                            <span class="meta-mono">Exp: 14.0 hrs • O-III / H-Alpha Bi-Color</span>
+                        </article>
+
+                        <!-- Media Item 04 -->
+                        <article class="media-card-item">
+                            <div class="media-thumb-box thumb-nebula-4">
+                                <span class="tag-mono">ABELL 2744</span>
+                                <span class="meta-mono">RA 00h 14m • DEC -30° 23'</span>
+                            </div>
+                            <h3 class="media-card-title">Pandora Cluster Lensing Arcs</h3>
+                            <span class="meta-mono">Redshift z = 0.308 • NIRCam Mosaic</span>
+                        </article>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- =====================================================================
+                 SECTION 3: MULTI-ROW STRUCTURED FOOTER WITH NEWSLETTER BLOCK
+            ====================================================================== -->
+            <footer id="footer-section" class="editorial-footer">
+                <div class="footer-container">
+
+                    <!-- Footer Row 1: Telemetry Dispatch Subscription Block -->
+                    <div class="footer-newsletter-row">
+                        <div class="skel-stack">
+                            <span class="tag-mono">TRANSIENT ALERT DISPATCH // TELEGRAM &amp; EPHEMERIS FEED</span>
+                            <h2 class="content-heading-sm">Receive Immediate Supernova &amp; Geomagnetic Storm Bulletins
+                            </h2>
+                            <p class="content-copy">Automated GCN circulars and FITS data release notifications
+                                dispatched directly to your research inbox.</p>
+                        </div>
+                        <form id="dispatch-form" class="newsletter-form-blocks">
+                            <input id="dispatch-email" type="email" required class="input-block"
+                                placeholder="astronomer@observatory.org" aria-label="Research email address">
+                            <button type="submit" class="btn-solid-block">SUBSCRIBE FEED</button>
+                        </form>
+                    </div>
+
+                    <!-- Footer Row 2: Brand Info + 3 Directory Link Columns -->
+                    <div class="footer-directory-row">
+                        <div class="footer-col">
+                            <div class="brand-lockup">
+                                <div class="brand-mark">AE//0</div>
+                                <span class="tag-mono">AETHERIUM OBSERVATORY</span>
+                            </div>
+                            <p class="content-copy" style="max-width: 19rem;">
+                                Open-access multi-wavelength astrophysics consortium operating high-altitude optical
+                                arrays and deep-space Ka-band telemetry relays.
+                            </p>
+                        </div>
+
+                        <div class="footer-col">
+                            <div class="footer-col-badge">
+                                <span class="tag-mono">DATA ARCHIVES</span>
+                            </div>
+                            <ul class="footer-links-stack">
+                                <li><a href="#media-strip" class="footer-link-bar w-90">FITS Sky Survey Releases</a>
+                                </li>
+                                <li><a href="#bento-section" class="footer-link-bar w-80">Exoplanet Light Curves</a>
+                                </li>
+                                <li><a href="#top-banner" class="footer-link-bar w-80">Heliospheric Magnetograms</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <div class="footer-col-badge">
+                                <span class="tag-mono">INSTRUMENTATION</span>
+                            </div>
+                            <ul class="footer-links-stack">
+                                <li><a href="#bento-section" class="footer-link-bar w-90">Adaptive Optics Telemetry</a>
+                                </li>
+                                <li><a href="#bento-section" class="footer-link-bar w-80">VLBI Atomic Clock Sync</a>
+                                </li>
+                                <li><a href="#media-strip" class="footer-link-bar w-80">Spectrograph Calibration</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <div class="footer-col-badge">
+                                <span class="tag-mono">OBSERVING TIME</span>
+                            </div>
+                            <ul class="footer-links-stack">
+                                <li><a href="#footer-section" class="footer-link-bar w-90">Director's Discretionary</a>
+                                </li>
+                                <li><a href="#footer-section" class="footer-link-bar w-80">Cycle 14 Proposal Portal</a>
+                                </li>
+                                <li><a href="#footer-section" class="footer-link-bar w-80">Live Weather &amp; Seeing
+                                        API</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Footer Row 3: Bottom Copyright & Legal Pills -->
+                    <div class="footer-bottom-row">
+                        <span class="legal-pill">© 2026 AETHERIUM ASTROPHYSICS CONSORTIUM</span>
+                        <div class="legal-pills">
+                            <span class="legal-pill">IAU CODE: X09</span>
+                            <span class="legal-pill">OPEN DATA LICENSE (CC-BY 4.0)</span>
+                            <span class="legal-pill legal-pill--status">TELEMETRY: NOMINAL</span>
+                        </div>
+                    </div>
+
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         VANILLA JAVASCRIPT: SIDEBAR RAIL, CAROUSEL DISPATCH & VIEWPORT DETECTOR
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var DESKTOP_BREAKPOINT = 1024;
+            var railToggleBtn = document.getElementById('rail-toggle-btn');
+            var drawerCloseBtn = document.getElementById('drawer-close-btn');
+            var sidebarRail = document.getElementById('sidebar-rail');
+            var drawerBackdrop = document.getElementById('drawer-backdrop');
+            var railNavLinks = document.querySelectorAll('.rail-nav-item');
+
+            /* 1. Responsive Sidebar Rail & Slide-Out Drawer Controller */
+            function openMobileDrawer() {
+                sidebarRail.classList.add('is-mobile-open');
+                drawerBackdrop.classList.remove('is-hidden');
+                railToggleBtn.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeMobileDrawer() {
+                sidebarRail.classList.remove('is-mobile-open');
+                drawerBackdrop.classList.add('is-hidden');
+                railToggleBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            railToggleBtn.addEventListener('click', function () {
+                if (window.innerWidth >= DESKTOP_BREAKPOINT) {
+                    var isCollapsed = document.body.classList.toggle('rail-collapsed');
+                    railToggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+                } else {
+                    if (sidebarRail.classList.contains('is-mobile-open')) {
+                        closeMobileDrawer();
+                    } else {
+                        openMobileDrawer();
+                    }
+                }
+            });
+
+            drawerCloseBtn.addEventListener('click', closeMobileDrawer);
+            drawerBackdrop.addEventListener('click', closeMobileDrawer);
+
+            railNavLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    railNavLinks.forEach(function (item) {
+                        item.classList.remove('rail-nav-item--active');
+                    });
+                    link.classList.add('rail-nav-item--active');
+
+                    if (window.innerWidth < DESKTOP_BREAKPOINT) {
+                        closeMobileDrawer();
+                    }
+                });
+            });
+
+            /* 3. Interactive Mission Dispatch Carousel */
+            var slides = [
+                {
+                    meta: 'EPOCH 2026.324 • ALTITUDE 1.5M KM (SUN-EARTH L2)',
+                    badge: 'PRIORITY TELEMETRY • PROBE HELIOS-IX',
+                    title: 'Helios-IX Solar Corona Probe Enters Perihelion Window',
+                    desc: 'High-gain Ka-band downlink confirmed from 6.1 million km solar offset. Magnetometer arrays are capturing real-time Alfven wave turbulence across active sunspot region AR-4192.',
+                    visTitle: '[ LIVE ORBITAL VECTOR: 0.041 AU ]',
+                    visSub: 'Thermal Shield Temp: 1,370°C • Bus Core: 21.4°C'
+                },
+                {
+                    meta: 'EPOCH 2026.324 • JOVIAN SYSTEM INSERTION',
+                    badge: 'SUB-SURFACE RADAR • EUROPA SOUNDING',
+                    title: 'Ice-Penetrating Radar Detects Liquid Brine Lens at 14 km Depth',
+                    desc: 'VHF sounding passes over chaos terrain Conamara reveal high-dielectric sub-glacial pockets beneath the fractured water-ice crust.',
+                    visTitle: '[ RADAR ECHO PROFILE: 60 MHz ]',
+                    visSub: 'Orbital Altitude: 410 km • Downlink Rate: 4.8 Mbps'
+                },
+                {
+                    meta: 'EPOCH 2026.324 • DEEP FIELD MOSAIC',
+                    badge: 'HIGH-REDSHIFT SURVEY • SECTOR FORNAX',
+                    title: 'Protocluster Galaxy Filament Mapped at Redshift z = 11.4',
+                    desc: 'Thirty-six hours of combined near-infrared integration isolated ionized oxygen emission lines in three gravitationally lensed primordial galaxies.',
+                    visTitle: '[ LYMAN-ALPHA BREAK DETECTED ]',
+                    visSub: 'Lookback Time: 13.38 Gyr • Photometric SNR: 28.4'
+                },
+                {
+                    meta: 'EPOCH 2026.324 • PLANETARY DEFENSE NETWORK',
+                    badge: 'ASTROMETRY UPDATE • 2026-XQ4',
+                    title: 'Radar Doppler Astrometry Refines Apophis-Class Trajectory',
+                    desc: 'Bistatic S-band echoes between Goldstone and Green Bank narrowed orbital uncertainty to less than 42 meters over the next century.',
+                    visTitle: '[ DELAY-DOPPLER ECHO LOCKED ]',
+                    visSub: 'Rotation Period: 6.42 hrs • Diameter: 310m ± 12m'
+                }
+            ];
+
+            var currentSlide = 0;
+            var dots = document.querySelectorAll('.dot-indicator');
+
+            function renderSlide(index) {
+                currentSlide = (index + slides.length) % slides.length;
+                var s = slides[currentSlide];
+                document.getElementById('banner-telemetry-tag').textContent = s.meta;
+                document.getElementById('banner-badge').textContent = s.badge;
+                document.getElementById('banner-title').textContent = s.title;
+                document.getElementById('banner-desc').textContent = s.desc;
+                document.getElementById('banner-visual-title').textContent = s.visTitle;
+                document.getElementById('banner-visual-sub').textContent = s.visSub;
+
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle('dot-indicator--active', i === currentSlide);
+                });
+            }
+
+            document.getElementById('prev-slide-btn').addEventListener('click', function () {
+                renderSlide(currentSlide - 1);
+            });
+
+            document.getElementById('next-slide-btn').addEventListener('click', function () {
+                renderSlide(currentSlide + 1);
+            });
+
+            dots.forEach(function (dot) {
+                dot.addEventListener('click', function () {
+                    renderSlide(Number(dot.getAttribute('data-slide')));
+                });
+            });
+
+            /* 4. Keyboard Shortcut (Cmd/Ctrl + K) for Search & Dispatch Confirmation */
+            var searchInput = document.getElementById('catalog-search');
+            document.addEventListener('keydown', function (e) {
+                if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    searchInput.focus();
+                }
+            });
+
+            var dispatchForm = document.getElementById('dispatch-form');
+            dispatchForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var emailInput = document.getElementById('dispatch-email');
+                var submitBtn = dispatchForm.querySelector('button');
+                submitBtn.textContent = 'DISPATCH ACTIVE';
+                emailInput.value = '';
+                emailInput.placeholder = 'Subscribed to GCN & Ephemeris alerts';
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<div class="loading" id="Sibling">
+    <style>
+        @keyframes Basic {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading#Sibling.pause,
+        .loading#Sibling.pause::after,
+        .loading#Sibling.pause::before {
+            animation-play-state: paused;
+        }
+
+        .loading#Sibling {
+            --back: rgb(36, 64, 185);
+            --select: #6b85a5;
+            --dim: 10px;
+
+            display: flex;
+            align-items: end;
+            height: max-content
+        }
+
+        .loading#Sibling::before,
+        .loading#Sibling::after {
+            content: "";
+            display: block;
+            border-radius: 50%;
+            border: 4px solid var(--back);
+            animation: Basic infinite linear;
+        }
+
+        .loading#Sibling::before {
+            width: var(--dim);
+            height: var(--dim);
+            border-width: 6px;
+            border-left-color: transparent;
+            animation-duration: 0.7s;
+            animation-direction: reverse;
+        }
+
+        .loading#Sibling::after {
+            border-top-color: transparent;
+            width: calc(var(--dim) * 3.5);
+            height: calc(var(--dim) * 3.5);
+            animation-duration: 1.5s;
+        }
+    </style>
+</div>

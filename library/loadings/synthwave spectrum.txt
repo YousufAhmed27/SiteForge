@@ -1,0 +1,288 @@
+<div id="Synthwave-Spectrum-Loader" class="loading" role="status" aria-live="polite"
+    aria-label="Loading Synthwave Spectrum">
+    <style>
+        /* ==========================================================================
+    SYNTHWAVE SPECTRUM LOADER - SCOPED STYLES
+    ========================================================================== */
+        #Synthwave-Spectrum-Loader {
+            --synth-night: #120724;
+            --synth-plum: #260d44;
+            --neon-pink: #ff2a85;
+            --neon-cyan: #00f5d4;
+            --neon-yellow: #fee440;
+            --text-glow: #fdf4ff;
+            --text-dim: #9d7bb8;
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 420px;
+            padding: 40px 24px;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, var(--synth-plum) 0%, var(--synth-night) 100%);
+            color: var(--text-glow);
+            font-family: "Arial Black", Impact, sans-serif;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 42, 133, 0.35);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #Synthwave-Spectrum-Loader *,
+        #Synthwave-Spectrum-Loader *::before,
+        #Synthwave-Spectrum-Loader *::after {
+            box-sizing: border-box;
+        }
+
+        /* Retrowave Sun Disc Behind Bars */
+        #Synthwave-Spectrum-Loader .ssl-sun {
+            position: absolute;
+            top: 48px;
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, var(--neon-yellow) 0%, var(--neon-pink) 75%);
+            box-shadow: 0 0 36px rgba(255, 42, 133, 0.45);
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
+        /* Equalizer Column Stage */
+        #Synthwave-Spectrum-Loader .ssl-bars {
+            position: relative;
+            z-index: 2;
+            height: 130px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding: 0 12px 6px 12px;
+            border-bottom: 2px solid var(--neon-cyan);
+            cursor: pointer;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bar {
+            width: 16px;
+            height: 24px;
+            border-radius: 3px 3px 0 0;
+            background: linear-gradient(180deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+            box-shadow: 0 0 12px rgba(0, 245, 212, 0.45);
+            animation: ssl-eq-bounce 0.9s ease-in-out infinite;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bar:nth-child(1) {
+            animation-delay: 0.0s;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bar:nth-child(2) {
+            animation-delay: 0.12s;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bar:nth-child(3) {
+            animation-delay: 0.24s;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bar:nth-child(4) {
+            animation-delay: 0.36s;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bar:nth-child(5) {
+            animation-delay: 0.24s;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bar:nth-child(6) {
+            animation-delay: 0.12s;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bar:nth-child(7) {
+            animation-delay: 0.0s;
+        }
+
+        /* Readout */
+        #Synthwave-Spectrum-Loader .ssl-hud {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-title {
+            font-size: 13px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+        }
+
+        #Synthwave-Spectrum-Loader .ssl-bpm {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            letter-spacing: 0.12em;
+        }
+
+        /* Pause State */
+        #Synthwave-Spectrum-Loader.pause,
+        #Synthwave-Spectrum-Loader.pause *,
+        #Synthwave-Spectrum-Loader.pause *::before,
+        #Synthwave-Spectrum-Loader.pause *::after {
+            animation-play-state: paused !important;
+            transition: none !important;
+        }
+
+        #Synthwave-Spectrum-Loader.pause .ssl-bars {
+            cursor: default;
+        }
+
+        #Synthwave-Spectrum-Loader.pause .ssl-title {
+            color: var(--neon-yellow);
+        }
+
+        /* Keyframes */
+        @keyframes ssl-eq-bounce {
+
+            0%,
+            100% {
+                height: 22px;
+            }
+
+            50% {
+                height: 118px;
+            }
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 640px) {
+            #Synthwave-Spectrum-Loader {
+                min-height: 350px;
+                padding: 32px 16px;
+                border-radius: 12px;
+            }
+
+            #Synthwave-Spectrum-Loader .ssl-bars {
+                gap: 7px;
+                height: 108px;
+            }
+
+            #Synthwave-Spectrum-Loader .ssl-bar {
+                width: 12px;
+            }
+
+            @keyframes ssl-eq-bounce {
+
+                0%,
+                100% {
+                    height: 18px;
+                }
+
+                50% {
+                    height: 96px;
+                }
+            }
+        }
+
+        /* ==========================================================================
+    MOBILE PREVIEW MIRROR (.is_mobile)
+    ========================================================================== */
+        #Synthwave-Spectrum-Loader {
+            width: 100%;
+            position: relative;
+        }
+
+        #Synthwave-Spectrum-Loader.is_mobile {
+            min-height: 350px;
+            padding: 32px 16px;
+            border-radius: 12px;
+        }
+
+        #Synthwave-Spectrum-Loader.is_mobile .ssl-bars {
+            gap: 7px;
+            height: 108px;
+        }
+
+        #Synthwave-Spectrum-Loader.is_mobile .ssl-bar {
+            width: 12px;
+        }
+    </style>
+
+    <div class="ssl-sun" aria-hidden="true"></div>
+
+    <div class="ssl-bars" title="Click to toggle pause">
+        <span class="ssl-bar"></span>
+        <span class="ssl-bar"></span>
+        <span class="ssl-bar"></span>
+        <span class="ssl-bar"></span>
+        <span class="ssl-bar"></span>
+        <span class="ssl-bar"></span>
+        <span class="ssl-bar"></span>
+    </div>
+
+    <div class="ssl-hud">
+        <div class="ssl-title">SYNTHING AUDIO</div>
+        <div class="ssl-bpm"><span class="ssl-tempo">128</span> BPM &bull; ANALOG BUS</div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('#Synthwave-Spectrum-Loader');
+            if (!root) return;
+
+            const titleEl = root.querySelector('.ssl-title');
+            const tempoEl = root.querySelector('.ssl-tempo');
+            const barsEl = root.querySelector('.ssl-bars');
+
+            let tempo = 128;
+            let timerId = null;
+
+            function isPaused() {
+                return root.classList.contains('pause');
+            }
+
+            function render() {
+                if (titleEl) {
+                    titleEl.textContent = isPaused() ? 'TAPE DECK PAUSED' : 'SYNTHING AUDIO';
+                }
+                if (tempoEl) {
+                    tempoEl.textContent = String(tempo);
+                }
+            }
+
+            function schedule() {
+                if (timerId) window.clearTimeout(timerId);
+                if (isPaused()) return;
+                timerId = window.setTimeout(() => {
+                    if (isPaused()) return;
+                    tempo = 126 + Math.floor(Math.random() * 5);
+                    render();
+                    schedule();
+                }, 500);
+            }
+
+            const observer = new MutationObserver(() => {
+                render();
+                if (isPaused()) {
+                    if (timerId) window.clearTimeout(timerId);
+                } else {
+                    schedule();
+                }
+            });
+
+            observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+            if (barsEl) {
+                barsEl.addEventListener('click', () => {
+                    root.classList.toggle('pause');
+                });
+            }
+
+            render();
+            schedule();
+        })();
+    </script>
+</div>

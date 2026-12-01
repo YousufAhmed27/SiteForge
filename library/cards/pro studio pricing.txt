@@ -1,0 +1,344 @@
+<div id="PricingCard-1">
+  <style>
+    #PricingCard-1 {
+      --pc-bg: #0f172a;
+      --pc-surface: #1e293b;
+      --pc-border: rgba(148, 163, 184, 0.2);
+      --pc-accent: #38bdf8;
+      --pc-accent-glow: rgba(56, 189, 248, 0.25);
+      --pc-text-main: #f8fafc;
+      --pc-text-muted: #94a3b8;
+      --pc-badge-bg: rgba(56, 189, 248, 0.15);
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    #PricingCard-1 *,
+    #PricingCard-1 *::before,
+    #PricingCard-1 *::after {
+      box-sizing: inherit;
+    }
+
+    #PricingCard-1 .pc-card {
+      background: linear-gradient(165deg, var(--pc-surface) 0%, var(--pc-bg) 100%);
+      border: 1px solid var(--pc-border);
+      border-radius: 20px;
+      padding: 32px;
+      color: var(--pc-text-main);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 24px -6px var(--pc-accent-glow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    #PricingCard-1 .pc-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pc-accent);
+    }
+
+    #PricingCard-1 .pc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    #PricingCard-1 .pc-plan-name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    #PricingCard-1 .pc-badge {
+      background: var(--pc-badge-bg);
+      color: var(--pc-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    #PricingCard-1 .pc-desc {
+      margin: 0 0 24px 0;
+      font-size: 0.925rem;
+      line-height: 1.5;
+      color: var(--pc-text-muted);
+    }
+
+    #PricingCard-1 .pc-billing-toggle {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--pc-border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 24px;
+      width: 100%;
+    }
+
+    #PricingCard-1 .pc-toggle-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--pc-text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    #PricingCard-1 .pc-toggle-btn.is-active {
+      background: var(--pc-surface);
+      color: var(--pc-text-main);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    #PricingCard-1 .pc-save-tag {
+      font-size: 0.7rem;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    #PricingCard-1 .pc-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    #PricingCard-1 .pc-currency {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--pc-text-muted);
+    }
+
+    #PricingCard-1 .pc-amount {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    #PricingCard-1 .pc-period {
+      font-size: 0.9rem;
+      color: var(--pc-text-muted);
+    }
+
+    #PricingCard-1 .pc-billing-note {
+      font-size: 0.8rem;
+      color: var(--pc-text-muted);
+      margin: 0 0 24px 0;
+      min-height: 1.2em;
+    }
+
+    #PricingCard-1 .pc-cta {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--pc-accent);
+      color: #0f172a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.15s ease;
+      margin-bottom: 28px;
+    }
+
+    #PricingCard-1 .pc-cta:hover {
+      filter: brightness(1.1);
+    }
+
+    #PricingCard-1 .pc-cta:active {
+      transform: scale(0.98);
+    }
+
+    #PricingCard-1 .pc-divider {
+      height: 1px;
+      background: var(--pc-border);
+      border: none;
+      margin: 0 0 24px 0;
+    }
+
+    #PricingCard-1 .pc-features-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pc-text-muted);
+      margin: 0 0 16px 0;
+    }
+
+    #PricingCard-1 .pc-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #PricingCard-1 .pc-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--pc-text-main);
+    }
+
+    #PricingCard-1 .pc-check {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: var(--pc-accent);
+      margin-top: 1px;
+    }
+
+    @media (max-width: 480px) {
+      #PricingCard-1 {
+        padding: 12px;
+      }
+
+      #PricingCard-1 .pc-card {
+        padding: 24px 20px;
+        border-radius: 16px;
+      }
+
+      #PricingCard-1 .pc-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      #PricingCard-1 .pc-amount {
+        font-size: 2.5rem;
+      }
+
+      #PricingCard-1 .pc-toggle-btn {
+        font-size: 0.8rem;
+        padding: 8px 6px;
+      }
+    }
+  </style>
+
+  <article class="pc-card" aria-label="Pro Plan Pricing">
+    <div class="pc-header">
+      <h3 class="pc-plan-name">Pro Studio</h3>
+      <span class="pc-badge">Most Popular</span>
+    </div>
+
+    <p class="pc-desc">Everything you need to build, deploy, and scale production applications with priority support.</p>
+
+    <div class="pc-billing-toggle" role="group" aria-label="Billing frequency">
+      <button type="button" class="pc-toggle-btn" data-billing="monthly" aria-pressed="false">
+        Monthly
+      </button>
+      <button type="button" class="pc-toggle-btn is-active" data-billing="annual" aria-pressed="true">
+        Annual <span class="pc-save-tag">-20%</span>
+      </button>
+    </div>
+
+    <div class="pc-price-wrap">
+      <span class="pc-currency">$</span>
+      <span class="pc-amount" data-monthly="49" data-annual="39">39</span>
+      <span class="pc-period">/ month</span>
+    </div>
+    <p class="pc-billing-note">Billed $468 annually</p>
+
+    <button type="button" class="pc-cta">Get Started with Pro</button>
+
+    <hr class="pc-divider" />
+
+    <h4 class="pc-features-title">What’s included</h4>
+    <ul class="pc-features">
+      <li class="pc-feature-item">
+        <svg class="pc-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+        </svg>
+        <span>Unlimited active projects &amp; environments</span>
+      </li>
+      <li class="pc-feature-item">
+        <svg class="pc-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+        </svg>
+        <span>100 GB high-speed edge bandwidth</span>
+      </li>
+      <li class="pc-feature-item">
+        <svg class="pc-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+        </svg>
+        <span>Custom domains with automated SSL</span>
+      </li>
+      <li class="pc-feature-item">
+        <svg class="pc-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+        </svg>
+        <span>24/7 priority engineering support</span>
+      </li>
+    </ul>
+  </article>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#PricingCard-1');
+      if (!root) return;
+
+      const toggleButtons = root.querySelectorAll('.pc-toggle-btn');
+      const amountEl = root.querySelector('.pc-amount');
+      const noteEl = root.querySelector('.pc-billing-note');
+      const ctaBtn = root.querySelector('.pc-cta');
+
+      let currentBilling = 'annual';
+
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-billing');
+          if (!mode || mode === currentBilling) return;
+
+          currentBilling = mode;
+
+          toggleButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.classList.toggle('is-active', isSelected);
+            b.setAttribute('aria-pressed', String(isSelected));
+          });
+
+          if (amountEl && noteEl) {
+            const price = amountEl.getAttribute(`data-${mode}`);
+            amountEl.textContent = price;
+            noteEl.textContent =
+              mode === 'annual'
+                ? `Billed $${Number(price) * 12} annually`
+                : 'Billed monthly, cancel anytime';
+          }
+        });
+      });
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', () => {
+          const originalText = ctaBtn.textContent;
+          ctaBtn.textContent = `Selected (${currentBilling === 'annual' ? 'Annual' : 'Monthly'}) ✓`;
+          setTimeout(() => {
+            ctaBtn.textContent = originalText;
+          }, 1600);
+        });
+      }
+    })();
+  </script>
+</div>

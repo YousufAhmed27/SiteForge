@@ -1,0 +1,499 @@
+<div id="Toast-3">
+  <style>
+    #Toast-3 {
+      --t3-bg: #090d16;
+      --t3-panel: #111827;
+      --t3-text: #f0f9ff;
+      --t3-muted: #7dd3fc;
+      --t3-border: rgba(56, 189, 248, 0.25);
+      --t3-info: #00f0ff;
+      --t3-success: #00ff9d;
+      --t3-warning: #ffb800;
+      --t3-error: #ff2a6d;
+      --t3-radius: 6px;
+      --t3-shadow: 0 0 24px rgba(0, 240, 255, 0.14), 0 12px 24px rgba(0, 0, 0, 0.6);
+
+      font-family: "Rajdhani", "Orbitron", "Segoe UI", system-ui, sans-serif;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #Toast-3 *,
+    #Toast-3 *::before,
+    #Toast-3 *::after {
+      box-sizing: border-box;
+    }
+
+    #Toast-3 .t3-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--t3-bg);
+      border: 1px solid var(--t3-border);
+      border-radius: var(--t3-radius);
+      box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.05);
+    }
+
+    #Toast-3 .t3-trigger-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #Toast-3 .t3-trigger {
+      appearance: none;
+      background: var(--t3-panel);
+      color: var(--t3-text);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 4px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    #Toast-3 .t3-trigger:hover {
+      transform: translateY(-1px);
+    }
+
+    #Toast-3 .t3-trigger:active {
+      transform: translateY(1px);
+    }
+
+    #Toast-3 .t3-trigger[data-variant="success"] {
+      border-color: rgba(0, 255, 157, 0.45);
+      color: var(--t3-success);
+    }
+    #Toast-3 .t3-trigger[data-variant="success"]:hover {
+      background: rgba(0, 255, 157, 0.12);
+      box-shadow: 0 0 14px rgba(0, 255, 157, 0.28);
+    }
+
+    #Toast-3 .t3-trigger[data-variant="info"] {
+      border-color: rgba(0, 240, 255, 0.45);
+      color: var(--t3-info);
+    }
+    #Toast-3 .t3-trigger[data-variant="info"]:hover {
+      background: rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.28);
+    }
+
+    #Toast-3 .t3-trigger[data-variant="warning"] {
+      border-color: rgba(255, 184, 0, 0.45);
+      color: var(--t3-warning);
+    }
+    #Toast-3 .t3-trigger[data-variant="warning"]:hover {
+      background: rgba(255, 184, 0, 0.12);
+      box-shadow: 0 0 14px rgba(255, 184, 0, 0.28);
+    }
+
+    #Toast-3 .t3-trigger[data-variant="error"] {
+      border-color: rgba(255, 42, 109, 0.45);
+      color: var(--t3-error);
+    }
+    #Toast-3 .t3-trigger[data-variant="error"]:hover {
+      background: rgba(255, 42, 109, 0.12);
+      box-shadow: 0 0 14px rgba(255, 42, 109, 0.28);
+    }
+
+    #Toast-3 .t3-pos-select {
+      appearance: none;
+      background: var(--t3-panel);
+      color: var(--t3-info);
+      border: 1px solid var(--t3-border);
+      border-radius: 4px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      outline: none;
+    }
+
+    #Toast-3 .t3-showcase {
+      background: var(--t3-bg);
+      border: 1px solid var(--t3-border);
+      border-radius: var(--t3-radius);
+      padding: 16px;
+    }
+
+    #Toast-3 .t3-showcase-label {
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--t3-info);
+    }
+
+    #Toast-3 .t3-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    #Toast-3 .t3-viewport {
+      position: fixed;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 365px;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    #Toast-3 .t3-viewport[data-position="bottom-right"] {
+      bottom: 20px;
+      right: 20px;
+    }
+
+    #Toast-3 .t3-viewport[data-position="bottom-left"] {
+      bottom: 20px;
+      left: 20px;
+    }
+
+    #Toast-3 .t3-viewport[data-position="top-right"] {
+      top: 20px;
+      right: 20px;
+      flex-direction: column-reverse;
+    }
+
+    #Toast-3 .t3-viewport[data-position="top-left"] {
+      top: 20px;
+      left: 20px;
+      flex-direction: column-reverse;
+    }
+
+    #Toast-3 .t3-item {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px 15px;
+      background: linear-gradient(135deg, #111827 0%, #0b1120 100%);
+      color: var(--t3-text);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: var(--t3-radius);
+      box-shadow: var(--t3-shadow);
+    }
+
+    #Toast-3 .t3-item[data-type="success"] {
+      border-color: rgba(0, 255, 157, 0.45);
+    }
+    #Toast-3 .t3-item[data-type="info"] {
+      border-color: rgba(0, 240, 255, 0.45);
+    }
+    #Toast-3 .t3-item[data-type="warning"] {
+      border-color: rgba(255, 184, 0, 0.45);
+    }
+    #Toast-3 .t3-item[data-type="error"] {
+      border-color: rgba(255, 42, 109, 0.5);
+    }
+
+    #Toast-3 .t3-viewport .t3-item {
+      animation: t3GlitchIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #Toast-3 .t3-viewport .t3-item.is-leaving {
+      animation: t3FadeOut 0.2s ease-in forwards;
+    }
+
+    #Toast-3 .t3-tag {
+      flex-shrink: 0;
+      padding: 3px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    #Toast-3 .t3-item[data-type="success"] .t3-tag {
+      background: rgba(0, 255, 157, 0.16);
+      color: var(--t3-success);
+      border: 1px solid rgba(0, 255, 157, 0.4);
+    }
+
+    #Toast-3 .t3-item[data-type="info"] .t3-tag {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--t3-info);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+    }
+
+    #Toast-3 .t3-item[data-type="warning"] .t3-tag {
+      background: rgba(255, 184, 0, 0.16);
+      color: var(--t3-warning);
+      border: 1px solid rgba(255, 184, 0, 0.4);
+    }
+
+    #Toast-3 .t3-item[data-type="error"] .t3-tag {
+      background: rgba(255, 42, 109, 0.18);
+      color: var(--t3-error);
+      border: 1px solid rgba(255, 42, 109, 0.45);
+    }
+
+    #Toast-3 .t3-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #Toast-3 .t3-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--t3-text);
+    }
+
+    #Toast-3 .t3-msg {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #94a3b8;
+    }
+
+    #Toast-3 .t3-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #Toast-3 .t3-close:hover {
+      color: #ffffff;
+    }
+
+    #Toast-3 .t3-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left;
+    }
+
+    #Toast-3 .t3-viewport .t3-progress {
+      animation: t3Bar linear forwards;
+    }
+
+    #Toast-3 .t3-viewport .t3-item:hover .t3-progress {
+      animation-play-state: paused;
+    }
+
+    #Toast-3 .t3-showcase .t3-progress {
+      transform: scaleX(0.7);
+    }
+
+    #Toast-3 .t3-item[data-type="success"] .t3-progress { background: var(--t3-success); }
+    #Toast-3 .t3-item[data-type="info"] .t3-progress { background: var(--t3-info); }
+    #Toast-3 .t3-item[data-type="warning"] .t3-progress { background: var(--t3-warning); }
+    #Toast-3 .t3-item[data-type="error"] .t3-progress { background: var(--t3-error); }
+
+    @keyframes t3GlitchIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) skewX(-3deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) skewX(0deg);
+      }
+    }
+
+    @keyframes t3FadeOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.94); }
+    }
+
+    @keyframes t3Bar {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    @media (max-width: 640px) {
+      #Toast-3 .t3-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #Toast-3 .t3-viewport {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+        left: 12px;
+        right: 12px;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+  </style>
+
+  <div class="t3-controls">
+    <div class="t3-trigger-group">
+      <button type="button" class="t3-trigger" data-variant="success">Achievement</button>
+      <button type="button" class="t3-trigger" data-variant="info">Squad Ping</button>
+      <button type="button" class="t3-trigger" data-variant="warning">Low Health</button>
+      <button type="button" class="t3-trigger" data-variant="error">Match DC</button>
+    </div>
+
+    <select class="t3-pos-select" aria-label="HUD corner">
+      <option value="bottom-right" selected>Bottom Right</option>
+      <option value="bottom-left">Bottom Left</option>
+      <option value="top-right">Top Right</option>
+      <option value="top-left">Top Left</option>
+    </select>
+  </div>
+
+  <div class="t3-showcase" aria-label="All gaming toast states">
+    <p class="t3-showcase-label">HUD Toast States</p>
+    <div class="t3-showcase-grid">
+      <div class="t3-item" data-type="success" role="status">
+        <span class="t3-tag" aria-hidden="true">XP +500</span>
+        <div class="t3-body">
+          <p class="t3-title">Trophy Unlocked</p>
+          <p class="t3-msg">Cleared Nightfall Raid with zero wipes.</p>
+        </div>
+        <button type="button" class="t3-close" aria-label="Close">&times;</button>
+        <span class="t3-progress"></span>
+      </div>
+
+      <div class="t3-item" data-type="info" role="status">
+        <span class="t3-tag" aria-hidden="true">COMMS</span>
+        <div class="t3-body">
+          <p class="t3-title">Lobby Invite</p>
+          <p class="t3-msg">ViperX invited you to Ranked Duo queue.</p>
+        </div>
+        <button type="button" class="t3-close" aria-label="Close">&times;</button>
+        <span class="t3-progress"></span>
+      </div>
+
+      <div class="t3-item" data-type="warning" role="status">
+        <span class="t3-tag" aria-hidden="true">HP 14%</span>
+        <div class="t3-body">
+          <p class="t3-title">Shields Depleted</p>
+          <p class="t3-msg">Fall back to cover and deploy med-kit.</p>
+        </div>
+        <button type="button" class="t3-close" aria-label="Close">&times;</button>
+        <span class="t3-progress"></span>
+      </div>
+
+      <div class="t3-item" data-type="error" role="alert">
+        <span class="t3-tag" aria-hidden="true">PING 420ms</span>
+        <div class="t3-body">
+          <p class="t3-title">Server Desync</p>
+          <p class="t3-msg">Packet loss detected on EU-Central shard.</p>
+        </div>
+        <button type="button" class="t3-close" aria-label="Close">&times;</button>
+        <span class="t3-progress"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="t3-viewport" data-position="bottom-right" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#Toast-3');
+      if (!root) return;
+
+      const viewport = root.querySelector('.t3-viewport');
+      const posSelect = root.querySelector('.t3-pos-select');
+      const triggers = root.querySelectorAll('.t3-trigger');
+
+      const presets = {
+        success: { tag: 'XP +500', title: 'Trophy Unlocked', message: 'Cleared Nightfall Raid with zero wipes.' },
+        info: { tag: 'COMMS', title: 'Lobby Invite', message: 'ViperX invited you to Ranked Duo queue.' },
+        warning: { tag: 'HP 14%', title: 'Shields Depleted', message: 'Fall back to cover and deploy med-kit.' },
+        error: { tag: 'PING 420ms', title: 'Server Desync', message: 'Packet loss detected on EU-Central shard.' }
+      };
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function createToast({ type = 'info', tag = 'HUD', title = '', message = '', duration = 4000 }) {
+        const el = document.createElement('div');
+        el.className = 't3-item';
+        el.dataset.type = type;
+        el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+        el.innerHTML = `
+          <span class="t3-tag" aria-hidden="true">${escapeHTML(tag)}</span>
+          <div class="t3-body">
+            <p class="t3-title">${escapeHTML(title)}</p>
+            ${message ? `<p class="t3-msg">${escapeHTML(message)}</p>` : ''}
+          </div>
+          <button type="button" class="t3-close" aria-label="Dismiss">&times;</button>
+          <span class="t3-progress" style="animation-duration:${duration}ms;"></span>
+        `;
+
+        let remaining = duration;
+        let start = Date.now();
+        let timer = null;
+        let done = false;
+
+        function dismiss() {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          el.classList.add('is-leaving');
+          el.addEventListener('animationend', () => el.remove(), { once: true });
+        }
+
+        function startTimer() {
+          start = Date.now();
+          timer = setTimeout(dismiss, remaining);
+        }
+
+        function pauseTimer() {
+          clearTimeout(timer);
+          remaining -= Date.now() - start;
+        }
+
+        el.addEventListener('mouseenter', pauseTimer);
+        el.addEventListener('mouseleave', startTimer);
+        el.querySelector('.t3-close').addEventListener('click', dismiss);
+
+        viewport.appendChild(el);
+        startTimer();
+        return { dismiss };
+      }
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = presets[btn.dataset.variant] || presets.info;
+          createToast({ type: btn.dataset.variant, tag: p.tag, title: p.title, message: p.message, duration: 4000 });
+        });
+      });
+
+      posSelect.addEventListener('change', (e) => {
+        viewport.dataset.position = e.target.value;
+      });
+
+      root.showToast = createToast;
+    })();
+  </script>
+</div>

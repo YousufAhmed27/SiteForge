@@ -1,0 +1,61 @@
+<div class="loading" id="Capsule">
+    <style>
+        @keyframes Capsule {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(180deg);
+            }
+        }
+
+        @keyframes DecreaseMargin {
+            0% {
+                margin-top: 60px;
+            }
+
+            50% {
+                margin-top: 0px;
+            }
+
+            100% {
+                margin-top: -60px;
+            }
+        }
+
+        .loading#Capsule.pause,
+        .loading#Capsule.pause::after {
+            animation-play-state: paused;
+        }
+
+        .loading#Capsule {
+            --back: rgb(36, 64, 185);
+            --select: #6b85a5;
+            --dim: 20px;
+
+
+            width: var(--dim);
+            height: calc(var(--dim) *3);
+
+            border-radius: 10px;
+            border: 3px solid var(--back);
+            overflow: hidden;
+            animation: Capsule 1s infinite;
+        }
+
+        .loading#Capsule::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 100%;
+            margin-top: 55px;
+            background-color: var(--select);
+            animation: DecreaseMargin 1s infinite;
+        }
+    </style>
+</div>

@@ -1,0 +1,1349 @@
+<div id="Forms-2">
+  <style>
+    /* ==========================================================================
+       CSS Custom Properties & Base Container
+       ========================================================================== */
+    #Forms-2 {
+      --gs-bg-outer: #090b10;
+      --gs-bg-card: #121622;
+      --gs-bg-surface: #191f30;
+      --gs-bg-input: #0e121c;
+      --gs-bg-input-hover: #141a29;
+      --gs-text-main: #f3f4f6;
+      --gs-text-muted: #9ca3af;
+      --gs-text-dim: #6b7280;
+      --gs-border: #273047;
+      --gs-border-focus: #8b5cf6;
+      --gs-accent: #8b5cf6;
+      --gs-accent-hover: #7c3aed;
+      --gs-accent-cyan: #06b6d4;
+      --gs-accent-soft: rgba(139, 92, 246, 0.16);
+      --gs-error: #f43f5e;
+      --gs-error-soft: rgba(244, 63, 94, 0.15);
+      --gs-success: #10b981;
+      --gs-success-bg: rgba(16, 185, 129, 0.12);
+      --gs-success-border: rgba(16, 185, 129, 0.35);
+      --gs-radius-sm: 8px;
+      --gs-radius-md: 12px;
+      --gs-radius-lg: 18px;
+      --gs-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(139, 92, 246, 0.15);
+      --gs-transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--gs-text-main);
+      background-color: var(--gs-bg-outer);
+      padding: 40px 20px;
+      box-sizing: border-box;
+      width: 100%;
+      line-height: 1.5;
+    }
+
+    #Forms-2 *,
+    #Forms-2 *::before,
+    #Forms-2 *::after {
+      box-sizing: border-box;
+    }
+
+    /* ==========================================================================
+       Card & Header Layout
+       ========================================================================== */
+    #Forms-2 .gs-card {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--gs-bg-card);
+      border-radius: var(--gs-radius-lg);
+      box-shadow: var(--gs-shadow);
+      border: 1px solid var(--gs-border);
+      overflow: hidden;
+    }
+
+    #Forms-2 .gs-header {
+      padding: 32px 36px 26px;
+      border-bottom: 1px solid var(--gs-border);
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.18), transparent 55%),
+                  radial-gradient(circle at top left, rgba(6, 182, 212, 0.12), transparent 50%),
+                  #141927;
+    }
+
+    #Forms-2 .gs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #c4b5fd;
+      background: var(--gs-accent-soft);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    #Forms-2 .gs-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gs-accent-cyan);
+      box-shadow: 0 0 8px var(--gs-accent-cyan);
+    }
+
+    #Forms-2 .gs-title {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    #Forms-2 .gs-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--gs-text-muted);
+    }
+
+    /* ==========================================================================
+       Form Grid & Sections
+       ========================================================================== */
+    #Forms-2 .gs-form {
+      padding: 32px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    #Forms-2 .gs-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #Forms-2 .gs-section-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gs-accent-cyan);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--gs-border);
+    }
+
+    #Forms-2 .gs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    #Forms-2 .gs-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    #Forms-2 .gs-field.gs-full {
+      grid-column: 1 / -1;
+    }
+
+    #Forms-2 .gs-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gs-text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #Forms-2 .gs-req {
+      color: var(--gs-error);
+      margin-left: 3px;
+    }
+
+    #Forms-2 .gs-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--gs-text-dim);
+    }
+
+    /* ==========================================================================
+       Standard Text, Email, Password, Tel, URL, Date, Number, Search, Select
+       ========================================================================== */
+    #Forms-2 .gs-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    #Forms-2 .gs-input,
+    #Forms-2 .gs-select,
+    #Forms-2 .gs-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--gs-text-main);
+      background-color: var(--gs-bg-input);
+      border: 1.5px solid var(--gs-border);
+      border-radius: var(--gs-radius-sm);
+      padding: 10px 14px;
+      outline: none;
+      color-scheme: dark;
+      transition: border-color var(--gs-transition), background-color var(--gs-transition), box-shadow var(--gs-transition);
+    }
+
+    #Forms-2 .gs-input:hover,
+    #Forms-2 .gs-select:hover,
+    #Forms-2 .gs-textarea:hover {
+      background-color: var(--gs-bg-input-hover);
+      border-color: #384463;
+    }
+
+    #Forms-2 .gs-input:focus,
+    #Forms-2 .gs-select:focus,
+    #Forms-2 .gs-textarea:focus {
+      background-color: #0b0e17;
+      border-color: var(--gs-border-focus);
+      box-shadow: 0 0 0 3.5px var(--gs-accent-soft);
+    }
+
+    #Forms-2 .gs-input::placeholder,
+    #Forms-2 .gs-textarea::placeholder {
+      color: var(--gs-text-dim);
+    }
+
+    #Forms-2 .gs-has-prefix .gs-input {
+      padding-left: 36px;
+    }
+
+    #Forms-2 .gs-prefix-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--gs-text-dim);
+      font-size: 14px;
+      font-weight: 700;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    #Forms-2 .gs-has-suffix .gs-input {
+      padding-right: 52px;
+    }
+
+    #Forms-2 .gs-suffix-btn {
+      position: absolute;
+      right: 8px;
+      background: var(--gs-bg-surface);
+      border: 1px solid var(--gs-border);
+      color: var(--gs-text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all var(--gs-transition);
+    }
+
+    #Forms-2 .gs-suffix-btn:hover {
+      color: #ffffff;
+      border-color: var(--gs-accent);
+    }
+
+    /* Password Strength Meter */
+    #Forms-2 .gs-strength-bar {
+      display: flex;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    #Forms-2 .gs-strength-seg {
+      height: 4px;
+      flex: 1;
+      border-radius: 999px;
+      background: var(--gs-border);
+      transition: background-color 0.25s ease;
+    }
+
+    #Forms-2 .gs-strength-seg.is-weak { background: #f43f5e; }
+    #Forms-2 .gs-strength-seg.is-fair { background: #f59e0b; }
+    #Forms-2 .gs-strength-seg.is-strong { background: #10b981; }
+
+    /* Custom Select Arrow */
+    #Forms-2 .gs-select {
+      appearance: none;
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Textarea */
+    #Forms-2 .gs-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       Range Slider (FOV / Sensitivity) & Color Picker (HUD Accent)
+       ========================================================================== */
+    #Forms-2 .gs-range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--gs-bg-input);
+      border: 1.5px solid var(--gs-border);
+      border-radius: var(--gs-radius-sm);
+      padding: 9px 14px;
+    }
+
+    #Forms-2 .gs-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--gs-border);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    #Forms-2 .gs-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gs-accent-cyan);
+      border: 2px solid #090b10;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    #Forms-2 .gs-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    #Forms-2 .gs-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gs-accent-cyan);
+      border: 2px solid #090b10;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+      cursor: pointer;
+    }
+
+    #Forms-2 .gs-range-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gs-accent-cyan);
+      min-width: 48px;
+      text-align: right;
+    }
+
+    #Forms-2 .gs-color-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gs-bg-input);
+      border: 1.5px solid var(--gs-border);
+      border-radius: var(--gs-radius-sm);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: border-color var(--gs-transition);
+    }
+
+    #Forms-2 .gs-color-wrap:focus-within {
+      border-color: var(--gs-border-focus);
+      box-shadow: 0 0 0 3.5px var(--gs-accent-soft);
+    }
+
+    #Forms-2 .gs-color {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    #Forms-2 .gs-color::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    #Forms-2 .gs-color::-webkit-color-swatch {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+    }
+
+    #Forms-2 .gs-color-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gs-text-main);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       Radio Cards & Genre Checkbox Pills
+       ========================================================================== */
+    #Forms-2 .gs-choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    #Forms-2 .gs-choice-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--gs-bg-input);
+      border: 1.5px solid var(--gs-border);
+      border-radius: var(--gs-radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--gs-text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--gs-transition);
+    }
+
+    #Forms-2 .gs-choice-pill:hover {
+      background: var(--gs-bg-input-hover);
+      border-color: #475569;
+      color: var(--gs-text-main);
+    }
+
+    #Forms-2 .gs-choice-pill input {
+      accent-color: var(--gs-accent);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    #Forms-2 .gs-choice-pill:has(input:checked) {
+      background: var(--gs-accent-soft);
+      border-color: var(--gs-accent);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.2);
+    }
+
+    /* ==========================================================================
+       Toggle Switch
+       ========================================================================== */
+    #Forms-2 .gs-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: var(--gs-bg-input);
+      border: 1.5px solid var(--gs-border);
+      border-radius: var(--gs-radius-sm);
+      gap: 16px;
+    }
+
+    #Forms-2 .gs-switch-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #Forms-2 .gs-switch-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gs-text-main);
+    }
+
+    #Forms-2 .gs-switch-desc {
+      font-size: 12.5px;
+      color: var(--gs-text-muted);
+    }
+
+    #Forms-2 .gs-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    #Forms-2 .gs-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    #Forms-2 .gs-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #273047;
+      border-radius: 999px;
+      transition: var(--gs-transition);
+    }
+
+    #Forms-2 .gs-slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      transition: var(--gs-transition);
+    }
+
+    #Forms-2 .gs-switch input:checked + .gs-slider {
+      background-color: var(--gs-accent);
+    }
+
+    #Forms-2 .gs-switch input:focus-visible + .gs-slider {
+      box-shadow: 0 0 0 3.5px var(--gs-accent-soft);
+    }
+
+    #Forms-2 .gs-switch input:checked + .gs-slider::before {
+      transform: translateX(22px);
+    }
+
+    /* ==========================================================================
+       Avatar / Emblem File Upload Dropzone
+       ========================================================================== */
+    #Forms-2 .gs-file-drop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: var(--gs-bg-input);
+      border: 1.5px dashed var(--gs-border);
+      border-radius: var(--gs-radius-md);
+      cursor: pointer;
+      transition: all var(--gs-transition);
+    }
+
+    #Forms-2 .gs-file-drop:hover,
+    #Forms-2 .gs-file-drop.is-dragover {
+      background: var(--gs-accent-soft);
+      border-color: var(--gs-accent);
+    }
+
+    #Forms-2 .gs-file-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    #Forms-2 .gs-file-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gs-bg-surface);
+      color: var(--gs-accent-cyan);
+      border: 1px solid var(--gs-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    #Forms-2 .gs-file-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gs-text-main);
+    }
+
+    #Forms-2 .gs-file-label span {
+      color: #c4b5fd;
+      text-decoration: underline;
+    }
+
+    #Forms-2 .gs-file-meta {
+      font-size: 12px;
+      color: var(--gs-text-dim);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       Validation & Error States
+       ========================================================================== */
+    #Forms-2 .gs-error-msg {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--gs-error);
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    #Forms-2 .gs-field.has-error .gs-error-msg {
+      display: flex;
+    }
+
+    #Forms-2 .gs-field.has-error .gs-input,
+    #Forms-2 .gs-field.has-error .gs-select,
+    #Forms-2 .gs-field.has-error .gs-textarea,
+    #Forms-2 .gs-field.has-error .gs-file-drop,
+    #Forms-2 .gs-field.has-error .gs-choice-pill,
+    #Forms-2 .gs-field.has-error .gs-switch-row {
+      border-color: var(--gs-error);
+      background-color: rgba(244, 63, 94, 0.06);
+    }
+
+    #Forms-2 .gs-field.has-error .gs-input:focus,
+    #Forms-2 .gs-field.has-error .gs-select:focus,
+    #Forms-2 .gs-field.has-error .gs-textarea:focus {
+      box-shadow: 0 0 0 3.5px var(--gs-error-soft);
+    }
+
+    /* ==========================================================================
+       Submission Feedback Banner & Actions
+       ========================================================================== */
+    #Forms-2 .gs-feedback-banner {
+      display: none;
+      padding: 16px 18px;
+      border-radius: var(--gs-radius-md);
+      font-size: 14px;
+      align-items: flex-start;
+      gap: 12px;
+      animation: gsFadeIn 0.25s ease-out;
+    }
+
+    #Forms-2 .gs-feedback-banner.is-success {
+      display: flex;
+      background-color: var(--gs-success-bg);
+      border: 1.5px solid var(--gs-success-border);
+      color: #6ee7b7;
+    }
+
+    #Forms-2 .gs-feedback-banner.is-error {
+      display: flex;
+      background-color: rgba(244, 63, 94, 0.12);
+      border: 1.5px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+
+    #Forms-2 .gs-feedback-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    #Forms-2 .gs-feedback-content strong {
+      display: block;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    #Forms-2 .gs-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--gs-border);
+    }
+
+    #Forms-2 .gs-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 24px;
+      border-radius: var(--gs-radius-sm);
+      cursor: pointer;
+      transition: all var(--gs-transition);
+      border: 1.5px solid transparent;
+    }
+
+    #Forms-2 .gs-btn-secondary {
+      background: var(--gs-bg-surface);
+      color: var(--gs-text-main);
+      border-color: var(--gs-border);
+    }
+
+    #Forms-2 .gs-btn-secondary:hover {
+      background: #232b42;
+      border-color: #475569;
+    }
+
+    #Forms-2 .gs-btn-primary {
+      background: linear-gradient(135deg, var(--gs-accent) 0%, #6d28d9 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+    }
+
+    #Forms-2 .gs-btn-primary:hover {
+      background: linear-gradient(135deg, #9333ea 0%, #7c3aed 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.55);
+    }
+
+    #Forms-2 .gs-btn-primary:active {
+      transform: translateY(0);
+    }
+
+    @keyframes gsFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       Responsive Media Queries
+       ========================================================================== */
+    @media (max-width: 768px) {
+      #Forms-2 {
+        padding: 20px 12px;
+      }
+
+      #Forms-2 .gs-header {
+        padding: 24px 20px 20px;
+      }
+
+      #Forms-2 .gs-title {
+        font-size: 22px;
+      }
+
+      #Forms-2 .gs-form {
+        padding: 22px 20px 26px;
+        gap: 24px;
+      }
+
+      #Forms-2 .gs-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      #Forms-2 .gs-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      #Forms-2 .gs-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+    #Forms-2.is_mobile {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 20px 12px;
+    }
+
+    #Forms-2.is_mobile .gs-header {
+      padding: 24px 20px 20px;
+    }
+
+    #Forms-2.is_mobile .gs-title {
+      font-size: 22px;
+    }
+
+    #Forms-2.is_mobile .gs-form {
+      padding: 22px 20px 26px;
+      gap: 24px;
+    }
+
+    #Forms-2.is_mobile .gs-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    #Forms-2.is_mobile .gs-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+
+    #Forms-2.is_mobile .gs-btn {
+      width: 100%;
+      text-align: center;
+    }
+  </style>
+
+  <div class="gs-card">
+    <div class="gs-header">
+      <span class="gs-badge"><span class="gs-badge-dot"></span> NEXUS ARENA ID</span>
+      <h2 class="gs-title">Create Your Player Account</h2>
+      <p class="gs-subtitle">Claim your unique GamerTag, configure your competitive region, and jump into ranked matchmaking.</p>
+    </div>
+
+    <form class="gs-form" novalidate>
+      <!-- Section 1: Player Identity & Security -->
+      <div class="gs-section">
+        <h3 class="gs-section-title">1. Player Identity &amp; Credentials</h3>
+        <div class="gs-grid">
+          <!-- GamerTag (Text with @ prefix) -->
+          <div class="gs-field" data-validate="gamertag">
+            <label class="gs-label" for="gs-gamertag">
+              <span>GamerTag <span class="gs-req">*</span></span>
+              <span class="gs-hint">3–16 alphanumeric</span>
+            </label>
+            <div class="gs-input-wrap gs-has-prefix">
+              <span class="gs-prefix-icon">@</span>
+              <input class="gs-input" type="text" id="gs-gamertag" name="gamertag" placeholder="ShadowValkyrie" maxlength="16" required />
+            </div>
+            <span class="fs-error-msg gs-error-msg">GamerTag must be 3–16 letters, numbers, or underscores.</span>
+          </div>
+
+          <!-- Email Input -->
+          <div class="gs-field" data-validate="email">
+            <label class="gs-label" for="gs-email">Account Email <span class="gs-req">*</span></label>
+            <div class="gs-input-wrap">
+              <input class="gs-input" type="email" id="gs-email" name="email" placeholder="player@nexusarena.gg" required />
+            </div>
+            <span class="gs-error-msg">Please enter a valid email address.</span>
+          </div>
+
+          <!-- Password Input with Strength Meter & Toggle -->
+          <div class="gs-field" data-validate="password">
+            <label class="gs-label" for="gs-password">
+              <span>Password <span class="gs-req">*</span></span>
+              <span class="gs-hint" data-pw-label>Min. 8 chars</span>
+            </label>
+            <div class="gs-input-wrap gs-has-suffix">
+              <input class="gs-input" type="password" id="gs-password" name="password" placeholder="••••••••••••" minlength="8" required />
+              <button type="button" class="gs-suffix-btn" data-toggle-pw aria-label="Toggle password visibility">Show</button>
+            </div>
+            <div class="gs-strength-bar" aria-hidden="true">
+              <span class="gs-strength-seg" data-seg="1"></span>
+              <span class="gs-strength-seg" data-seg="2"></span>
+              <span class="gs-strength-seg" data-seg="3"></span>
+            </div>
+            <span class="gs-error-msg">Password must be at least 8 characters long.</span>
+          </div>
+
+          <!-- Date of Birth (Age Verification 13+) -->
+          <div class="gs-field" data-validate="dob">
+            <label class="gs-label" for="gs-dob">
+              <span>Date of Birth <span class="gs-req">*</span></span>
+              <span class="gs-hint">13+ required</span>
+            </label>
+            <input class="gs-input" type="date" id="gs-dob" name="dob" required />
+            <span class="gs-error-msg">You must be at least 13 years old to register.</span>
+          </div>
+
+          <!-- Discord / Twitch Stream URL -->
+          <div class="gs-field" data-validate="url">
+            <label class="gs-label" for="gs-stream">
+              <span>Twitch / YouTube Channel</span>
+              <span class="gs-hint">Optional</span>
+            </label>
+            <div class="gs-input-wrap">
+              <input class="gs-input" type="url" id="gs-stream" name="stream" placeholder="https://twitch.tv/yourchannel" />
+            </div>
+            <span class="gs-error-msg">Enter a valid URL starting with http:// or https://.</span>
+          </div>
+
+          <!-- 2FA Recovery Phone -->
+          <div class="gs-field" data-validate="tel">
+            <label class="gs-label" for="gs-phone">
+              <span>2FA Recovery Phone</span>
+              <span class="gs-hint">Optional SMS</span>
+            </label>
+            <div class="gs-input-wrap">
+              <input class="gs-input" type="tel" id="gs-phone" name="phone" placeholder="+1 (555) 890-1337" />
+            </div>
+            <span class="gs-error-msg">Enter a valid phone number (at least 7 digits).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Matchmaking & Rig Setup -->
+      <div class="gs-section">
+        <h3 class="gs-section-title">2. Matchmaking &amp; Rig Configuration</h3>
+        <div class="gs-grid">
+          <!-- Server Region Select -->
+          <div class="gs-field" data-validate="required">
+            <label class="gs-label" for="gs-region">Primary Server Region <span class="gs-req">*</span></label>
+            <select class="gs-select" id="gs-region" name="region" required>
+              <option value="">Select lowest ping server...</option>
+              <option value="na-east">NA East (Virginia) — 18ms</option>
+              <option value="na-west">NA West (Oregon) — 42ms</option>
+              <option value="eu-central">EU Central (Frankfurt) — 24ms</option>
+              <option value="me-south">Middle East (Bahrain) — 15ms</option>
+              <option value="asia-east">Asia Pacific (Tokyo) — 68ms</option>
+            </select>
+            <span class="gs-error-msg">Please select your primary matchmaking server.</span>
+          </div>
+
+          <!-- Main Game Search with Datalist -->
+          <div class="gs-field">
+            <label class="gs-label" for="gs-maingame">
+              <span>Main Title</span>
+              <span class="gs-hint">Autocomplete</span>
+            </label>
+            <div class="gs-input-wrap gs-has-prefix">
+              <span class="gs-prefix-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input class="gs-input" type="search" id="gs-maingame" name="maingame" list="gs-game-list" placeholder="Search flagship game..." />
+              <datalist id="gs-game-list">
+                <option value="Valorant"></option>
+                <option value="Counter-Strike 2"></option>
+                <option value="Apex Legends"></option>
+                <option value="League of Legends"></option>
+                <option value="Overwatch 2"></option>
+                <option value="Rocket League"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <!-- Target FPS / Refresh Rate Number -->
+          <div class="gs-field" data-validate="number">
+            <label class="gs-label" for="gs-fps">Monitor Refresh Rate (Hz) <span class="gs-req">*</span></label>
+            <input class="gs-input" type="number" id="gs-fps" name="fps" min="60" max="540" value="144" required />
+            <span class="gs-error-msg">Enter a refresh rate between 60Hz and 540Hz.</span>
+          </div>
+
+          <!-- Preferred Squad Playtime -->
+          <div class="gs-field">
+            <label class="gs-label" for="gs-playtime">Peak Squad Window</label>
+            <input class="gs-input" type="time" id="gs-playtime" name="playtime" value="21:00" />
+          </div>
+
+          <!-- Mouse Sensitivity / FOV Range Slider -->
+          <div class="gs-field">
+            <label class="gs-label" for="gs-fov">
+              <span>Default Field of View (FOV)</span>
+              <span class="gs-hint">70° – 120°</span>
+            </label>
+            <div class="gs-range-wrap">
+              <input class="gs-range" type="range" id="gs-fov" name="fov" min="70" max="120" step="1" value="103" />
+              <span class="gs-range-val" data-range-output>103°</span>
+            </div>
+          </div>
+
+          <!-- Crosshair & HUD Neon Accent Color -->
+          <div class="gs-field">
+            <label class="gs-label" for="gs-hudcolor">
+              <span>Crosshair &amp; HUD Glow</span>
+              <span class="gs-hint">In-game tint</span>
+            </label>
+            <label class="gs-color-wrap" for="gs-hudcolor">
+              <input class="gs-color" type="color" id="gs-hudcolor" name="hudcolor" value="#06b6d4" />
+              <span class="gs-color-hex" data-color-output>#06B6D4</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Platform, Genres & Profile -->
+      <div class="gs-section">
+        <h3 class="gs-section-title">3. Platform &amp; Loadout</h3>
+
+        <!-- Radio Group: Primary Platform -->
+        <div class="gs-field" data-validate="radio">
+          <label class="gs-label">Primary Hardware Platform <span class="gs-req">*</span></label>
+          <div class="gs-choice-group">
+            <label class="gs-choice-pill">
+              <input type="radio" name="platform" value="pc" />
+              <span>PC (Windows / Linux)</span>
+            </label>
+            <label class="gs-choice-pill">
+              <input type="radio" name="platform" value="ps5" />
+              <span>PlayStation 5</span>
+            </label>
+            <label class="gs-choice-pill">
+              <input type="radio" name="platform" value="xbox" />
+              <span>Xbox Series X|S</span>
+            </label>
+            <label class="gs-choice-pill">
+              <input type="radio" name="platform" value="handheld" />
+              <span>Steam Deck / Handheld</span>
+            </label>
+          </div>
+          <span class="gs-error-msg">Select your primary gaming hardware.</span>
+        </div>
+
+        <!-- Checkbox Group: Favorite Genres -->
+        <div class="gs-field">
+          <label class="gs-label">Favorite Genres</label>
+          <div class="gs-choice-group">
+            <label class="gs-choice-pill">
+              <input type="checkbox" name="genres" value="fps" checked />
+              <span>Tactical FPS</span>
+            </label>
+            <label class="gs-choice-pill">
+              <input type="checkbox" name="genres" value="moba" />
+              <span>MOBA</span>
+            </label>
+            <label class="gs-choice-pill">
+              <input type="checkbox" name="genres" value="rpg" />
+              <span>Action RPG</span>
+            </label>
+            <label class="gs-choice-pill">
+              <input type="checkbox" name="genres" value="br" />
+              <span>Battle Royale</span>
+            </label>
+            <label class="gs-choice-pill">
+              <input type="checkbox" name="genres" value="fighting" />
+              <span>Fighting</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- File Upload: Custom Avatar / Clan Emblem -->
+        <div class="gs-field" data-validate="file">
+          <label class="gs-label" for="gs-avatar">
+            <span>Custom Avatar / Clan Emblem</span>
+            <span class="gs-hint">PNG, JPG, GIF (Max 3MB)</span>
+          </label>
+          <div class="gs-file-drop" data-file-drop>
+            <input class="gs-file-input" type="file" id="gs-avatar" name="avatar" accept="image/png,image/jpeg,image/gif,image/webp" />
+            <div class="gs-file-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+            </div>
+            <div class="gs-file-label" data-file-name><span>Upload avatar</span> or drag &amp; drop image</div>
+            <div class="gs-file-meta">Recommended 512×512px square emblem</div>
+          </div>
+          <span class="gs-error-msg">Avatar image must be under 3MB.</span>
+        </div>
+
+        <!-- Textarea: Player Bio -->
+        <div class="gs-field" data-validate="textarea">
+          <label class="gs-label" for="gs-bio">
+            <span>Player Bio / LFG Tagline</span>
+            <span class="fs-hint gs-hint" data-char-count>0 / 200</span>
+          </label>
+          <textarea class="gs-textarea" id="gs-bio" name="bio" maxlength="200" placeholder="Flex support / entry fragger looking for chill diamond+ squadmates..."></textarea>
+          <span class="gs-error-msg">Bio cannot exceed 200 characters.</span>
+        </div>
+
+        <!-- Toggle Switches: Cross-Play & Fair Play Code -->
+        <div class="gs-field">
+          <div class="gs-switch-row">
+            <div class="gs-switch-text">
+              <span class="gs-switch-title">Enable Cross-Platform Matchmaking</span>
+              <span class="gs-switch-desc">Queue with friends across PC and console lobbies for faster queue times.</span>
+            </div>
+            <label class="gs-switch" aria-label="Enable Cross-Platform Matchmaking">
+              <input type="checkbox" id="gs-crossplay" name="crossplay" checked />
+              <span class="gs-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="gs-field" data-validate="terms">
+          <div class="gs-switch-row">
+            <div class="gs-switch-text">
+              <span class="gs-switch-title">Agree to Anti-Cheat &amp; Fair Play Code <span class="gs-req">*</span></span>
+              <span class="gs-switch-desc">Commit to zero-tolerance anti-cheat rules and sportsmanship guidelines.</span>
+            </div>
+            <label class="gs-switch" aria-label="Agree to Fair Play Code">
+              <input type="checkbox" id="gs-terms" name="terms" required />
+              <span class="gs-slider"></span>
+            </label>
+          </div>
+          <span class="gs-error-msg">You must accept the Fair Play &amp; Anti-Cheat Code to create an account.</span>
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div class="gs-feedback-banner" role="status" aria-live="polite" data-feedback-banner>
+        <div class="gs-feedback-icon" data-feedback-icon></div>
+        <div class="gs-feedback-content" data-feedback-content></div>
+      </div>
+
+      <!-- Submit & Reset Actions -->
+      <div class="gs-actions">
+        <button type="reset" class="gs-btn gs-btn-secondary">Clear Loadout</button>
+        <button type="submit" class="gs-btn gs-btn-primary">Create Player ID</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#Forms-2');
+      if (!root) return;
+
+      const form = root.querySelector('.gs-form');
+      const banner = root.querySelector('[data-feedback-banner]');
+      const bannerIcon = root.querySelector('[data-feedback-icon]');
+      const bannerContent = root.querySelector('[data-feedback-content]');
+
+      // 1. Password Show/Hide & Strength Meter
+      const pwToggle = root.querySelector('[data-toggle-pw]');
+      const pwInput = root.querySelector('#gs-password');
+      const pwLabel = root.querySelector('[data-pw-label]');
+      const segs = [
+        root.querySelector('[data-seg="1"]'),
+        root.querySelector('[data-seg="2"]'),
+        root.querySelector('[data-seg="3"]')
+      ];
+
+      function updateStrength(val) {
+        segs.forEach((s) => {
+          if (s) s.className = 'gs-strength-seg';
+        });
+        if (!val) {
+          if (pwLabel) pwLabel.textContent = 'Min. 8 chars';
+          return;
+        }
+        let score = 0;
+        if (val.length >= 8) score++;
+        if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val) && val.length >= 10) score++;
+
+        if (score <= 1) {
+          if (segs[0]) segs[0].classList.add('is-weak');
+          if (pwLabel) pwLabel.textContent = 'Weak';
+        } else if (score === 2) {
+          if (segs[0]) segs[0].classList.add('is-fair');
+          if (segs[1]) segs[1].classList.add('is-fair');
+          if (pwLabel) pwLabel.textContent = 'Good';
+        } else {
+          segs.forEach((s) => s && s.classList.add('is-strong'));
+          if (pwLabel) pwLabel.textContent = 'Godlike';
+        }
+      }
+
+      if (pwInput) {
+        pwInput.addEventListener('input', () => updateStrength(pwInput.value));
+      }
+
+      if (pwToggle && pwInput) {
+        pwToggle.addEventListener('click', function () {
+          const isPassword = pwInput.type === 'password';
+          pwInput.type = isPassword ? 'text' : 'password';
+          pwToggle.textContent = isPassword ? 'Hide' : 'Show';
+        });
+      }
+
+      // 2. FOV Range Slider Live Value
+      const fovInput = root.querySelector('#gs-fov');
+      const fovOutput = root.querySelector('[data-range-output]');
+      if (fovInput && fovOutput) {
+        fovInput.addEventListener('input', function () {
+          fovOutput.textContent = fovInput.value + '°';
+        });
+      }
+
+      // 3. HUD Color Picker Live Hex
+      const colorInput = root.querySelector('#gs-hudcolor');
+      const colorOutput = root.querySelector('[data-color-output]');
+      if (colorInput && colorOutput) {
+        colorInput.addEventListener('input', function () {
+          colorOutput.textContent = colorInput.value.toUpperCase();
+        });
+      }
+
+      // 4. Bio Character Counter
+      const bioInput = root.querySelector('#gs-bio');
+      const charCount = root.querySelector('[data-char-count]');
+      if (bioInput && charCount) {
+        bioInput.addEventListener('input', function () {
+          charCount.textContent = `${bioInput.value.length} / 200`;
+        });
+      }
+
+      // 5. Avatar File Dropzone
+      const fileDrop = root.querySelector('[data-file-drop]');
+      const fileInput = root.querySelector('#gs-avatar');
+      const fileNameLabel = root.querySelector('[data-file-name]');
+      if (fileDrop && fileInput && fileNameLabel) {
+        ['dragenter', 'dragover'].forEach((evt) => {
+          fileDrop.addEventListener(evt, (e) => {
+            e.preventDefault();
+            fileDrop.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          fileDrop.addEventListener(evt, () => {
+            fileDrop.classList.remove('is-dragover');
+          });
+        });
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const sizeKB = Math.round(file.size / 1024);
+            fileNameLabel.innerHTML = `Loaded: <span>${file.name}</span> (${sizeKB} KB)`;
+          } else {
+            fileNameLabel.innerHTML = `<span>Upload avatar</span> or drag &amp; drop image`;
+          }
+        });
+      }
+
+      // 6. Field Validation Rules
+      const fields = Array.from(root.querySelectorAll('.gs-field[data-validate]'));
+
+      function validateField(field) {
+        const rule = field.getAttribute('data-validate');
+        let isValid = true;
+
+        if (rule === 'gamertag') {
+          const input = field.querySelector('input');
+          isValid = input && /^[a-zA-Z0-9_]{3,16}$/.test(input.value.trim());
+        } else if (rule === 'required') {
+          const input = field.querySelector('input, select');
+          isValid = input && input.value.trim() !== '';
+        } else if (rule === 'email') {
+          const input = field.querySelector('input');
+          isValid = input && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+        } else if (rule === 'password') {
+          const input = field.querySelector('input');
+          isValid = input && input.value.length >= 8;
+        } else if (rule === 'dob') {
+          const input = field.querySelector('input');
+          if (!input || !input.value) {
+            isValid = false;
+          } else {
+            const dob = new Date(input.value);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+              age--;
+            }
+            isValid = age >= 13 && age <= 120;
+          }
+        } else if (rule === 'url') {
+          const input = field.querySelector('input');
+          const val = input.value.trim();
+          if (val === '') {
+            isValid = true;
+          } else {
+            try {
+              const parsed = new URL(val);
+              isValid = parsed.protocol === 'http:' || parsed.protocol === 'https:';
+            } catch (_) {
+              isValid = false;
+            }
+          }
+        } else if (rule === 'tel') {
+          const input = field.querySelector('input');
+          const val = input.value.trim();
+          if (val === '') {
+            isValid = true;
+          } else {
+            const digits = (val.match(/\d/g) || []).length;
+            isValid = digits >= 7;
+          }
+        } else if (rule === 'number') {
+          const input = field.querySelector('input');
+          const num = Number(input.value);
+          isValid = input.value !== '' && !Number.isNaN(num) && num >= 60 && num <= 540;
+        } else if (rule === 'radio') {
+          const checked = field.querySelector('input[type="radio"]:checked');
+          isValid = Boolean(checked);
+        } else if (rule === 'file') {
+          const input = field.querySelector('input[type="file"]');
+          if (input.files && input.files.length > 0) {
+            isValid = input.files[0].size <= 3 * 1024 * 1024;
+          } else {
+            isValid = true;
+          }
+        } else if (rule === 'textarea') {
+          const textarea = field.querySelector('textarea');
+          isValid = !textarea || textarea.value.length <= 200;
+        } else if (rule === 'terms') {
+          const checkbox = field.querySelector('input[type="checkbox"]');
+          isValid = checkbox && checkbox.checked;
+        }
+
+        if (isValid) {
+          field.classList.remove('has-error');
+        } else {
+          field.classList.add('has-error');
+        }
+        return isValid;
+      }
+
+      fields.forEach((field) => {
+        const inputs = field.querySelectorAll('input, select, textarea');
+        inputs.forEach((el) => {
+          const eventType = el.type === 'radio' || el.type === 'checkbox' || el.type === 'file' || el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(eventType, function () {
+            if (field.classList.contains('has-error')) {
+              validateField(field);
+            }
+          });
+          el.addEventListener('blur', function () {
+            validateField(field);
+          });
+        });
+      });
+
+      // 7. Intercept Submit & Display Feedback
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        let firstInvalidField = null;
+        let errorCount = 0;
+
+        fields.forEach((field) => {
+          const valid = validateField(field);
+          if (!valid) {
+            errorCount++;
+            if (!firstInvalidField) firstInvalidField = field;
+          }
+        });
+
+        if (errorCount > 0) {
+          banner.className = 'gs-feedback-banner is-error';
+          bannerIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+          bannerContent.innerHTML = `<strong>Spawn Blocked (${errorCount} ${errorCount === 1 ? 'error' : 'errors'} detected)</strong>Fix the highlighted loadout fields above before creating your Player ID.`;
+
+          if (firstInvalidField) {
+            const focusTarget = firstInvalidField.querySelector('input, select, textarea');
+            if (focusTarget) focusTarget.focus();
+          }
+        } else {
+          const tagVal = root.querySelector('#gs-gamertag').value.trim();
+          const regionSelect = root.querySelector('#gs-region');
+          const regionText = regionSelect.options[regionSelect.selectedIndex].text.split('—')[0].trim();
+
+          banner.className = 'gs-feedback-banner is-success';
+          bannerIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+          bannerContent.innerHTML = `<strong>Player ID Created — Welcome, @${tagVal}!</strong>Your profile is locked in for <em>${regionText}</em> matchmaking (simulated submission — no data sent).`;
+        }
+      });
+
+      // 8. Reset Form
+      form.addEventListener('reset', function () {
+        setTimeout(() => {
+          fields.forEach((field) => field.classList.remove('has-error'));
+          banner.className = 'gs-feedback-banner';
+          updateStrength('');
+          if (fovOutput && fovInput) fovOutput.textContent = fovInput.value + '°';
+          if (colorOutput && colorInput) colorOutput.textContent = colorInput.value.toUpperCase();
+          if (charCount) charCount.textContent = '0 / 200';
+          if (fileNameLabel) fileNameLabel.innerHTML = `<span>Upload avatar</span> or drag &amp; drop image`;
+          if (pwInput && pwToggle) {
+            pwInput.type = 'password';
+            pwToggle.textContent = 'Show';
+          }
+        }, 0);
+      });
+    })();
+  </script>
+</div>

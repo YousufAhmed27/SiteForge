@@ -1,0 +1,647 @@
+<div id="Forms-4">
+  <style>
+    #Forms-4 {
+      --su-bg-page: #f4f6f9;
+      --su-bg-card: #ffffff;
+      --su-text-primary: #111827;
+      --su-text-secondary: #4b5563;
+      --su-text-muted: #6b7280;
+      --su-accent: #2563eb;
+      --su-accent-hover: #1d4ed8;
+      --su-accent-ring: rgba(37, 99, 235, 0.2);
+      --su-border: #d1d5db;
+      --su-error: #dc2626;
+      --su-error-bg: #fef2f2;
+      --su-error-ring: rgba(220, 38, 38, 0.15);
+      --su-success: #059669;
+      --su-success-bg: #ecfdf5;
+      --su-success-border: #a7f3d0;
+      --su-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      font-family: var(--su-font);
+      background-color: var(--su-bg-page);
+      color: var(--su-text-primary);
+      padding: 48px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    #Forms-4 *,
+    #Forms-4 *::before,
+    #Forms-4 *::after {
+      box-sizing: border-box;
+    }
+
+    #Forms-4 .su-card {
+      background-color: var(--su-bg-card);
+      width: 100%;
+      max-width: 480px;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e5e7eb;
+    }
+
+    #Forms-4 .su-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    #Forms-4 .su-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #eff6ff;
+      color: var(--su-accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    #Forms-4 .su-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--su-text-primary);
+      line-height: 1.25;
+    }
+
+    #Forms-4 .su-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--su-text-secondary);
+      line-height: 1.5;
+    }
+
+    #Forms-4 .su-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    #Forms-4 .su-banner.is-visible {
+      display: flex;
+    }
+
+    #Forms-4 .su-banner.is-success {
+      background-color: var(--su-success-bg);
+      color: var(--su-success);
+      border: 1px solid var(--su-success-border);
+    }
+
+    #Forms-4 .su-banner.is-error {
+      background-color: var(--su-error-bg);
+      color: var(--su-error);
+      border: 1px solid #fecaca;
+    }
+
+    #Forms-4 .su-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #Forms-4 .su-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    #Forms-4 .su-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #Forms-4 .su-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--su-text-primary);
+    }
+
+    #Forms-4 .su-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    #Forms-4 .su-input,
+    #Forms-4 .su-select {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--su-text-primary);
+      background-color: #ffffff;
+      border: 1px solid var(--su-border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #Forms-4 .su-input::placeholder {
+      color: #9ca3af;
+    }
+
+    #Forms-4 .su-input:focus,
+    #Forms-4 .su-select:focus {
+      border-color: var(--su-accent);
+      box-shadow: 0 0 0 3px var(--su-accent-ring);
+    }
+
+    #Forms-4 .su-input.has-toggle {
+      padding-right: 54px;
+    }
+
+    #Forms-4 .su-field.has-error .su-input,
+    #Forms-4 .su-field.has-error .su-select {
+      border-color: var(--su-error);
+      background-color: var(--su-error-bg);
+    }
+
+    #Forms-4 .su-field.has-error .su-input:focus,
+    #Forms-4 .su-field.has-error .su-select:focus {
+      box-shadow: 0 0 0 3px var(--su-error-ring);
+    }
+
+    #Forms-4 .su-toggle-pw {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--su-text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    #Forms-4 .su-toggle-pw:hover {
+      color: var(--su-text-primary);
+      background-color: #f3f4f6;
+    }
+
+    #Forms-4 .su-error-msg {
+      display: none;
+      font-size: 13px;
+      color: var(--su-error);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    #Forms-4 .su-field.has-error .su-error-msg {
+      display: block;
+    }
+
+    #Forms-4 .su-checkbox-label {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--su-text-secondary);
+      line-height: 1.45;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #Forms-4 .su-checkbox {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--su-accent);
+      cursor: pointer;
+    }
+
+    #Forms-4 .su-inline-link {
+      color: var(--su-accent);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    #Forms-4 .su-inline-link:hover {
+      text-decoration: underline;
+    }
+
+    #Forms-4 .su-submit {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #ffffff;
+      background-color: var(--su-accent);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      margin-top: 4px;
+    }
+
+    #Forms-4 .su-submit:hover {
+      background-color: var(--su-accent-hover);
+    }
+
+    #Forms-4 .su-submit:active {
+      transform: scale(0.99);
+    }
+
+    #Forms-4 .su-footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 14px;
+      color: var(--su-text-secondary);
+    }
+
+    #Forms-4 .su-footer-link {
+      color: var(--su-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #Forms-4 .su-footer-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      #Forms-4 {
+        padding: 24px 14px;
+      }
+
+      #Forms-4 .su-card {
+        padding: 28px 20px;
+        border-radius: 12px;
+      }
+
+      #Forms-4 .su-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      #Forms-4 .su-title {
+        font-size: 21px;
+      }
+
+      #Forms-4 .su-subtitle {
+        font-size: 13px;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+    #Forms-4.is_mobile {
+      width: 100%;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 24px 14px;
+    }
+
+    #Forms-4.is_mobile .su-card {
+      padding: 28px 20px;
+      border-radius: 12px;
+    }
+
+    #Forms-4.is_mobile .su-row {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    #Forms-4.is_mobile .su-title {
+      font-size: 21px;
+    }
+
+    #Forms-4.is_mobile .su-subtitle {
+      font-size: 13px;
+    }
+  </style>
+
+  <div class="su-card">
+    <div class="su-header">
+      <span class="su-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+          <path d="M2 17l10 5 10-5"></path>
+          <path d="M2 12l10 5 10-5"></path>
+        </svg>
+        Start Learning
+      </span>
+      <h2 class="su-title">Create your student account</h2>
+      <p class="su-subtitle">Join thousands of learners and unlock access to interactive courses.</p>
+    </div>
+
+    <div class="su-banner" role="status" aria-live="polite"></div>
+
+    <form class="su-form" novalidate>
+      <div class="su-row">
+        <div class="su-field" data-field="firstName">
+          <label class="su-label" for="su-fname-input">First name</label>
+          <div class="su-input-wrap">
+            <input
+              id="su-fname-input"
+              class="su-input"
+              type="text"
+              name="firstName"
+              placeholder="Alex"
+              autocomplete="given-name"
+              required
+            />
+          </div>
+          <span class="su-error-msg" id="su-fname-error">First name is required.</span>
+        </div>
+
+        <div class="su-field" data-field="lastName">
+          <label class="su-label" for="su-lname-input">Last name</label>
+          <div class="su-input-wrap">
+            <input
+              id="su-lname-input"
+              class="su-input"
+              type="text"
+              name="lastName"
+              placeholder="Morgan"
+              autocomplete="family-name"
+              required
+            />
+          </div>
+          <span class="su-error-msg" id="su-lname-error">Last name is required.</span>
+        </div>
+      </div>
+
+      <div class="su-field" data-field="email">
+        <label class="su-label" for="su-email-input">Email address</label>
+        <div class="su-input-wrap">
+          <input
+            id="su-email-input"
+            class="su-input"
+            type="email"
+            name="email"
+            placeholder="alex.morgan@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <span class="su-error-msg" id="su-email-error">Please enter a valid email address.</span>
+      </div>
+
+      <div class="su-field" data-field="track">
+        <label class="su-label" for="su-track-select">Primary learning track</label>
+        <div class="su-input-wrap">
+          <select id="su-track-select" class="su-select" name="track" required>
+            <option value="">Select a learning path...</option>
+            <option value="web-dev">Full-Stack Web Development</option>
+            <option value="data-science">Data Science &amp; Machine Learning</option>
+            <option value="ui-ux">Product &amp; UI/UX Design</option>
+            <option value="cloud-devops">Cloud Engineering &amp; DevOps</option>
+          </select>
+        </div>
+        <span class="su-error-msg" id="su-track-error">Please select a learning track.</span>
+      </div>
+
+      <div class="su-field" data-field="password">
+        <label class="su-label" for="su-password-input">Create password</label>
+        <div class="su-input-wrap">
+          <input
+            id="su-password-input"
+            class="su-input has-toggle"
+            type="password"
+            name="password"
+            placeholder="Minimum 8 characters"
+            autocomplete="new-password"
+            required
+          />
+          <button type="button" class="su-toggle-pw" aria-label="Show password">Show</button>
+        </div>
+        <span class="su-error-msg" id="su-password-error">Password must be at least 8 characters long.</span>
+      </div>
+
+      <div class="su-field" data-field="terms">
+        <label class="su-checkbox-label">
+          <input type="checkbox" id="su-terms-checkbox" class="su-checkbox" name="terms" required />
+          <span>
+            I agree to the <a href="#terms" class="su-inline-link" onclick="return false;">Terms of Service</a> and <a href="#privacy" class="su-inline-link" onclick="return false;">Privacy Policy</a>.
+          </span>
+        </label>
+        <span class="su-error-msg" id="su-terms-error">You must agree to the terms to create an account.</span>
+      </div>
+
+      <button type="submit" class="su-submit">Create Free Account</button>
+    </form>
+
+    <div class="su-footer">
+      Already have an account? <a href="#signin" class="su-footer-link" onclick="return false;">Sign in here</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#Forms-4');
+      if (!root) return;
+
+      const form = root.querySelector('.su-form');
+      const banner = root.querySelector('.su-banner');
+
+      const fnameField = root.querySelector('[data-field="firstName"]');
+      const fnameInput = root.querySelector('#su-fname-input');
+      const fnameError = root.querySelector('#su-fname-error');
+
+      const lnameField = root.querySelector('[data-field="lastName"]');
+      const lnameInput = root.querySelector('#su-lname-input');
+      const lnameError = root.querySelector('#su-lname-error');
+
+      const emailField = root.querySelector('[data-field="email"]');
+      const emailInput = root.querySelector('#su-email-input');
+      const emailError = root.querySelector('#su-email-error');
+
+      const trackField = root.querySelector('[data-field="track"]');
+      const trackSelect = root.querySelector('#su-track-select');
+      const trackError = root.querySelector('#su-track-error');
+
+      const passwordField = root.querySelector('[data-field="password"]');
+      const passwordInput = root.querySelector('#su-password-input');
+      const passwordError = root.querySelector('#su-password-error');
+      const togglePwBtn = root.querySelector('.su-toggle-pw');
+
+      const termsField = root.querySelector('[data-field="terms"]');
+      const termsCheckbox = root.querySelector('#su-terms-checkbox');
+      const termsError = root.querySelector('#su-terms-error');
+
+      if (!form || !fnameInput || !lnameInput || !emailInput || !trackSelect || !passwordInput || !termsCheckbox) return;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function showBanner(type, message) {
+        if (!banner) return;
+        banner.className = 'su-banner is-visible ' + (type === 'success' ? 'is-success' : 'is-error');
+        banner.textContent = message;
+      }
+
+      function hideBanner() {
+        if (!banner) return;
+        banner.className = 'su-banner';
+        banner.textContent = '';
+      }
+
+      function setFieldError(fieldEl, errorEl, message) {
+        if (!fieldEl) return;
+        if (message) {
+          fieldEl.classList.add('has-error');
+          if (errorEl) errorEl.textContent = message;
+        } else {
+          fieldEl.classList.remove('has-error');
+        }
+      }
+
+      function validateFirstName() {
+        const val = fnameInput.value.trim();
+        if (!val) {
+          setFieldError(fnameField, fnameError, 'First name is required.');
+          return false;
+        }
+        setFieldError(fnameField, fnameError, '');
+        return true;
+      }
+
+      function validateLastName() {
+        const val = lnameInput.value.trim();
+        if (!val) {
+          setFieldError(lnameField, lnameError, 'Last name is required.');
+          return false;
+        }
+        setFieldError(lnameField, lnameError, '');
+        return true;
+      }
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        if (!val) {
+          setFieldError(emailField, emailError, 'Email address is required.');
+          return false;
+        }
+        if (!emailRegex.test(val)) {
+          setFieldError(emailField, emailError, 'Please enter a valid email address.');
+          return false;
+        }
+        setFieldError(emailField, emailError, '');
+        return true;
+      }
+
+      function validateTrack() {
+        if (!trackSelect.value) {
+          setFieldError(trackField, trackError, 'Please choose a primary learning track.');
+          return false;
+        }
+        setFieldError(trackField, trackError, '');
+        return true;
+      }
+
+      function validatePassword() {
+        const val = passwordInput.value;
+        if (!val) {
+          setFieldError(passwordField, passwordError, 'Please create a password.');
+          return false;
+        }
+        if (val.length < 8) {
+          setFieldError(passwordField, passwordError, 'Password must be at least 8 characters long.');
+          return false;
+        }
+        setFieldError(passwordField, passwordError, '');
+        return true;
+      }
+
+      function validateTerms() {
+        if (!termsCheckbox.checked) {
+          setFieldError(termsField, termsError, 'You must agree to the terms to continue.');
+          return false;
+        }
+        setFieldError(termsField, termsError, '');
+        return true;
+      }
+
+      fnameInput.addEventListener('input', function () {
+        if (fnameField && fnameField.classList.contains('has-error')) validateFirstName();
+        hideBanner();
+      });
+
+      lnameInput.addEventListener('input', function () {
+        if (lnameField && lnameField.classList.contains('has-error')) validateLastName();
+        hideBanner();
+      });
+
+      emailInput.addEventListener('input', function () {
+        if (emailField && emailField.classList.contains('has-error')) validateEmail();
+        hideBanner();
+      });
+
+      trackSelect.addEventListener('change', function () {
+        if (trackField && trackField.classList.contains('has-error')) validateTrack();
+        hideBanner();
+      });
+
+      passwordInput.addEventListener('input', function () {
+        if (passwordField && passwordField.classList.contains('has-error')) validatePassword();
+        hideBanner();
+      });
+
+      termsCheckbox.addEventListener('change', function () {
+        if (termsField && termsField.classList.contains('has-error')) validateTerms();
+        hideBanner();
+      });
+
+      if (togglePwBtn) {
+        togglePwBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          togglePwBtn.textContent = isPassword ? 'Hide' : 'Show';
+          togglePwBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const vFname = validateFirstName();
+        const vLname = validateLastName();
+        const vEmail = validateEmail();
+        const vTrack = validateTrack();
+        const vPassword = validatePassword();
+        const vTerms = validateTerms();
+
+        if (!vFname || !vLname || !vEmail || !vTrack || !vPassword || !vTerms) {
+          showBanner('error', 'Please complete all required fields correctly before registering.');
+          if (!vFname) fnameInput.focus();
+          else if (!vLname) lnameInput.focus();
+          else if (!vEmail) emailInput.focus();
+          else if (!vTrack) trackSelect.focus();
+          else if (!vPassword) passwordInput.focus();
+          else termsCheckbox.focus();
+          return;
+        }
+
+        const studentName = fnameInput.value.trim();
+        showBanner('success', 'Submitted! Welcome aboard, ' + studentName + '. Your learning dashboard is ready.');
+        form.reset();
+        if (togglePwBtn) {
+          passwordInput.setAttribute('type', 'password');
+          togglePwBtn.textContent = 'Show';
+        }
+      });
+    })();
+  </script>
+</div>

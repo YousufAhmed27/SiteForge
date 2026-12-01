@@ -1,0 +1,74 @@
+<div class="loading" id="Linefade">
+        <style>
+            @keyframes Fade {
+                0% {
+                    opacity: 1;
+                }
+
+                10% {
+                    opacity: 1;
+                }
+
+                20% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0;
+                }
+
+                60% {
+                    opacity: 0;
+                }
+            }
+
+            .loading#Linefade.pause div {
+                animation-play-state: paused;
+            }
+
+            .loading#Linefade {
+                --back: rgb(36, 64, 185);
+                --select: #6b85a5;
+                --gap: 5px;
+                --dim: 13px;
+
+                display: flex;
+                gap: var(--gap);
+                height: max-content
+            }
+
+            .loading#Linefade div {
+                width: var(--dim);
+                height: var(--dim);
+                border-radius: 50%;
+                background-color: var(--back);
+                animation: Fade 1s infinite;
+            }
+
+            .loading#Linefade div:nth-of-type(2) {
+                animation-delay: 0.2s;
+            }
+
+            .loading#Linefade div:nth-of-type(3) {
+                animation-delay: 0.4s;
+            }
+
+            .loading#Linefade div:nth-of-type(4) {
+                animation-delay: 0.6s;
+            }
+
+            .loading#Linefade div:nth-of-type(5) {
+                animation-delay: 0.8s;
+            }
+
+            .loading#Linefade div:nth-of-type(6) {
+                animation-delay: 1s;
+            }
+        </style>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+</div>

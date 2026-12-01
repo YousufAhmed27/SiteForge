@@ -1,0 +1,430 @@
+<div id="PricingCard-3">
+  <style>
+    #PricingCard-3 {
+      --pc3-bg: #111315;
+      --pc3-surface: #1a1d21;
+      --pc3-surface-elevated: #23272c;
+      --pc3-border: rgba(255, 255, 255, 0.1);
+      --pc3-accent: #e6b85c;
+      --pc3-accent-hover: #f0c670;
+      --pc3-accent-soft: rgba(230, 184, 92, 0.14);
+      --pc3-text-main: #f4f5f7;
+      --pc3-text-muted: #9aa2ad;
+      --pc3-stock: #4ade80;
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    #PricingCard-3 *,
+    #PricingCard-3 *::before,
+    #PricingCard-3 *::after {
+      box-sizing: inherit;
+    }
+
+    #PricingCard-3 .pc3-card {
+      background: var(--pc3-surface);
+      border: 1px solid var(--pc3-border);
+      border-radius: 18px;
+      padding: 24px;
+      color: var(--pc3-text-main);
+      box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    #PricingCard-3 .pc3-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(230, 184, 92, 0.45);
+    }
+
+    #PricingCard-3 .pc3-visual {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #2b3038 0%, var(--pc3-bg) 80%);
+      border: 1px solid var(--pc3-border);
+      border-radius: 14px;
+      padding: 24px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 170px;
+    }
+
+    #PricingCard-3 .pc3-tag-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--pc3-accent-soft);
+      color: var(--pc3-accent);
+      border: 1px solid rgba(230, 184, 92, 0.35);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    #PricingCard-3 .pc3-wishlist-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--pc3-border);
+      background: rgba(17, 19, 21, 0.75);
+      color: var(--pc3-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    #PricingCard-3 .pc3-wishlist-btn:hover,
+    #PricingCard-3 .pc3-wishlist-btn.is-saved {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    #PricingCard-3 .pc3-wishlist-btn:active {
+      transform: scale(0.92);
+    }
+
+    #PricingCard-3 .pc3-product-svg {
+      width: 112px;
+      height: 112px;
+      color: var(--pc3-accent);
+      transition: transform 0.25s ease;
+    }
+
+    #PricingCard-3 .pc3-card:hover .pc3-product-svg {
+      transform: scale(1.05);
+    }
+
+    #PricingCard-3 .pc3-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--pc3-text-muted);
+      margin-bottom: 8px;
+    }
+
+    #PricingCard-3 .pc3-rating {
+      color: var(--pc3-accent);
+      font-weight: 600;
+    }
+
+    #PricingCard-3 .pc3-stock {
+      color: var(--pc3-stock);
+      font-weight: 600;
+    }
+
+    #PricingCard-3 .pc3-title {
+      margin: 0 0 6px 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    #PricingCard-3 .pc3-desc {
+      margin: 0 0 18px 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--pc3-text-muted);
+    }
+
+    #PricingCard-3 .pc3-variants {
+      margin-bottom: 20px;
+    }
+
+    #PricingCard-3 .pc3-variants-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pc3-text-muted);
+      margin-bottom: 10px;
+    }
+
+    #PricingCard-3 .pc3-variant-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #PricingCard-3 .pc3-variant-btn {
+      background: var(--pc3-bg);
+      border: 1px solid var(--pc3-border);
+      color: var(--pc3-text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #PricingCard-3 .pc3-variant-btn.is-active {
+      background: var(--pc3-surface-elevated);
+      border-color: var(--pc3-accent);
+      color: var(--pc3-text-main);
+    }
+
+    #PricingCard-3 .pc3-price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    #PricingCard-3 .pc3-price {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--pc3-text-main);
+    }
+
+    #PricingCard-3 .pc3-compare-price {
+      font-size: 0.95rem;
+      color: var(--pc3-text-muted);
+      text-decoration: line-through;
+    }
+
+    #PricingCard-3 .pc3-shipping {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--pc3-text-muted);
+    }
+
+    #PricingCard-3 .pc3-cta {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 11px;
+      background: var(--pc3-accent);
+      color: #111315;
+      font-size: 0.925rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      margin-bottom: 18px;
+    }
+
+    #PricingCard-3 .pc3-cta:hover {
+      background: var(--pc3-accent-hover);
+    }
+
+    #PricingCard-3 .pc3-cta:active {
+      transform: scale(0.985);
+    }
+
+    #PricingCard-3 .pc3-specs {
+      list-style: none;
+      padding: 16px 0 0 0;
+      margin: 0;
+      border-top: 1px solid var(--pc3-border);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--pc3-text-muted);
+    }
+
+    #PricingCard-3 .pc3-spec-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #PricingCard-3 .pc3-spec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pc3-accent);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      #PricingCard-3 {
+        padding: 12px;
+      }
+
+      #PricingCard-3 .pc3-card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      #PricingCard-3 .pc3-price {
+        font-size: 1.65rem;
+      }
+
+      #PricingCard-3 .pc3-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+    #PricingCard-3.is_mobile {
+      width: 100%;
+      max-width: 375px;
+      padding: 12px;
+    }
+
+    #PricingCard-3.is_mobile .pc3-card {
+      padding: 18px;
+      border-radius: 16px;
+    }
+
+    #PricingCard-3.is_mobile .pc3-price {
+      font-size: 1.65rem;
+    }
+
+    #PricingCard-3.is_mobile .pc3-specs {
+      grid-template-columns: 1fr;
+    }
+  </style>
+
+  <article class="pc3-card" aria-label="Aether ANC Headphones Product Card">
+    <div class="pc3-visual">
+      <span class="pc3-tag-pill">New Release</span>
+      <button type="button" class="pc3-wishlist-btn" aria-label="Save to wishlist" aria-pressed="false">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </button>
+
+      <svg class="pc3-product-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"
+        aria-hidden="true">
+        <path d="M14 36v-6a18 18 0 0 1 36 0v6" stroke-linecap="round" />
+        <rect x="9" y="34" width="9" height="16" rx="4" fill="currentColor" fill-opacity="0.16" />
+        <rect x="46" y="34" width="9" height="16" rx="4" fill="currentColor" fill-opacity="0.16" />
+        <path d="M24 52c2.2 2 5.5 3 8 3s5.8-1 8-3" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div class="pc3-meta-row">
+      <span class="pc3-rating">&#9733; 4.9 (284 reviews)</span>
+      <span class="pc3-stock">In Stock</span>
+    </div>
+
+    <h3 class="pc3-title">Aether Studio ANC Headphones</h3>
+    <p class="pc3-desc">Adaptive hybrid noise cancellation, lossless USB-C audio, and plush memory-foam ear cushions.
+    </p>
+
+    <div class="pc3-variants">
+      <span class="pc3-variants-label">Edition / Capacity</span>
+      <div class="pc3-variant-list" role="group" aria-label="Product editions">
+        <button type="button" class="pc3-variant-btn is-active" data-edition="Standard (32GB)" data-price="$249"
+          data-compare="$299" aria-pressed="true">
+          Standard
+        </button>
+        <button type="button" class="pc3-variant-btn" data-edition="Pro Studio (128GB)" data-price="$319"
+          data-compare="$379" aria-pressed="false">
+          Pro Studio
+        </button>
+        <button type="button" class="pc3-variant-btn" data-edition="Collector Bundle" data-price="$369"
+          data-compare="$429" aria-pressed="false">
+          Bundle
+        </button>
+      </div>
+    </div>
+
+    <div class="pc3-price-box">
+      <span class="pc3-price">$249</span>
+      <span class="pc3-compare-price">$299</span>
+      <span class="pc3-shipping">Free Express Shipping</span>
+    </div>
+
+    <button type="button" class="pc3-cta">Add to Cart &mdash; $249</button>
+
+    <ul class="pc3-specs">
+      <li class="pc3-spec-item">
+        <span class="pc3-spec-dot" aria-hidden="true"></span>
+        <span>45-hr battery life</span>
+      </li>
+      <li class="pc3-spec-item">
+        <span class="pc3-spec-dot" aria-hidden="true"></span>
+        <span>2-year hardware warranty</span>
+      </li>
+      <li class="pc3-spec-item">
+        <span class="pc3-spec-dot" aria-hidden="true"></span>
+        <span>Bluetooth 5.4 &amp; multipoint</span>
+      </li>
+      <li class="pc3-spec-item">
+        <span class="pc3-spec-dot" aria-hidden="true"></span>
+        <span>30-day hassle-free returns</span>
+      </li>
+    </ul>
+  </article>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#PricingCard-3');
+      if (!root) return;
+
+      const variantBtns = root.querySelectorAll('.pc3-variant-btn');
+      const priceEl = root.querySelector('.pc3-price');
+      const compareEl = root.querySelector('.pc3-compare-price');
+      const ctaBtn = root.querySelector('.pc3-cta');
+      const wishlistBtn = root.querySelector('.pc3-wishlist-btn');
+
+      let selectedEdition = 'Standard (32GB)';
+      let selectedPrice = '$249';
+
+      variantBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const price = btn.getAttribute('data-price');
+          const compare = btn.getAttribute('data-compare');
+          const edition = btn.getAttribute('data-edition');
+          if (!price || !edition) return;
+
+          selectedPrice = price;
+          selectedEdition = edition;
+
+          variantBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+
+          if (priceEl) priceEl.textContent = price;
+          if (compareEl && compare) compareEl.textContent = compare;
+          if (ctaBtn) ctaBtn.textContent = `Add to Cart — ${price}`;
+        });
+      });
+
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', () => {
+          const original = ctaBtn.textContent;
+          ctaBtn.textContent = `Added (${selectedEdition}) ✓`;
+          setTimeout(() => {
+            ctaBtn.textContent = original;
+          }, 1600);
+        });
+      }
+
+      if (wishlistBtn) {
+        wishlistBtn.addEventListener('click', () => {
+          const saved = wishlistBtn.classList.toggle('is-saved');
+          wishlistBtn.setAttribute('aria-pressed', String(saved));
+          wishlistBtn.setAttribute(
+            'aria-label',
+            saved ? 'Remove from wishlist' : 'Save to wishlist'
+          );
+        });
+      }
+    })();
+  </script>
+</div>

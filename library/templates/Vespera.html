@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vespera Roasters — Small-Batch Specialty Coffee</title>
+
+    <style>
+        /* =====================================================================
+           1. CSS CUSTOM PROPERTIES (DESIGN TOKENS) & RESET
+        ====================================================================== */
+        :root {
+            --bg-page: #faf8f5;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f3efe9;
+            --bg-muted: #e7e0d6;
+            --bg-cta-banner: #29211d;
+            --bg-dark: #1c1714;
+            --bg-dark-hover: #362c26;
+
+            --border-solid: #e2dad0;
+            --border-subtle: #ede8e0;
+
+            --text-primary: #1c1714;
+            --text-secondary: #574c44;
+            --text-muted: #84766b;
+            --text-inverse: #ffffff;
+            --accent-amber: #b45309;
+            --accent-amber-soft: #fef3c7;
+
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-full: 9999px;
+
+            --container-max: 80rem;
+            --header-height: 4.5rem;
+            --shadow-sm: 0 1px 3px rgba(28, 23, 20, 0.06);
+            --shadow-md: 0 4px 12px -2px rgba(28, 23, 20, 0.08);
+            --shadow-lg: 0 12px 28px -6px rgba(28, 23, 20, 0.14);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* =====================================================================
+           2. LAYOUT CONTAINER & UTILITY TYPOGRAPHY
+        ====================================================================== */
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        .section-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-amber);
+            display: block;
+        }
+
+        /* =====================================================================
+           3. STICKY HEADER & RESPONSIVE NAVIGATION
+        ====================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-solid);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--header-height);
+            gap: 1rem;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon-box {
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-dark);
+            color: var(--text-inverse);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .logo-group:hover .logo-icon-box {
+            transform: scale(1.04);
+        }
+
+        .logo-text {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .logo-text span {
+            color: var(--accent-amber);
+        }
+
+        /* Desktop Nav */
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 0.875rem;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+
+        .nav-cta-btn {
+            margin-left: 0.5rem;
+            padding: 0.55rem 1.15rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-dark);
+            color: var(--text-inverse);
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .nav-cta-btn:hover {
+            background-color: var(--bg-dark-hover);
+        }
+
+        /* Mobile Hamburger Button */
+        .mobile-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-solid);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .mobile-toggle-btn:hover {
+            background-color: var(--bg-muted);
+        }
+
+        .mobile-toggle-btn svg {
+            width: 1.4rem;
+            height: 1.4rem;
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        /* Mobile Collapsible Drawer */
+        .mobile-drawer {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-solid);
+            border-bottom: 1px solid var(--border-solid);
+            padding: 1rem 1rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-drawer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-drawer-link {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .mobile-drawer-link:hover {
+            background-color: var(--bg-subtle);
+        }
+
+        .mobile-drawer-cta {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 0.5rem;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-dark);
+            color: var(--text-inverse);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+            }
+
+            .mobile-toggle-btn,
+            .mobile-drawer {
+                display: none !important;
+            }
+        }
+
+        /* =====================================================================
+           4. MAIN BODY CONTAINER & SECTION SPACING
+        ====================================================================== */
+        .main-content {
+            flex: 1;
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .main-content {
+                padding-top: 3rem;
+                padding-bottom: 5rem;
+                gap: 4.5rem;
+            }
+        }
+
+        /* =====================================================================
+           5. SECTION 2A: HERO SECTION
+        ====================================================================== */
+        .hero-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-solid);
+            border-radius: var(--radius-xl);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 768px) {
+            .hero-card {
+                padding: 2.75rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-card {
+                padding: 3.5rem;
+            }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        .hero-copy-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .eyebrow-pill {
+            align-self: flex-start;
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-full);
+            background-color: var(--accent-amber-soft);
+            color: var(--accent-amber);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .hero-title {
+            font-size: 2.15rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 2.85rem;
+            }
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 34rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding-top: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-actions {
+                flex-direction: row;
+            }
+        }
+
+        .btn-primary {
+            height: 3.1rem;
+            padding: 0 1.65rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-dark);
+            color: var(--text-inverse);
+            font-size: 0.925rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--bg-dark-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            height: 3.1rem;
+            padding: 0 1.65rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-solid);
+            color: var(--text-primary);
+            font-size: 0.925rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-muted);
+        }
+
+        /* Hero 16:9 Media Container */
+        .hero-media-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            background-color: var(--bg-muted);
+        }
+
+        .hero-media-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-media-caption {
+            position: absolute;
+            bottom: 0.875rem;
+            left: 0.875rem;
+            background-color: rgba(28, 23, 20, 0.85);
+            backdrop-filter: blur(4px);
+            color: var(--text-inverse);
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-md);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+        }
+
+        /* =====================================================================
+           6. SECTION 2B: FEATURE GRID SECTION
+        ====================================================================== */
+        .section-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25rem;
+        }
+
+        .centered-section-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.65rem;
+            max-width: 38rem;
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        @media (min-width: 640px) {
+            .section-heading {
+                font-size: 2.2rem;
+            }
+        }
+
+        .section-subheading {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-card:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .feature-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .feature-card:last-child {
+                grid-column: span 1;
+            }
+        }
+
+        .feature-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-solid);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-card-top {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .icon-box {
+            width: 3rem;
+            height: 3rem;
+            border-radius: var(--radius-md);
+            background-color: var(--accent-amber-soft);
+            color: var(--accent-amber);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-box svg {
+            width: 1.45rem;
+            height: 1.45rem;
+        }
+
+        .card-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background-color: var(--bg-subtle);
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-full);
+        }
+
+        .feature-card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .feature-card-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-card-footer {
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent-amber);
+            transition: gap 0.2s ease;
+        }
+
+        .card-link:hover {
+            gap: 0.65rem;
+        }
+
+        /* =====================================================================
+           7. SECTION 2C: ASYMMETRIC SPLIT CONTENT + SIDEBAR (8/4 RATIO)
+        ====================================================================== */
+        .split-section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-solid);
+        }
+
+        .split-layout-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (min-width: 1024px) {
+            .split-layout-grid {
+                grid-template-columns: 8fr 4fr;
+            }
+        }
+
+        .primary-content-block {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-solid);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 640px) {
+            .primary-content-block {
+                padding: 2.25rem;
+            }
+        }
+
+        .featured-media-banner {
+            width: 100%;
+            height: 16rem;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background-color: var(--bg-muted);
+        }
+
+        @media (min-width: 640px) {
+            .featured-media-banner {
+                height: 21rem;
+            }
+        }
+
+        .featured-media-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .article-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--text-primary);
+        }
+
+        .meta-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .meta-tag-chip {
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .article-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+        }
+
+        .sub-blocks-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .sub-blocks-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .sub-content-box {
+            padding: 1.15rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-solid);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .sub-content-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .sub-content-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Sidebar Column */
+        .sidebar-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-widget-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-solid);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .widget-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .widget-desc {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .newsletter-input {
+            height: 2.75rem;
+            width: 100%;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-solid);
+            padding: 0 0.875rem;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--accent-amber);
+        }
+
+        .newsletter-submit {
+            height: 2.75rem;
+            width: 100%;
+            border: none;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-dark);
+            color: var(--text-inverse);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .newsletter-submit:hover {
+            background-color: var(--bg-dark-hover);
+        }
+
+        .sidebar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .sidebar-list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.5rem;
+            border-radius: var(--radius-md);
+            transition: background-color 0.2s ease;
+        }
+
+        .sidebar-list-item:hover {
+            background-color: var(--bg-page);
+        }
+
+        .thumb-img {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .thumb-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .thumb-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .thumb-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* =====================================================================
+           8. SECTION 2D: FULL-WIDTH CALL-TO-ACTION (CTA) BANNER BLOCK
+        ====================================================================== */
+        .cta-banner-block {
+            border-radius: var(--radius-xl);
+            background-color: var(--bg-cta-banner);
+            color: var(--text-inverse);
+            padding: 2.75rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (min-width: 768px) {
+            .cta-banner-block {
+                padding: 4rem 2.5rem;
+            }
+        }
+
+        .cta-headline {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            max-width: 32rem;
+        }
+
+        @media (min-width: 640px) {
+            .cta-headline {
+                font-size: 2.25rem;
+            }
+        }
+
+        .cta-subtext {
+            font-size: 1.05rem;
+            color: #d6ccc2;
+            max-width: 34rem;
+        }
+
+        .cta-buttons-row {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 24rem;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .cta-buttons-row {
+                flex-direction: row;
+                justify-content: center;
+                max-width: none;
+            }
+        }
+
+        .cta-btn-solid {
+            height: 3.1rem;
+            padding: 0 1.85rem;
+            border-radius: var(--radius-lg);
+            background-color: var(--accent-amber);
+            color: var(--text-inverse);
+            font-size: 0.925rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.2s ease;
+        }
+
+        .cta-btn-solid:hover {
+            opacity: 0.92;
+        }
+
+        .cta-btn-outline {
+            height: 3.1rem;
+            padding: 0 1.85rem;
+            border-radius: var(--radius-lg);
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-inverse);
+            font-size: 0.925rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .cta-btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* =====================================================================
+           9. SECTION 3: MULTI-COLUMN FOOTER & BOTTOM COPYRIGHT BAR
+        ====================================================================== */
+        .site-footer {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-solid);
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            padding-top: 3rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .footer-columns-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            padding-bottom: 2.75rem;
+            border-bottom: 1px solid var(--border-solid);
+        }
+
+        @media (min-width: 640px) {
+            .footer-columns-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-brand-col {
+                grid-column: span 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-columns-grid {
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+            }
+
+            .footer-brand-col {
+                grid-column: span 1;
+            }
+        }
+
+        .footer-brand-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-brand-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            max-width: 19rem;
+        }
+
+        .social-icons-row {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding-top: 0.25rem;
+        }
+
+        .social-icon-link {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-subtle);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .social-icon-link:hover {
+            background-color: var(--bg-dark);
+            color: var(--text-inverse);
+        }
+
+        .footer-links-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-col-heading {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+        }
+
+        .footer-link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .footer-link {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-amber);
+        }
+
+        .footer-bottom-bar {
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-bottom-bar {
+                flex-direction: row;
+            }
+        }
+
+        .copyright-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .legal-links-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.25rem;
+        }
+
+        .legal-link {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: color 0.2s ease;
+        }
+
+        .legal-link:hover {
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =====================================================================
+         SECTION 1: STICKY HEADER & RESPONSIVE NAVIGATION
+    ====================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <!-- Brand Logo -->
+            <a href="#" class="logo-group" aria-label="Vespera Roasters Home">
+                <div class="logo-icon-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                        <line x1="6" y1="2" x2="6" y2="4"></line>
+                        <line x1="10" y1="2" x2="10" y2="4"></line>
+                        <line x1="14" y1="2" x2="14" y2="4"></line>
+                    </svg>
+                </div>
+                <span class="logo-text">Vespera<span>.</span></span>
+            </a>
+
+            <!-- Desktop Navigation Links & CTA -->
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <a href="#hero" class="nav-link">Our Story</a>
+                <a href="#features" class="nav-link">Subscriptions</a>
+                <a href="#content-sidebar" class="nav-link">Brew Guides</a>
+                <a href="#footer" class="nav-link">Cafés</a>
+                <a href="#cta" class="nav-cta-btn">Shop Roasts</a>
+            </nav>
+
+            <!-- Mobile Hamburger Toggle Button -->
+            <button id="mobile-menu-btn" type="button" class="mobile-toggle-btn" aria-controls="mobile-drawer"
+                aria-expanded="false" aria-label="Toggle navigation menu">
+                <svg id="icon-hamburger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg id="icon-close" class="is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Collapsible Mobile Navigation Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer is-hidden">
+            <div class="container">
+                <div class="mobile-drawer-list">
+                    <a href="#hero" class="mobile-drawer-link">Our Story</a>
+                    <a href="#features" class="mobile-drawer-link">Subscriptions</a>
+                    <a href="#content-sidebar" class="mobile-drawer-link">Brew Guides</a>
+                    <a href="#footer" class="mobile-drawer-link">Cafés</a>
+                    <a href="#cta" class="mobile-drawer-cta">Shop Fresh Roasts</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECTION 2: MAIN BODY SECTIONS
+    ====================================================================== -->
+    <main class="container main-content">
+
+        <!-- 2A. HERO SECTION -->
+        <section id="hero" class="hero-card" aria-label="Hero Section">
+            <div class="hero-grid">
+                <!-- Left Column: Headlines, Subtext & Action Buttons -->
+                <div class="hero-copy-col">
+                    <span class="eyebrow-pill">AUTUMN HARVEST 2026</span>
+
+                    <h1 class="hero-title">Single-origin coffee, roasted to order and delivered fresh.</h1>
+
+                    <p class="hero-description">
+                        We partner directly with high-altitude micro-lots across Ethiopia, Colombia, and Guatemala to
+                        bring vibrant, traceable flavors straight to your morning cup.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#cta" class="btn-primary">Start Your Subscription</a>
+                        <a href="#features" class="btn-secondary">Explore Single Origins</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: 16:10 Hero Photography -->
+                <div class="hero-media-box">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80"
+                        alt="Barista pouring steamed milk into a freshly pulled espresso cup">
+                    <div class="hero-media-caption">ROASTED DAILY IN PORTLAND, OR</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2B. FEATURE GRID SECTION -->
+        <section id="features" class="section-wrapper" aria-label="Feature Grid Section">
+            <div class="centered-section-header">
+                <span class="section-eyebrow">Why Vespera</span>
+                <h2 class="section-heading">Crafted from farm to pour-over</h2>
+                <p class="section-subheading">Every bag is profiled on Loring roasters and shipped within 24 hours of
+                    leaving the cooling tray.</p>
+            </div>
+
+            <div class="feature-grid">
+                <!-- Feature Card 01 -->
+                <article class="feature-card">
+                    <div class="feature-card-top">
+                        <div class="feature-card-header">
+                            <div class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path
+                                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <span class="card-badge">DIRECT TRADE</span>
+                        </div>
+                        <h3 class="feature-card-title">100% Traceable Micro-Lots</h3>
+                        <p class="feature-card-text">
+                            We pay at least 45% above Fair Trade minimums directly to independent farming cooperatives,
+                            ensuring sustainable harvests year after year.
+                        </p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <a href="#content-sidebar" class="card-link">Meet our partner farms →</a>
+                    </div>
+                </article>
+
+                <!-- Feature Card 02 -->
+                <article class="feature-card">
+                    <div class="feature-card-top">
+                        <div class="feature-card-header">
+                            <div class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2v4"></path>
+                                    <path d="m16.2 7.8 2.9-2.9"></path>
+                                    <path d="M18 12h4"></path>
+                                    <path d="m16.2 16.2 2.9 2.9"></path>
+                                    <path d="M12 18v4"></path>
+                                    <path d="m4.9 19.1 2.9-2.9"></path>
+                                    <path d="M2 12h4"></path>
+                                    <path d="m4.9 4.9 2.9 2.9"></path>
+                                </svg>
+                            </div>
+                            <span class="card-badge">PEAK FRESHNESS</span>
+                        </div>
+                        <h3 class="feature-card-title">Small-Batch Precision</h3>
+                        <p class="feature-card-text">
+                            Each origin undergoes bespoke roast curve profiling to highlight natural tasting notes—from
+                            jasmine and bergamot to dark cacao.
+                        </p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <a href="#content-sidebar" class="card-link">See roast profiles →</a>
+                    </div>
+                </article>
+
+                <!-- Feature Card 03 -->
+                <article class="feature-card">
+                    <div class="feature-card-top">
+                        <div class="feature-card-header">
+                            <div class="icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <span class="card-badge">FLEXIBLE CADENCE</span>
+                        </div>
+                        <h3 class="feature-card-title">Tailored Delivery Schedule</h3>
+                        <p class="feature-card-text">
+                            Choose whole bean or custom-ground for your brewer. Pause, skip, or swap origins anytime
+                            with a single click from your dashboard.
+                        </p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <a href="#cta" class="card-link">Build your box →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2C. ASYMMETRIC SPLIT CONTENT + SIDEBAR SECTION (8/4 RATIO) -->
+        <section id="content-sidebar" class="section-wrapper" aria-label="Content and Sidebar Section">
+            <div class="split-section-header">
+                <div>
+                    <span class="section-eyebrow">The Roaster's Journal</span>
+                    <h2 class="section-heading" style="margin-top: 0.2rem;">Field Notes &amp; Brewing Guides</h2>
+                </div>
+                <a href="#cta" class="card-link">View all articles →</a>
+            </div>
+
+            <div class="split-layout-grid">
+                <!-- Primary Main Content Block (8 Columns on Desktop) -->
+                <article class="primary-content-block">
+                    <!-- Featured Media Image -->
+                    <div class="featured-media-banner">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80"
+                            alt="Freshly ground specialty coffee beans in a ceramic pour-over dripper">
+                    </div>
+
+                    <!-- Article Heading & Meta -->
+                    <div>
+                        <h3 class="article-title">Mastering the V60: Dialing in Washed Ethiopian Lots</h3>
+                        <div class="meta-tags-row">
+                            <span class="meta-tag-chip">BREW GUIDE</span>
+                            <span class="meta-tag-chip">6 MIN READ</span>
+                            <span class="meta-tag-chip">NOV 14, 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Article Body Copy -->
+                    <div class="article-body">
+                        <p>
+                            High-elevation washed coffees from Yirgacheffe are prized for their tea-like clarity and
+                            floral aromatics, but dense beans require careful extraction to avoid sharp acidity. Using
+                            water just off the boil (94°C–96°C) and a slightly finer medium-fine grind unlocks sweet
+                            stone-fruit notes.
+                        </p>
+                        <p>
+                            Start with a 1:16 coffee-to-water ratio—20 grams of coffee to 320 grams of filtered
+                            water—and swirl gently right after your 45-second bloom pour to ensure even saturation
+                            across the coffee bed.
+                        </p>
+                    </div>
+
+                    <!-- Nested Sub-Content Blocks -->
+                    <div class="sub-blocks-grid">
+                        <div class="sub-content-box">
+                            <span class="sub-content-title">Recommended Ratio</span>
+                            <p class="sub-content-desc">20g coffee : 320g water at 95°C. Total brew time: 2:45 – 3:10
+                                minutes.</p>
+                        </div>
+                        <div class="sub-content-box">
+                            <span class="sub-content-title">Ideal Roast Pairing</span>
+                            <p class="sub-content-desc">Worka Sakaro — Notes of white peach, honeysuckle, and Meyer
+                                lemon.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Stacked Sidebar Widget Blocks (4 Columns on Desktop) -->
+                <aside class="sidebar-column" aria-label="Sidebar Widgets">
+                    <!-- Sidebar Widget 01: Newsletter -->
+                    <div class="sidebar-widget-box">
+                        <h3 class="widget-title">First Access to Micro-Lots</h3>
+                        <p class="widget-desc">Get notified when limited-release harvests drop—usually under 150 bags
+                            per lot.</p>
+                        <form class="newsletter-form"
+                            onsubmit="event.preventDefault(); alert('Thanks for subscribing to Vespera release alerts!');">
+                            <input type="email" class="newsletter-input" placeholder="you@example.com" required
+                                aria-label="Email address">
+                            <button type="submit" class="newsletter-submit">Join the List</button>
+                        </form>
+                    </div>
+
+                    <!-- Sidebar Widget 02: Featured Roasts List -->
+                    <div class="sidebar-widget-box">
+                        <h3 class="widget-title">Current Seasonal Roasts</h3>
+                        <ul class="sidebar-list">
+                            <li>
+                                <a href="#cta" class="sidebar-list-item">
+                                    <img class="thumb-img"
+                                        src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=200&q=80"
+                                        alt="Ethiopian coffee bag">
+                                    <div class="thumb-info">
+                                        <span class="thumb-title">Worka Sakaro, Ethiopia</span>
+                                        <span class="thumb-meta">Light Roast • $22.00</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#cta" class="sidebar-list-item">
+                                    <img class="thumb-img"
+                                        src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=200&q=80"
+                                        alt="Colombian roasted beans">
+                                    <div class="thumb-info">
+                                        <span class="thumb-title">Finca El Paraiso, Colombia</span>
+                                        <span class="thumb-meta">Medium Roast • $24.00</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#cta" class="sidebar-list-item">
+                                    <img class="thumb-img"
+                                        src="https://images.unsplash.com/photo-1610632380989-680fe40816c6?auto=format&fit=crop&w=200&q=80"
+                                        alt="Espresso blend crema">
+                                    <div class="thumb-info">
+                                        <span class="thumb-title">Nocturne House Espresso</span>
+                                        <span class="thumb-meta">Medium-Dark • $19.50</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 2D. FULL-WIDTH CALL-TO-ACTION (CTA) BANNER BLOCK -->
+        <section id="cta" class="cta-banner-block" aria-label="Call to Action Banner">
+            <span class="section-eyebrow" style="color: #fbbf24;">Complimentary First Bag</span>
+            <h2 class="cta-headline">Upgrade your daily ritual with fresh-roasted beans.</h2>
+            <p class="cta-subtext">Take our 30-second palate quiz and get your first 12oz bag free when you start a
+                flexible subscription.</p>
+            <div class="cta-buttons-row">
+                <a href="#hero" class="cta-btn-solid">Claim Your Free Bag</a>
+                <a href="#features" class="cta-btn-outline">Gift a Subscription</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         SECTION 3: MULTI-COLUMN FOOTER & BOTTOM COPYRIGHT BAR
+    ====================================================================== -->
+    <footer id="footer" class="site-footer">
+        <div class="container footer-inner">
+
+            <!-- Multi-Column Grid: Brand + 3 Link Columns -->
+            <div class="footer-columns-grid">
+
+                <!-- Brand + Social Icons -->
+                <div class="footer-brand-col">
+                    <a href="#" class="logo-group">
+                        <div class="logo-icon-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Vespera<span>.</span></span>
+                    </a>
+                    <p class="footer-brand-desc">
+                        Independent specialty coffee roasters dedicated to transparent sourcing, gentle roasting, and
+                        community cafes.
+                    </p>
+                    <div class="social-icons-row">
+                        <a href="#" class="social-icon-link" aria-label="Instagram">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon-link" aria-label="X / Twitter">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-icon-link" aria-label="YouTube">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+                                </path>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Footer Link Column 01 -->
+                <div class="footer-links-col">
+                    <h4 class="footer-col-heading">Shop Coffee</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#cta" class="footer-link">Single Origin Lots</a></li>
+                        <li><a href="#cta" class="footer-link">Signature Blends</a></li>
+                        <li><a href="#cta" class="footer-link">Swiss Water Decaf</a></li>
+                        <li><a href="#cta" class="footer-link">Brewing Gear</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Link Column 02 -->
+                <div class="footer-links-col">
+                    <h4 class="footer-col-heading">Learn</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#content-sidebar" class="footer-link">Pour-Over Guides</a></li>
+                        <li><a href="#content-sidebar" class="footer-link">Espresso Calibration</a></li>
+                        <li><a href="#features" class="footer-link">Impact Report 2026</a></li>
+                        <li><a href="#features" class="footer-link">Wholesale Partners</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Link Column 03 -->
+                <div class="footer-links-col">
+                    <h4 class="footer-col-heading">Flagship Cafés</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#footer" class="footer-link">Portland — Pearl District</a></li>
+                        <li><a href="#footer" class="footer-link">Seattle — Capitol Hill</a></li>
+                        <li><a href="#footer" class="footer-link">San Francisco — Mission</a></li>
+                        <li><a href="#footer" class="footer-link">Careers at Vespera</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Legal Links -->
+            <div class="footer-bottom-bar">
+                <p class="copyright-text">© 2026 Vespera Coffee Roasters LLC. All rights reserved.</p>
+                <div class="legal-links-row">
+                    <a href="#" class="legal-link">Privacy Policy</a>
+                    <a href="#" class="legal-link">Terms of Service</a>
+                    <a href="#" class="legal-link">Shipping &amp; Returns</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // =====================================================================
+        //      VANILLA JAVASCRIPT: MOBILE DRAWER TOGGLE & VIEWPORT DETECTOR
+        // ======================================================================
+        document.addEventListener('DOMContentLoaded', function () {
+            var menuBtn = document.getElementById('mobile-menu-btn');
+            var mobileDrawer = document.getElementById('mobile-drawer');
+            var iconHamburger = document.getElementById('icon-hamburger');
+            var iconClose = document.getElementById('icon-close');
+            var drawerLinks = document.querySelectorAll('.mobile-drawer-link, .mobile-drawer-cta');
+
+            function setMenuState(isOpen) {
+                menuBtn.setAttribute('aria-expanded', String(isOpen));
+                if (isOpen) {
+                    mobileDrawer.classList.remove('is-hidden');
+                    iconHamburger.classList.add('is-hidden');
+                    iconClose.classList.remove('is-hidden');
+                } else {
+                    mobileDrawer.classList.add('is-hidden');
+                    iconHamburger.classList.remove('is-hidden');
+                    iconClose.classList.add('is-hidden');
+                }
+            }
+
+            menuBtn.addEventListener('click', function () {
+                var currentlyExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+                setMenuState(!currentlyExpanded);
+            });
+
+            drawerLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    setMenuState(false);
+                });
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) setMenuState(false);
+            });
+        });
+    </script>
+</body>
+
+</html>

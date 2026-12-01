@@ -1,0 +1,352 @@
+<div id="Terraced-Cascade-Loader" class="loading" role="status" aria-live="polite"
+    aria-label="Loading Terraced Cascade">
+    <style>
+        /* ==========================================================================
+    TERRACED CASCADE LOADER - SCOPED STYLES
+    ========================================================================== */
+        #Terraced-Cascade-Loader {
+            --cliff-slate: #0b1622;
+            --ledge-stone: #172a3d;
+            --water-cyan: #38bdf8;
+            --water-foam: #e0f2fe;
+            --mist-indigo: #071019;
+            --text-mist: #bae6fd;
+            --text-faint: #6488a6;
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 440px;
+            padding: 40px 24px;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, var(--ledge-stone) 0%, var(--cliff-slate) 58%, var(--mist-indigo) 100%);
+            color: var(--text-mist);
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #Terraced-Cascade-Loader *,
+        #Terraced-Cascade-Loader *::before,
+        #Terraced-Cascade-Loader *::after {
+            box-sizing: border-box;
+        }
+
+        /* Waterfall Stage */
+        #Terraced-Cascade-Loader .tcl-stage {
+            position: relative;
+            width: 240px;
+            height: 210px;
+            margin-bottom: 26px;
+            cursor: pointer;
+        }
+
+        /* Stepped Rock Ledges */
+        #Terraced-Cascade-Loader .tcl-ledge {
+            position: absolute;
+            height: 12px;
+            background: #233c54;
+            border-top: 2px solid #476c8e;
+            border-radius: 3px;
+        }
+
+        #Terraced-Cascade-Loader .tcl-ledge-1 {
+            top: 44px;
+            left: 16px;
+            width: 92px;
+        }
+
+        #Terraced-Cascade-Loader .tcl-ledge-2 {
+            top: 104px;
+            left: 72px;
+            width: 98px;
+        }
+
+        #Terraced-Cascade-Loader .tcl-ledge-3 {
+            top: 162px;
+            left: 34px;
+            width: 148px;
+        }
+
+        /* Falling Water Streams */
+        #Terraced-Cascade-Loader .tcl-stream {
+            position: absolute;
+            width: 14px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--water-foam) 0%, var(--water-cyan) 65%, rgba(56, 189, 248, 0.15) 100%);
+            overflow: hidden;
+        }
+
+        #Terraced-Cascade-Loader .tcl-stream::after {
+            content: "";
+            position: absolute;
+            inset: -100% 0 0 0;
+            background: repeating-linear-gradient(180deg,
+                    transparent 0px,
+                    transparent 8px,
+                    rgba(255, 255, 255, 0.85) 8px,
+                    rgba(255, 255, 255, 0.85) 12px);
+            animation: tcl-flow-down 0.65s linear infinite;
+        }
+
+        #Terraced-Cascade-Loader .tcl-stream-1 {
+            top: 54px;
+            left: 88px;
+            height: 54px;
+        }
+
+        #Terraced-Cascade-Loader .tcl-stream-2 {
+            top: 114px;
+            left: 148px;
+            height: 52px;
+        }
+
+        #Terraced-Cascade-Loader .tcl-stream-3 {
+            top: 172px;
+            left: 62px;
+            width: 22px;
+            height: 36px;
+        }
+
+        #Terraced-Cascade-Loader .tcl-stream-4 {
+            top: 172px;
+            left: 128px;
+            width: 18px;
+            height: 36px;
+        }
+
+        /* Splash Droplets */
+        #Terraced-Cascade-Loader .tcl-droplet {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--water-foam);
+            box-shadow: 0 0 8px var(--water-cyan);
+            opacity: 0;
+        }
+
+        #Terraced-Cascade-Loader .tcl-droplet-a {
+            top: 102px;
+            left: 104px;
+            animation: tcl-splash-arc 1.1s ease-out infinite;
+        }
+
+        #Terraced-Cascade-Loader .tcl-droplet-b {
+            top: 160px;
+            left: 164px;
+            animation: tcl-splash-arc 1.1s ease-out 0.35s infinite;
+        }
+
+        #Terraced-Cascade-Loader .tcl-droplet-c {
+            top: 198px;
+            left: 84px;
+            animation: tcl-splash-arc 1.1s ease-out 0.7s infinite;
+        }
+
+        /* Plunge Pool Ripple */
+        #Terraced-Cascade-Loader .tcl-pool {
+            position: absolute;
+            bottom: 0;
+            left: 24px;
+            right: 24px;
+            height: 10px;
+            border-radius: 999px;
+            background: radial-gradient(ellipse at center, rgba(224, 242, 254, 0.7) 0%, rgba(56, 189, 248, 0.3) 65%, transparent 100%);
+            animation: tcl-pool-pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Caption */
+        #Terraced-Cascade-Loader .tcl-caption {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        #Terraced-Cascade-Loader .tcl-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--water-foam);
+        }
+
+        #Terraced-Cascade-Loader .tcl-sub {
+            font-size: 11px;
+            color: var(--text-faint);
+            letter-spacing: 0.08em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Pause State */
+        #Terraced-Cascade-Loader.pause,
+        #Terraced-Cascade-Loader.pause *,
+        #Terraced-Cascade-Loader.pause *::before,
+        #Terraced-Cascade-Loader.pause *::after {
+            animation-play-state: paused !important;
+            transition: none !important;
+        }
+
+        #Terraced-Cascade-Loader.pause .tcl-stage {
+            cursor: default;
+        }
+
+        #Terraced-Cascade-Loader.pause .tcl-title {
+            color: var(--water-cyan);
+        }
+
+        /* Keyframes */
+        @keyframes tcl-flow-down {
+            0% {
+                transform: translateY(0%);
+            }
+
+            100% {
+                transform: translateY(50%);
+            }
+        }
+
+        @keyframes tcl-splash-arc {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translate(18px, -16px) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes tcl-pool-pulse {
+
+            0%,
+            100% {
+                transform: scaleX(0.95);
+                opacity: 0.65;
+            }
+
+            50% {
+                transform: scaleX(1.04);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 640px) {
+            #Terraced-Cascade-Loader {
+                min-height: 360px;
+                padding: 32px 16px;
+                border-radius: 12px;
+            }
+
+            #Terraced-Cascade-Loader .tcl-stage {
+                transform: scale(0.84);
+                margin-bottom: 14px;
+            }
+        }
+
+        /* ==========================================================================
+    MOBILE PREVIEW MIRROR (.is_mobile)
+    ========================================================================== */
+        #Terraced-Cascade-Loader {
+            width: 100%;
+            position: relative;
+        }
+
+        #Terraced-Cascade-Loader.is_mobile {
+            min-height: 360px;
+            padding: 32px 16px;
+            border-radius: 12px;
+        }
+
+        #Terraced-Cascade-Loader.is_mobile .tcl-stage {
+            transform: scale(0.84);
+            margin-bottom: 14px;
+        }
+    </style>
+
+    <div class="tcl-stage" title="Click to toggle pause">
+        <div class="tcl-ledge tcl-ledge-1"></div>
+        <div class="tcl-ledge tcl-ledge-2"></div>
+        <div class="tcl-ledge tcl-ledge-3"></div>
+        <div class="tcl-stream tcl-stream-1"></div>
+        <div class="tcl-stream tcl-stream-2"></div>
+        <div class="tcl-stream tcl-stream-3"></div>
+        <div class="tcl-stream tcl-stream-4"></div>
+        <span class="tcl-droplet tcl-droplet-a"></span>
+        <span class="tcl-droplet tcl-droplet-b"></span>
+        <span class="tcl-droplet tcl-droplet-c"></span>
+        <div class="tcl-pool"></div>
+    </div>
+
+    <div class="tcl-caption">
+        <div class="tcl-title">CASCADE FLOWING</div>
+        <div class="tcl-sub">DISCHARGE <span class="tcl-rate">480</span> L/S &bull; TERRACE BASIN</div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('#Terraced-Cascade-Loader');
+            if (!root) return;
+
+            const titleEl = root.querySelector('.tcl-title');
+            const rateEl = root.querySelector('.tcl-rate');
+            const stageEl = root.querySelector('.tcl-stage');
+
+            let rate = 480;
+            let timerId = null;
+
+            function isPaused() {
+                return root.classList.contains('pause');
+            }
+
+            function render() {
+                if (titleEl) {
+                    titleEl.textContent = isPaused() ? 'CASCADE FROZEN' : 'CASCADE FLOWING';
+                }
+                if (rateEl) {
+                    rateEl.textContent = String(rate);
+                }
+            }
+
+            function schedule() {
+                if (timerId) window.clearTimeout(timerId);
+                if (isPaused()) return;
+                timerId = window.setTimeout(() => {
+                    if (isPaused()) return;
+                    rate = 460 + Math.floor(Math.random() * 65);
+                    render();
+                    schedule();
+                }, 300);
+            }
+
+            const observer = new MutationObserver(() => {
+                render();
+                if (isPaused()) {
+                    if (timerId) window.clearTimeout(timerId);
+                } else {
+                    schedule();
+                }
+            });
+
+            observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+            if (stageEl) {
+                stageEl.addEventListener('click', () => {
+                    root.classList.toggle('pause');
+                });
+            }
+
+            render();
+            schedule();
+        })();
+    </script>
+</div>

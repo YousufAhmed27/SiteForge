@@ -1,0 +1,531 @@
+<div id="Footer-2">
+    <style>
+        /* ==========================================================================
+        CSS Custom Properties & Design Tokens (Warm Sand & Cobalt Split Theme)
+        ========================================================================== */
+        #Footer-2 {
+            --bg-footer: #faf7f2;
+            --bg-card: #ffffff;
+            --bg-pill: #efeae1;
+            --text-primary: #18181b;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+            --accent-cobalt: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-soft: #dbeafe;
+            --border-line: #e4ddd2;
+            --transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-footer);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            border-top: 2px solid var(--border-line);
+            box-sizing: border-box;
+        }
+
+        #Footer-2 *,
+        #Footer-2 *::before,
+        #Footer-2 *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==========================================================================
+        Asymmetric Split Layout: Left Brand & Quick Contact, Right Directory
+        ========================================================================== */
+        #Footer-2 .footer-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem 2.25rem;
+        }
+
+        #Footer-2 .split-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1.85fr;
+            gap: 3.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        /* Left Column: Brand Statement & Copyable Contact Chip */
+        #Footer-2 .brand-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.15rem;
+        }
+
+        #Footer-2 .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        #Footer-2 .logo-tile {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: var(--accent-cobalt);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-4deg);
+            transition: transform 0.3s var(--transition-ease);
+        }
+
+        #Footer-2 .brand-logo:hover .logo-tile {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        #Footer-2 .brand-summary {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.65;
+            max-width: 340px;
+        }
+
+        #Footer-2 .copy-email-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-line);
+            color: var(--text-primary);
+            padding: 0.65rem 1rem;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        #Footer-2 .copy-email-btn:hover {
+            border-color: var(--accent-cobalt);
+            background-color: var(--accent-soft);
+            color: var(--accent-cobalt);
+        }
+
+        #Footer-2 .copy-email-btn.copied {
+            border-color: var(--accent-cobalt);
+            background-color: var(--accent-cobalt);
+            color: #ffffff;
+        }
+
+        /* Right Column: 3-Group Directory + Region Switcher */
+        #Footer-2 .directory-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2.25rem;
+        }
+
+        #Footer-2 .columns-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        #Footer-2 .group-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        #Footer-2 .link-stack {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        #Footer-2 .nav-item-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.925rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        #Footer-2 .nav-item-link:hover {
+            color: var(--accent-cobalt);
+        }
+
+        #Footer-2 .nav-item-link svg {
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        #Footer-2 .nav-item-link:hover svg {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Bottom Utility Strip */
+        #Footer-2 .bottom-strip {
+            padding-top: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        #Footer-2 .legal-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        #Footer-2 .utility-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        #Footer-2 .region-select {
+            background-color: var(--bg-pill);
+            border: 1px solid var(--border-line);
+            color: var(--text-primary);
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.825rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        #Footer-2 .region-select:focus {
+            border-color: var(--accent-cobalt);
+        }
+
+        #Footer-2 .scroll-top-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-line);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        #Footer-2 .scroll-top-btn:hover {
+            background-color: var(--accent-cobalt);
+            border-color: var(--accent-cobalt);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+        Responsive Mobile Styles
+        ========================================================================== */
+        @media (max-width: 820px) {
+            #Footer-2 .footer-wrap {
+                padding: 2.75rem 1.25rem 2rem;
+            }
+
+            #Footer-2 .split-layout {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
+                padding-bottom: 2.25rem;
+            }
+
+            #Footer-2 .columns-row {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            #Footer-2 .bottom-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            #Footer-2 .utility-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        /* ==========================================================================
+        Remove this part this acts like media query using class
+        ========================================================================== */
+        #Footer-2 {
+            width: 100%;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        #Footer-2.is_mobile {
+            width: 768px;
+        }
+
+        #Footer-2.is_mobile .footer-wrap {
+            padding: 2.75rem 1.25rem 2rem;
+        }
+
+        #Footer-2.is_mobile .split-layout {
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            padding-bottom: 2.25rem;
+        }
+
+        #Footer-2.is_mobile .columns-row {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        #Footer-2.is_mobile .bottom-strip {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        #Footer-2.is_mobile .utility-controls {
+            width: 100%;
+            justify-content: space-between;
+        }
+    </style>
+
+    <footer class="footer-wrap">
+        <div class="split-layout">
+            <!-- Left Side -->
+            <div class="brand-box">
+                <a class="brand-logo" data-link="Dune">
+                    <span class="logo-tile" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                            <path d="M9 12h6"></path>
+                            <path d="M12 9v6"></path>
+                        </svg>
+                    </span>
+                    <span>Dune Press</span>
+                </a>
+                <p class="brand-summary">
+                    Independent digital publishing and interface kits crafted with warm editorial balance and zero
+                    runtime bloat.
+                </p>
+                <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="hello@dunepress.io">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span class="copy-label">Copy hello@dunepress.io</span>
+                </button>
+            </div>
+
+            <!-- Right Side -->
+            <div class="directory-area">
+                <div class="columns-row">
+                    <div>
+                        <p class="group-title">Explore</p>
+                        <ul class="link-stack">
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Editions</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Starter Kits</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Notes</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="group-title">Studio</p>
+                        <ul class="link-stack">
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Our Story</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Licensing</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Support</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="group-title">Legal</p>
+                        <ul class="link-stack">
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Privacy</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Terms</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item-link">
+                                    <span>Cookies</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="bottom-strip">
+            <p class="legal-text">&copy; <span id="footerYear">2026</span> Dune Press. All rights reserved.</p>
+
+            <div class="utility-controls">
+                <select class="region-select" id="regionSelect" aria-label="Select region">
+                    <option value="US" selected>English (US)</option>
+                    <option value="UK">English (UK)</option>
+                    <option value="EU">Europe (EN)</option>
+                    <option value="MENA">Middle East (EN)</option>
+                </select>
+
+                <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        try {
+            const footerRoot = document.querySelector('#Footer-2');
+            const copyBtn = footerRoot.querySelector('#copyEmailBtn');
+            const copyLabel = footerRoot.querySelector('.copy-label');
+            const scrollTopBtn = footerRoot.querySelector('#scrollTopBtn');
+            const regionSelect = footerRoot.querySelector('#regionSelect');
+            const yearEl = footerRoot.querySelector('#footerYear');
+
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            if (copyBtn && copyLabel) {
+                const defaultEmail = copyBtn.getAttribute('data-email') || 'hello@dunepress.io';
+                copyBtn.addEventListener('click', () => {
+                    const showCopiedState = () => {
+                        copyBtn.classList.add('copied');
+                        copyLabel.textContent = 'Copied to clipboard';
+                        setTimeout(() => {
+                            copyBtn.classList.remove('copied');
+                            copyLabel.textContent = `Copy ${defaultEmail}`;
+                        }, 2200);
+                    };
+
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(defaultEmail).then(showCopiedState).catch(showCopiedState);
+                    } else {
+                        showCopiedState();
+                    }
+                });
+            }
+
+            if (regionSelect) {
+                regionSelect.addEventListener('change', () => {
+                    footerRoot.setAttribute('data-region', regionSelect.value);
+                });
+            }
+
+            if (scrollTopBtn) {
+                scrollTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        } catch (error) {
+            console.error('Footer-2 initialization error:', error);
+        }
+    </script>
+</div>

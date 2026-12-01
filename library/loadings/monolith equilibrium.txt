@@ -1,0 +1,290 @@
+<div id="Monolith-Equilibrium-Loader" class="loading" role="status" aria-live="polite"
+    aria-label="Loading Monolith System">
+    <style>
+        /* ==========================================================================
+    MONOLITH EQUILIBRIUM LOADER - SCOPED STYLES
+    ========================================================================== */
+        #Monolith-Equilibrium-Loader {
+            --bg-paper: #f6f4ef;
+            --ink-black: #141413;
+            --accent-vermilion: #e03c28;
+            --stone-muted: #9e9b93;
+            --border-hairline: rgba(20, 20, 19, 0.14);
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 400px;
+            padding: 40px 24px;
+            box-sizing: border-box;
+            background-color: var(--bg-paper);
+            color: var(--ink-black);
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            border-radius: 16px;
+            border: 1px solid var(--border-hairline);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #Monolith-Equilibrium-Loader *,
+        #Monolith-Equilibrium-Loader *::before,
+        #Monolith-Equilibrium-Loader *::after {
+            box-sizing: border-box;
+        }
+
+        /* Kinetic Balance Beam & Rolling Geometric Block */
+        #Monolith-Equilibrium-Loader .mel-stage {
+            position: relative;
+            width: 220px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            margin-bottom: 32px;
+            cursor: pointer;
+        }
+
+        #Monolith-Equilibrium-Loader .mel-beam-assembly {
+            position: relative;
+            width: 180px;
+            height: 44px;
+            transform-origin: 50% 100%;
+            animation: mel-seesaw 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+
+        #Monolith-Equilibrium-Loader .mel-cube {
+            position: absolute;
+            bottom: 4px;
+            left: 12px;
+            width: 28px;
+            height: 28px;
+            background-color: var(--accent-vermilion);
+            animation: mel-slide-roll 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+
+        #Monolith-Equilibrium-Loader .mel-counterweight {
+            position: absolute;
+            bottom: 4px;
+            right: 12px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2.5px solid var(--ink-black);
+            background: var(--bg-paper);
+        }
+
+        #Monolith-Equilibrium-Loader .mel-beam {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--ink-black);
+        }
+
+        #Monolith-Equilibrium-Loader .mel-fulcrum {
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 20px solid var(--ink-black);
+            margin-top: 2px;
+        }
+
+        /* Minimal Swiss Typography Readout */
+        #Monolith-Equilibrium-Loader .mel-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        #Monolith-Equilibrium-Loader .mel-status {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        #Monolith-Equilibrium-Loader .mel-meta {
+            font-size: 11px;
+            color: var(--stone-muted);
+            letter-spacing: 0.08em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Pause State */
+        #Monolith-Equilibrium-Loader.pause,
+        #Monolith-Equilibrium-Loader.pause *,
+        #Monolith-Equilibrium-Loader.pause *::before,
+        #Monolith-Equilibrium-Loader.pause *::after {
+            animation-play-state: paused !important;
+            transition: none !important;
+        }
+
+        #Monolith-Equilibrium-Loader.pause .mel-stage {
+            cursor: default;
+        }
+
+        #Monolith-Equilibrium-Loader.pause .mel-status {
+            color: var(--accent-vermilion);
+        }
+
+        /* Keyframes */
+        @keyframes mel-seesaw {
+
+            0%,
+            100% {
+                transform: rotate(-11deg);
+            }
+
+            50% {
+                transform: rotate(11deg);
+            }
+        }
+
+        @keyframes mel-slide-roll {
+
+            0%,
+            100% {
+                transform: translateX(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateX(128px) rotate(180deg);
+            }
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 640px) {
+            #Monolith-Equilibrium-Loader {
+                min-height: 330px;
+                padding: 32px 16px;
+                border-radius: 12px;
+            }
+
+            #Monolith-Equilibrium-Loader .mel-stage {
+                width: 190px;
+                height: 130px;
+                margin-bottom: 24px;
+            }
+
+            #Monolith-Equilibrium-Loader .mel-beam-assembly {
+                width: 156px;
+            }
+
+            @keyframes mel-slide-roll {
+
+                0%,
+                100% {
+                    transform: translateX(0px) rotate(0deg);
+                }
+
+                50% {
+                    transform: translateX(104px) rotate(180deg);
+                }
+            }
+        }
+
+        /* ==========================================================================
+    MOBILE PREVIEW MIRROR (.is_mobile)
+    ========================================================================== */
+        #Monolith-Equilibrium-Loader {
+            width: 100%;
+            position: relative;
+        }
+
+        #Monolith-Equilibrium-Loader.is_mobile {
+            min-height: 330px;
+            padding: 32px 16px;
+            border-radius: 12px;
+        }
+
+        #Monolith-Equilibrium-Loader.is_mobile .mel-stage {
+            width: 190px;
+            height: 130px;
+            margin-bottom: 24px;
+        }
+
+        #Monolith-Equilibrium-Loader.is_mobile .mel-beam-assembly {
+            width: 156px;
+        }
+    </style>
+
+    <div class="mel-stage" title="Click to toggle pause">
+        <div class="mel-beam-assembly">
+            <div class="mel-cube"></div>
+            <div class="mel-counterweight"></div>
+            <div class="mel-beam"></div>
+        </div>
+        <div class="mel-fulcrum"></div>
+    </div>
+
+    <div class="mel-info">
+        <div class="mel-status">CALIBRATING MASS</div>
+        <div class="mel-meta">CYCLE <span class="mel-cycles">01</span> &bull; EQUILIBRIUM INDEX</div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('#Monolith-Equilibrium-Loader');
+            if (!root) return;
+
+            const statusEl = root.querySelector('.mel-status');
+            const cyclesEl = root.querySelector('.mel-cycles');
+            const stageEl = root.querySelector('.mel-stage');
+
+            let cycle = 1;
+            let timerId = null;
+
+            function isPaused() {
+                return root.classList.contains('pause');
+            }
+
+            function render() {
+                if (statusEl) {
+                    statusEl.textContent = isPaused() ? 'PAUSED IN EQUILIBRIUM' : 'CALIBRATING MASS';
+                }
+                if (cyclesEl) {
+                    cyclesEl.textContent = String(cycle).padStart(2, '0');
+                }
+            }
+
+            function schedule() {
+                if (timerId) window.clearTimeout(timerId);
+                if (isPaused()) return;
+                timerId = window.setTimeout(() => {
+                    if (isPaused()) return;
+                    cycle = cycle >= 99 ? 1 : cycle + 1;
+                    render();
+                    schedule();
+                }, 2600);
+            }
+
+            const observer = new MutationObserver(() => {
+                render();
+                if (isPaused()) {
+                    if (timerId) window.clearTimeout(timerId);
+                } else {
+                    schedule();
+                }
+            });
+
+            observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+            if (stageEl) {
+                stageEl.addEventListener('click', () => {
+                    root.classList.toggle('pause');
+                });
+            }
+
+            render();
+            schedule();
+        })();
+    </script>
+</div>

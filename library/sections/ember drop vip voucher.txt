@@ -1,0 +1,437 @@
+<section id="CtaBannerEmberDrop">
+  <style>
+    /* ==========================================================================
+       SiteForge Component: CtaBannerEmberDrop
+       Customizable Design Tokens (Edit these variables to theme the component)
+       ========================================================================== */
+    #CtaBannerEmberDrop {
+      --bg: #f6f3ec;
+      --banner-bg: #172a22;
+      --banner-surface: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #faf8f5;
+      --muted: #cbd5e1;
+      --accent: #e07a3f;
+      --accent-hover: #c8652d;
+      --btn-text: #ffffff;
+      --radius: 20px;
+      --padding-y: clamp(3rem, 6vw, 5.5rem);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      position: relative;
+      width: 100%;
+      background-color: var(--bg);
+      font-family: var(--font-sans);
+      padding: var(--padding-y) 1.5rem;
+      isolation: isolate;
+    }
+
+    /* Scoped Reset */
+    #CtaBannerEmberDrop,
+    #CtaBannerEmberDrop *,
+    #CtaBannerEmberDrop *::before,
+    #CtaBannerEmberDrop *::after {
+      box-sizing: border-box;
+    }
+
+    /* Outer Max-Width Container */
+    #CtaBannerEmberDrop .sf-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Inner Banner Card */
+    #CtaBannerEmberDrop .sf-banner {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--banner-bg);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: clamp(2.25rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: center;
+      box-shadow: 0 24px 50px -18px rgba(23, 42, 34, 0.45);
+    }
+
+    /* Decorative Background Rings */
+    #CtaBannerEmberDrop .sf-glow-ring {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      top: -160px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    #CtaBannerEmberDrop .sf-glow-ring::after {
+      content: "";
+      position: absolute;
+      inset: 55px;
+      border-radius: 50%;
+      border: 1px dashed rgba(224, 122, 63, 0.25);
+    }
+
+    /* Left Copy Column */
+    #CtaBannerEmberDrop .sf-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    #CtaBannerEmberDrop .sf-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background-color: var(--banner-surface);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fdba74;
+      margin-bottom: 1.15rem;
+    }
+
+    #CtaBannerEmberDrop .sf-heading {
+      margin: 0 0 1rem 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 3.8vw, 3rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    #CtaBannerEmberDrop .sf-desc {
+      margin: 0 0 1.65rem 0;
+      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    /* Interactive Promo Voucher Pill */
+    #CtaBannerEmberDrop .sf-voucher-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: rgba(0, 0, 0, 0.28);
+      border: 1px dashed rgba(253, 186, 116, 0.45);
+      border-radius: 12px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    #CtaBannerEmberDrop .sf-voucher-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    #CtaBannerEmberDrop .sf-voucher-code {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fdba74;
+    }
+
+    #CtaBannerEmberDrop .sf-voucher-btn {
+      background-color: var(--banner-surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 0.32rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    #CtaBannerEmberDrop .sf-voucher-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Right Form / Action Box */
+    #CtaBannerEmberDrop .sf-action-box {
+      position: relative;
+      z-index: 1;
+      background-color: var(--banner-surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 4px);
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    #CtaBannerEmberDrop .sf-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    #CtaBannerEmberDrop .sf-input-group {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    #CtaBannerEmberDrop .sf-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    #CtaBannerEmberDrop .sf-input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    #CtaBannerEmberDrop .sf-input:focus {
+      border-color: var(--accent);
+    }
+
+    #CtaBannerEmberDrop .sf-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--accent);
+      color: var(--btn-text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    #CtaBannerEmberDrop .sf-submit:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    #CtaBannerEmberDrop .sf-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    #CtaBannerEmberDrop .sf-secondary-link:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    #CtaBannerEmberDrop .sf-fine-print {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    #CtaBannerEmberDrop .sf-feedback {
+      display: none;
+      margin: 0;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background-color: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    #CtaBannerEmberDrop .sf-feedback.is-visible {
+      display: block;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 900px) {
+      #CtaBannerEmberDrop .sf-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      #CtaBannerEmberDrop {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      #CtaBannerEmberDrop .sf-banner {
+        padding: 1.75rem 1.25rem;
+      }
+
+      #CtaBannerEmberDrop .sf-input-group {
+        flex-direction: column;
+      }
+
+      #CtaBannerEmberDrop .sf-submit {
+        width: 100%;
+      }
+
+      #CtaBannerEmberDrop .sf-voucher-row {
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* ==========================================================================
+       Media class
+       ========================================================================== */
+    #CtaBannerEmberDrop.is_mobile .sf-banner {
+      grid-template-columns: 1fr;
+    }
+
+    #CtaBannerEmberDrop.is_mobile {
+      padding-left: 1rem;
+      padding-right: 1rem;
+      width: 680px;
+
+    }
+
+    #CtaBannerEmberDrop.is_mobile .sf-banner {
+      padding: 1.75rem 1.25rem;
+    }
+
+    #CtaBannerEmberDrop.is_mobile .sf-input-group {
+      flex-direction: column;
+    }
+
+    #CtaBannerEmberDrop.is_mobile .sf-submit {
+      width: 100%;
+    }
+
+    #CtaBannerEmberDrop.is_mobile .sf-voucher-row {
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: space-between;
+    }
+  </style>
+
+  <div class="sf-container">
+    <div class="sf-banner">
+      <div class="sf-glow-ring" aria-hidden="true"></div>
+
+      <!-- Left Column -->
+      <div class="sf-copy">
+        <div class="sf-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span>First Order Privilege · 15% Off</span>
+        </div>
+
+        <h2 class="sf-heading">
+          Join the Atelier List &amp; unlock early batch drops.
+        </h2>
+
+        <p class="sf-desc">
+          Receive $30 off your first leather carry order, private invitations to small-batch releases, and complimentary monogramming on every bag.
+        </p>
+
+        <div class="sf-voucher-row">
+          <span class="sf-voucher-label">Checkout Code:</span>
+          <span class="sf-voucher-code">ATELIER15</span>
+          <button type="button" class="sf-voucher-btn" data-copy-code="ATELIER15">Copy Code</button>
+        </div>
+      </div>
+
+      <!-- Right Action Box -->
+      <div class="sf-action-box">
+        <form class="sf-form" data-cta-form novalidate>
+          <div class="sf-input-group">
+            <input type="email" class="sf-input" placeholder="Enter your email address" aria-label="Email address" required />
+            <button type="submit" class="sf-submit">
+              <span>Claim 15% Off</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <a class="sf-secondary-link">
+            <span>Browse All Best Sellers</span>
+          </a>
+
+          <p class="sf-feedback" data-feedback role="status">
+            Welcome aboard! Use code <strong>ATELIER15</strong> at checkout for 15% off.
+          </p>
+
+          <p class="sf-fine-print">
+            No spam ever. Unsubscribe in one click · Free worldwide shipping over $150.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById('CtaBannerEmberDrop');
+      if (!root) return;
+
+      // 1. Copy Promo Code
+      const copyBtn = root.querySelector('[data-copy-code]');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const code = copyBtn.getAttribute('data-copy-code') || '';
+          try {
+            await navigator.clipboard.writeText(code);
+          } catch (_) {}
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy Code';
+          }, 1800);
+        });
+      }
+
+      // 2. Email Claim Handler
+      const form = root.querySelector('[data-cta-form]');
+      const input = root.querySelector('.sf-input');
+      const feedback = root.querySelector('[data-feedback]');
+
+      if (form && input && feedback) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = input.value.trim();
+          if (!val || !val.includes('@')) {
+            input.focus();
+            input.style.borderColor = '#f87171';
+            return;
+          }
+          input.style.borderColor = '';
+          input.value = '';
+          feedback.classList.add('is-visible');
+        });
+      }
+    })();
+  </script>
+</section>

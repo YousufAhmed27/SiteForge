@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="Notifications-1">
+        <style>
+            #Notifications-1 {
+                --notif-bg: #ffffff;
+                --notif-surface: #f8fafc;
+                --notif-border: #e2e8f0;
+                --notif-text-main: #0f172a;
+                --notif-text-muted: #64748b;
+                --notif-accent: #2563eb;
+                --notif-accent-hover: #1d4ed8;
+                --notif-accent-soft: #eff6ff;
+                --notif-success: #16a34a;
+                --notif-warning: #d97706;
+                --notif-danger: #dc2626;
+                --notif-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+                --notif-radius: 14px;
+
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                color: var(--notif-text-main);
+                position: relative;
+                display: inline-flex;
+                flex-direction: column;
+                align-items: flex-end;
+                width: 100%;
+                max-width: 440px;
+                box-sizing: border-box;
+            }
+
+            #Notifications-1 *,
+            #Notifications-1 *::before,
+            #Notifications-1 *::after {
+                box-sizing: border-box;
+            }
+
+            /* Demo Trigger Bar */
+            #Notifications-1 .notif-header-bar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                gap: 12px;
+                padding: 10px 14px;
+                background: var(--notif-bg);
+                border: 1px solid var(--notif-border);
+                border-radius: var(--notif-radius);
+                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            }
+
+            #Notifications-1 .notif-demo-controls {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            #Notifications-1 .notif-sim-btn {
+                appearance: none;
+                border: 1px solid var(--notif-border);
+                background: var(--notif-surface);
+                color: var(--notif-text-main);
+                font-size: 12px;
+                font-weight: 600;
+                padding: 6px 10px;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.18s ease;
+            }
+
+            #Notifications-1 .notif-sim-btn:hover {
+                background: var(--notif-accent-soft);
+                border-color: var(--notif-accent);
+                color: var(--notif-accent);
+            }
+
+            /* Bell Button */
+            #Notifications-1 .notif-bell-btn {
+                position: relative;
+                appearance: none;
+                border: 1px solid var(--notif-border);
+                background: var(--notif-bg);
+                color: var(--notif-text-main);
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+            }
+
+            #Notifications-1 .notif-bell-btn:hover {
+                background: var(--notif-surface);
+                border-color: #cbd5e1;
+            }
+
+            #Notifications-1 .notif-bell-btn:active {
+                transform: scale(0.96);
+            }
+
+            #Notifications-1 .notif-bell-btn svg {
+                width: 20px;
+                height: 20px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            #Notifications-1 .notif-badge {
+                position: absolute;
+                top: -5px;
+                right: -5px;
+                min-width: 19px;
+                height: 19px;
+                padding: 0 5px;
+                border-radius: 999px;
+                background: var(--notif-danger);
+                color: #ffffff;
+                font-size: 11px;
+                font-weight: 700;
+                line-height: 19px;
+                text-align: center;
+                border: 2px solid var(--notif-bg);
+                transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease;
+            }
+
+            #Notifications-1 .notif-badge.is-hidden {
+                opacity: 0;
+                transform: scale(0.5);
+                pointer-events: none;
+            }
+
+            /* Dropdown Panel */
+            #Notifications-1 .notif-panel {
+                width: 100%;
+                margin-top: 10px;
+                background: var(--notif-bg);
+                border: 1px solid var(--notif-border);
+                border-radius: var(--notif-radius);
+                box-shadow: var(--notif-shadow);
+                overflow: hidden;
+                opacity: 1;
+                transform: translateY(0);
+                transition: opacity 0.2s ease, transform 0.2s ease;
+            }
+
+            #Notifications-1 .notif-panel.is-closed {
+                display: none;
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            #Notifications-1 .notif-panel-head {
+                padding: 14px 16px 10px;
+                border-bottom: 1px solid var(--notif-border);
+                background: var(--notif-bg);
+            }
+
+            #Notifications-1 .notif-title-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 12px;
+            }
+
+            #Notifications-1 .notif-title {
+                margin: 0;
+                font-size: 16px;
+                font-weight: 700;
+                letter-spacing: -0.01em;
+            }
+
+            #Notifications-1 .notif-mark-all {
+                appearance: none;
+                border: none;
+                background: transparent;
+                color: var(--notif-accent);
+                font-size: 12.5px;
+                font-weight: 600;
+                cursor: pointer;
+                padding: 4px 6px;
+                border-radius: 6px;
+                transition: background 0.15s ease;
+            }
+
+            #Notifications-1 .notif-mark-all:hover {
+                background: var(--notif-accent-soft);
+            }
+
+            #Notifications-1 .notif-mark-all:disabled {
+                color: var(--notif-text-muted);
+                cursor: default;
+                background: transparent;
+            }
+
+            /* Filter Tabs */
+            #Notifications-1 .notif-tabs {
+                display: flex;
+                gap: 6px;
+            }
+
+            #Notifications-1 .notif-tab {
+                appearance: none;
+                border: none;
+                background: transparent;
+                color: var(--notif-text-muted);
+                font-size: 13px;
+                font-weight: 600;
+                padding: 6px 12px;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.16s ease;
+            }
+
+            #Notifications-1 .notif-tab:hover {
+                color: var(--notif-text-main);
+                background: var(--notif-surface);
+            }
+
+            #Notifications-1 .notif-tab.is-active {
+                background: var(--notif-accent-soft);
+                color: var(--notif-accent);
+            }
+
+            /* Notification Feed */
+            #Notifications-1 .notif-list {
+                max-height: 360px;
+                overflow-y: auto;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            #Notifications-1 .notif-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                padding: 14px 16px;
+                border-bottom: 1px solid var(--notif-border);
+                background: var(--notif-bg);
+                transition: background 0.16s ease;
+                position: relative;
+            }
+
+            #Notifications-1 .notif-item:last-child {
+                border-bottom: none;
+            }
+
+            #Notifications-1 .notif-item.is-unread {
+                background: #f8fbff;
+            }
+
+            #Notifications-1 .notif-item:hover {
+                background: var(--notif-surface);
+            }
+
+            #Notifications-1 .notif-icon {
+                flex-shrink: 0;
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 15px;
+                font-weight: 700;
+            }
+
+            #Notifications-1 .notif-icon[data-type="info"] {
+                background: #eff6ff;
+                color: var(--notif-accent);
+            }
+
+            #Notifications-1 .notif-icon[data-type="success"] {
+                background: #f0fdf4;
+                color: var(--notif-success);
+            }
+
+            #Notifications-1 .notif-icon[data-type="warning"] {
+                background: #fffbeb;
+                color: var(--notif-warning);
+            }
+
+            #Notifications-1 .notif-icon[data-type="alert"] {
+                background: #fef2f2;
+                color: var(--notif-danger);
+            }
+
+            #Notifications-1 .notif-content {
+                flex: 1;
+                min-width: 0;
+            }
+
+            #Notifications-1 .notif-item-title {
+                margin: 0 0 3px;
+                font-size: 13.5px;
+                font-weight: 600;
+                color: var(--notif-text-main);
+                line-height: 1.35;
+            }
+
+            #Notifications-1 .notif-item-desc {
+                margin: 0 0 6px;
+                font-size: 12.5px;
+                color: var(--notif-text-muted);
+                line-height: 1.45;
+            }
+
+            #Notifications-1 .notif-item-meta {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 11.5px;
+                color: var(--notif-text-muted);
+            }
+
+            #Notifications-1 .notif-item-actions {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 8px;
+                flex-shrink: 0;
+            }
+
+            #Notifications-1 .notif-dot-btn {
+                appearance: none;
+                border: none;
+                background: transparent;
+                padding: 4px;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+            }
+
+            #Notifications-1 .notif-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--notif-accent);
+                display: block;
+            }
+
+            #Notifications-1 .notif-item:not(.is-unread) .notif-dot {
+                background: transparent;
+                border: 1.5px solid #cbd5e1;
+            }
+
+            #Notifications-1 .notif-dismiss-btn {
+                appearance: none;
+                border: none;
+                background: transparent;
+                color: var(--notif-text-muted);
+                font-size: 16px;
+                line-height: 1;
+                padding: 2px 5px;
+                border-radius: 6px;
+                cursor: pointer;
+                opacity: 0.65;
+                transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+            }
+
+            #Notifications-1 .notif-dismiss-btn:hover {
+                opacity: 1;
+                background: #fee2e2;
+                color: var(--notif-danger);
+            }
+
+            /* Empty State */
+            #Notifications-1 .notif-empty {
+                padding: 36px 20px;
+                text-align: center;
+                color: var(--notif-text-muted);
+                font-size: 13.5px;
+            }
+
+            #Notifications-1 .notif-empty strong {
+                display: block;
+                color: var(--notif-text-main);
+                font-size: 14.5px;
+                margin-bottom: 4px;
+            }
+
+            /* Footer */
+            #Notifications-1 .notif-panel-foot {
+                padding: 10px 16px;
+                background: var(--notif-surface);
+                border-top: 1px solid var(--notif-border);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 12px;
+                color: var(--notif-text-muted);
+            }
+
+            #Notifications-1 .notif-clear-all {
+                appearance: none;
+                border: none;
+                background: transparent;
+                color: var(--notif-text-muted);
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                padding: 4px 6px;
+                border-radius: 6px;
+            }
+
+            #Notifications-1 .notif-clear-all:hover {
+                color: var(--notif-danger);
+                background: #fee2e2;
+            }
+
+            /* Toast Container */
+            #Notifications-1 .notif-toast-stack {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 9999;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                max-width: 340px;
+                width: calc(100vw - 40px);
+                pointer-events: none;
+            }
+
+            #Notifications-1 .notif-toast {
+                pointer-events: auto;
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                background: var(--notif-text-main);
+                color: #ffffff;
+                padding: 12px 14px;
+                border-radius: 12px;
+                box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
+                font-size: 13px;
+                line-height: 1.4;
+                animation: notifSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            #Notifications-1 .notif-toast-body {
+                flex: 1;
+            }
+
+            #Notifications-1 .notif-toast-title {
+                font-weight: 700;
+                margin-bottom: 2px;
+                display: block;
+            }
+
+            #Notifications-1 .notif-toast-close {
+                appearance: none;
+                border: none;
+                background: transparent;
+                color: #94a3b8;
+                font-size: 16px;
+                cursor: pointer;
+                padding: 0 4px;
+            }
+
+            #Notifications-1 .notif-toast-close:hover {
+                color: #ffffff;
+            }
+
+            @keyframes notifSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(12px) scale(0.97);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            @media (max-width: 480px) {
+                #Notifications-1 {
+                    max-width: 100%;
+                }
+
+                #Notifications-1 .notif-header-bar {
+                    padding: 8px 10px;
+                }
+
+                #Notifications-1 .notif-panel-head {
+                    padding: 12px;
+                }
+
+                #Notifications-1 .notif-item {
+                    padding: 12px;
+                }
+
+                #Notifications-1 .notif-toast-stack {
+                    right: 12px;
+                    bottom: 12px;
+                    width: calc(100vw - 24px);
+                }
+            }
+
+            /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+        </style>
+
+        <!-- Top Bar with Simulation Trigger & Bell -->
+        <div class="notif-header-bar">
+            <div class="notif-demo-controls">
+                <button type="button" class="notif-sim-btn" data-action="simulate">+ Trigger Alert</button>
+            </div>
+
+            <button type="button" class="notif-bell-btn" aria-label="Toggle notifications" aria-expanded="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notif-badge" data-badge>3</span>
+            </button>
+        </div>
+
+        <!-- Notification Center Panel -->
+        <section class="notif-panel" aria-label="Notifications panel">
+            <header class="notif-panel-head">
+                <div class="notif-title-row">
+                    <h3 class="notif-title">Notifications</h3>
+                    <button type="button" class="notif-mark-all" data-action="mark-all">Mark all as read</button>
+                </div>
+                <div class="notif-tabs" role="tablist">
+                    <button type="button" class="notif-tab is-active" role="tab" aria-selected="true"
+                        data-filter="all">All</button>
+                    <button type="button" class="notif-tab" role="tab" aria-selected="false"
+                        data-filter="unread">Unread</button>
+                </div>
+            </header>
+
+            <ul class="notif-list" data-list></ul>
+
+            <footer class="notif-panel-foot">
+                <span data-status-text>3 unread notifications</span>
+                <button type="button" class="notif-clear-all" data-action="clear-all">Clear all</button>
+            </footer>
+        </section>
+
+        <!-- Live Toast Container -->
+        <div class="notif-toast-stack" data-toasts aria-live="polite"></div>
+
+        <script>
+            (function () {
+                const root = document.querySelector('#Notifications-1');
+                if (!root) return;
+
+                const bellBtn = root.querySelector('.notif-bell-btn');
+                const panel = root.querySelector('.notif-panel');
+                const badgeEl = root.querySelector('[data-badge]');
+                const listEl = root.querySelector('[data-list]');
+                const statusTextEl = root.querySelector('[data-status-text]');
+                const markAllBtn = root.querySelector('[data-action="mark-all"]');
+                const clearAllBtn = root.querySelector('[data-action="clear-all"]');
+                const simulateBtn = root.querySelector('[data-action="simulate"]');
+                const tabs = root.querySelectorAll('.notif-tab');
+                const toastStack = root.querySelector('[data-toasts]');
+
+                let currentFilter = 'all';
+                let notifications = [
+                    {
+                        id: 'n1',
+                        type: 'success',
+                        icon: '✓',
+                        title: 'Deployment succeeded',
+                        desc: 'Production build v2.14.0 went live without errors.',
+                        time: '2m ago',
+                        unread: true
+                    },
+                    {
+                        id: 'n2',
+                        type: 'info',
+                        icon: 'i',
+                        title: 'New comment on Design Spec',
+                        desc: 'Maya Lin mentioned you: "Can we tighten the mobile padding?"',
+                        time: '18m ago',
+                        unread: true
+                    },
+                    {
+                        id: 'n3',
+                        type: 'warning',
+                        icon: '!',
+                        title: 'API rate limit at 82%',
+                        desc: 'Workspace token consumption is approaching the hourly threshold.',
+                        time: '1h ago',
+                        unread: true
+                    },
+                    {
+                        id: 'n4',
+                        type: 'info',
+                        icon: '★',
+                        title: 'Weekly summary ready',
+                        desc: 'Your team resolved 47 tickets this week (+14% vs last week).',
+                        time: 'Yesterday',
+                        unread: false
+                    }
+                ];
+
+                const sampleAlerts = [
+                    {
+                        type: 'alert',
+                        icon: '!',
+                        title: 'Failed webhook delivery',
+                        desc: 'Endpoint /hooks/billing returned HTTP 502. Retrying in 5m.'
+                    },
+                    {
+                        type: 'success',
+                        icon: '✓',
+                        title: 'Invoice #1049 paid',
+                        desc: 'Acme Corp settled $2,400.00 via ACH transfer.'
+                    },
+                    {
+                        type: 'info',
+                        icon: 'i',
+                        title: 'Access request',
+                        desc: 'Jordan Rivera requested Editor permissions for Q4 Roadmap.'
+                    }
+                ];
+
+                function showToast(title, desc) {
+                    const toast = document.createElement('div');
+                    toast.className = 'notif-toast';
+                    toast.innerHTML = `
+          <div class="notif-toast-body">
+            <span class="notif-toast-title">${escapeHTML(title)}</span>
+            <span>${escapeHTML(desc)}</span>
+          </div>
+          <button type="button" class="notif-toast-close" aria-label="Close alert">&times;</button>
+        `;
+
+                    const closeToast = () => {
+                        if (toast.parentNode) {
+                            toast.remove();
+                        }
+                    };
+
+                    toast.querySelector('.notif-toast-close').addEventListener('click', closeToast);
+                    toastStack.appendChild(toast);
+                    setTimeout(closeToast, 4000);
+                }
+
+                function escapeHTML(str) {
+                    const div = document.createElement('div');
+                    div.textContent = str;
+                    return div.innerHTML;
+                }
+
+                function render() {
+                    const unreadCount = notifications.filter((n) => n.unread).length;
+
+                    // Update badge
+                    badgeEl.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                    badgeEl.classList.toggle('is-hidden', unreadCount === 0);
+
+                    // Update status & buttons
+                    statusTextEl.textContent =
+                        unreadCount === 1 ? '1 unread notification' : `${unreadCount} unread notifications`;
+                    markAllBtn.disabled = unreadCount === 0;
+
+                    // Filter items
+                    const visible =
+                        currentFilter === 'unread'
+                            ? notifications.filter((n) => n.unread)
+                            : notifications;
+
+                    if (visible.length === 0) {
+                        listEl.innerHTML = `
+            <li class="notif-empty">
+              <strong>You're all caught up</strong>
+              No ${currentFilter === 'unread' ? 'unread ' : ''}notifications to display.
+            </li>
+          `;
+                        return;
+                    }
+
+                    listEl.innerHTML = visible
+                        .map(
+                            (item) => `
+            <li class="notif-item ${item.unread ? 'is-unread' : ''}" data-id="${item.id}">
+              <div class="notif-icon" data-type="${item.type}" aria-hidden="true">${item.icon}</div>
+              <div class="notif-content">
+                <p class="notif-item-title">${escapeHTML(item.title)}</p>
+                <p class="notif-item-desc">${escapeHTML(item.desc)}</p>
+                <div class="notif-item-meta">
+                  <span>${escapeHTML(item.time)}</span>
+                </div>
+              </div>
+              <div class="notif-item-actions">
+                <button
+                  type="button"
+                  class="notif-dot-btn"
+                  data-item-action="toggle-read"
+                  title="${item.unread ? 'Mark as read' : 'Mark as unread'}"
+                  aria-label="${item.unread ? 'Mark as read' : 'Mark as unread'}"
+                >
+                  <span class="notif-dot"></span>
+                </button>
+                <button
+                  type="button"
+                  class="notif-dismiss-btn"
+                  data-item-action="dismiss"
+                  title="Dismiss notification"
+                  aria-label="Dismiss notification"
+                >&times;</button>
+              </div>
+            </li>
+          `
+                        )
+                        .join('');
+                }
+
+                // Toggle dropdown panel
+                bellBtn.addEventListener('click', () => {
+                    const isClosed = panel.classList.toggle('is-closed');
+                    bellBtn.setAttribute('aria-expanded', String(!isClosed));
+                });
+
+                // Filter tabs
+                tabs.forEach((tab) => {
+                    tab.addEventListener('click', () => {
+                        tabs.forEach((t) => {
+                            t.classList.remove('is-active');
+                            t.setAttribute('aria-selected', 'false');
+                        });
+                        tab.classList.add('is-active');
+                        tab.setAttribute('aria-selected', 'true');
+                        currentFilter = tab.dataset.filter;
+                        render();
+                    });
+                });
+
+                // Item actions (event delegation)
+                listEl.addEventListener('click', (e) => {
+                    const actionBtn = e.target.closest('[data-item-action]');
+                    if (!actionBtn) return;
+
+                    const itemEl = actionBtn.closest('.notif-item');
+                    if (!itemEl) return;
+
+                    const id = itemEl.dataset.id;
+                    const action = actionBtn.dataset.itemAction;
+
+                    if (action === 'toggle-read') {
+                        notifications = notifications.map((n) =>
+                            n.id === id ? { ...n, unread: !n.unread } : n
+                        );
+                        render();
+                    } else if (action === 'dismiss') {
+                        notifications = notifications.filter((n) => n.id !== id);
+                        render();
+                    }
+                });
+
+                // Mark all as read
+                markAllBtn.addEventListener('click', () => {
+                    notifications = notifications.map((n) => ({ ...n, unread: false }));
+                    render();
+                });
+
+                // Clear all
+                clearAllBtn.addEventListener('click', () => {
+                    notifications = [];
+                    render();
+                });
+
+                // Simulate incoming real-time notification + toast
+                simulateBtn.addEventListener('click', () => {
+                    const pick = sampleAlerts[Math.floor(Math.random() * sampleAlerts.length)];
+                    const newNotif = {
+                        id: 'n' + Date.now(),
+                        type: pick.type,
+                        icon: pick.icon,
+                        title: pick.title,
+                        desc: pick.desc,
+                        time: 'Just now',
+                        unread: true
+                    };
+                    notifications.unshift(newNotif);
+                    render();
+                    showToast(newNotif.title, newNotif.desc);
+                });
+
+                render();
+            })();
+        </script>
+    </div>
+</body>
+
+</html>

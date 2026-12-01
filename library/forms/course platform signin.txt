@@ -1,0 +1,528 @@
+<div id="Forms-3">
+  <style>
+    #Forms-3 {
+      --cl-bg-page: #f4f6f9;
+      --cl-bg-card: #ffffff;
+      --cl-text-primary: #111827;
+      --cl-text-secondary: #4b5563;
+      --cl-text-muted: #6b7280;
+      --cl-accent: #2563eb;
+      --cl-accent-hover: #1d4ed8;
+      --cl-accent-ring: rgba(37, 99, 235, 0.2);
+      --cl-border: #d1d5db;
+      --cl-error: #dc2626;
+      --cl-error-bg: #fef2f2;
+      --cl-error-ring: rgba(220, 38, 38, 0.15);
+      --cl-success: #059669;
+      --cl-success-bg: #ecfdf5;
+      --cl-success-border: #a7f3d0;
+      --cl-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      font-family: var(--cl-font);
+      background-color: var(--cl-bg-page);
+      color: var(--cl-text-primary);
+      padding: 48px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    #Forms-3 *,
+    #Forms-3 *::before,
+    #Forms-3 *::after {
+      box-sizing: border-box;
+    }
+
+    #Forms-3 .cl-card {
+      background-color: var(--cl-bg-card);
+      width: 100%;
+      max-width: 440px;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e5e7eb;
+    }
+
+    #Forms-3 .cl-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    #Forms-3 .cl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #eff6ff;
+      color: var(--cl-accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    #Forms-3 .cl-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--cl-text-primary);
+      line-height: 1.25;
+    }
+
+    #Forms-3 .cl-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--cl-text-secondary);
+      line-height: 1.5;
+    }
+
+    #Forms-3 .cl-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    #Forms-3 .cl-banner.is-visible {
+      display: flex;
+    }
+
+    #Forms-3 .cl-banner.is-success {
+      background-color: var(--cl-success-bg);
+      color: var(--cl-success);
+      border: 1px solid var(--cl-success-border);
+    }
+
+    #Forms-3 .cl-banner.is-error {
+      background-color: var(--cl-error-bg);
+      color: var(--cl-error);
+      border: 1px solid #fecaca;
+    }
+
+    #Forms-3 .cl-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #Forms-3 .cl-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #Forms-3 .cl-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #Forms-3 .cl-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cl-text-primary);
+    }
+
+    #Forms-3 .cl-forgot {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cl-accent);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    #Forms-3 .cl-forgot:hover {
+      text-decoration: underline;
+    }
+
+    #Forms-3 .cl-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    #Forms-3 .cl-input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--cl-text-primary);
+      background-color: #ffffff;
+      border: 1px solid var(--cl-border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #Forms-3 .cl-input::placeholder {
+      color: #9ca3af;
+    }
+
+    #Forms-3 .cl-input:focus {
+      border-color: var(--cl-accent);
+      box-shadow: 0 0 0 3px var(--cl-accent-ring);
+    }
+
+    #Forms-3 .cl-input.has-toggle {
+      padding-right: 44px;
+    }
+
+    #Forms-3 .cl-field.has-error .cl-input {
+      border-color: var(--cl-error);
+      background-color: var(--cl-error-bg);
+    }
+
+    #Forms-3 .cl-field.has-error .cl-input:focus {
+      box-shadow: 0 0 0 3px var(--cl-error-ring);
+    }
+
+    #Forms-3 .cl-toggle-pw {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--cl-text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    #Forms-3 .cl-toggle-pw:hover {
+      color: var(--cl-text-primary);
+      background-color: #f3f4f6;
+    }
+
+    #Forms-3 .cl-error-msg {
+      display: none;
+      font-size: 13px;
+      color: var(--cl-error);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    #Forms-3 .cl-field.has-error .cl-error-msg {
+      display: block;
+    }
+
+    #Forms-3 .cl-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #Forms-3 .cl-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--cl-text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #Forms-3 .cl-checkbox {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--cl-accent);
+      cursor: pointer;
+    }
+
+    #Forms-3 .cl-submit {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #ffffff;
+      background-color: var(--cl-accent);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      margin-top: 4px;
+    }
+
+    #Forms-3 .cl-submit:hover {
+      background-color: var(--cl-accent-hover);
+    }
+
+    #Forms-3 .cl-submit:active {
+      transform: scale(0.99);
+    }
+
+    #Forms-3 .cl-footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      font-size: 14px;
+      color: var(--cl-text-secondary);
+    }
+
+    #Forms-3 .cl-footer-link {
+      color: var(--cl-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    #Forms-3 .cl-footer-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      #Forms-3 {
+        padding: 24px 14px;
+      }
+
+      #Forms-3 .cl-card {
+        padding: 28px 20px;
+        border-radius: 12px;
+      }
+
+      #Forms-3 .cl-title {
+        font-size: 21px;
+      }
+
+      #Forms-3 .cl-subtitle {
+        font-size: 13px;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+    #Forms-3.is_mobile {
+      width: 100%;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 24px 14px;
+    }
+
+    #Forms-3.is_mobile .cl-card {
+      padding: 28px 20px;
+      border-radius: 12px;
+    }
+
+    #Forms-3.is_mobile .cl-title {
+      font-size: 21px;
+    }
+
+    #Forms-3.is_mobile .cl-subtitle {
+      font-size: 13px;
+    }
+  </style>
+
+  <div class="cl-card">
+    <div class="cl-header">
+      <span class="cl-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+        </svg>
+        Student Portal
+      </span>
+      <h2 class="cl-title">Welcome back</h2>
+      <p class="cl-subtitle">Sign in to continue your lessons and track your progress.</p>
+    </div>
+
+    <div class="cl-banner" role="status" aria-live="polite"></div>
+
+    <form class="cl-form" novalidate>
+      <div class="cl-field" data-field="email">
+        <label class="cl-label" for="cl-email-input">Email address</label>
+        <div class="cl-input-wrap">
+          <input
+            id="cl-email-input"
+            class="cl-input"
+            type="email"
+            name="email"
+            placeholder="student@academy.edu"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <span class="cl-error-msg" id="cl-email-error">Please enter a valid email address.</span>
+      </div>
+
+      <div class="cl-field" data-field="password">
+        <div class="cl-label-row">
+          <label class="cl-label" for="cl-password-input">Password</label>
+          <button type="button" class="cl-forgot">Forgot password?</button>
+        </div>
+        <div class="cl-input-wrap">
+          <input
+            id="cl-password-input"
+            class="cl-input has-toggle"
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="cl-toggle-pw" aria-label="Show password">Show</button>
+        </div>
+        <span class="cl-error-msg" id="cl-password-error">Password must be at least 6 characters long.</span>
+      </div>
+
+      <div class="cl-options">
+        <label class="cl-checkbox-label">
+          <input type="checkbox" class="cl-checkbox" name="remember" />
+          <span>Keep me signed in</span>
+        </label>
+      </div>
+
+      <button type="submit" class="cl-submit">Sign In to Courses</button>
+    </form>
+
+    <div class="cl-footer">
+      New to the platform? <a href="#enroll" class="cl-footer-link" onclick="return false;">Create a student account</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#Forms-3');
+      if (!root) return;
+
+      const form = root.querySelector('.cl-form');
+      const banner = root.querySelector('.cl-banner');
+      const emailField = root.querySelector('[data-field="email"]');
+      const emailInput = root.querySelector('#cl-email-input');
+      const emailError = root.querySelector('#cl-email-error');
+
+      const passwordField = root.querySelector('[data-field="password"]');
+      const passwordInput = root.querySelector('#cl-password-input');
+      const passwordError = root.querySelector('#cl-password-error');
+      const togglePwBtn = root.querySelector('.cl-toggle-pw');
+      const forgotBtn = root.querySelector('.cl-forgot');
+
+      if (!form || !emailInput || !passwordInput) return;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function showBanner(type, message) {
+        if (!banner) return;
+        banner.className = 'cl-banner is-visible ' + (type === 'success' ? 'is-success' : 'is-error');
+        banner.textContent = message;
+      }
+
+      function hideBanner() {
+        if (!banner) return;
+        banner.className = 'cl-banner';
+        banner.textContent = '';
+      }
+
+      function setFieldError(fieldEl, errorEl, message) {
+        if (!fieldEl) return;
+        if (message) {
+          fieldEl.classList.add('has-error');
+          if (errorEl) errorEl.textContent = message;
+        } else {
+          fieldEl.classList.remove('has-error');
+        }
+      }
+
+      function validateEmail() {
+        const val = emailInput.value.trim();
+        if (!val) {
+          setFieldError(emailField, emailError, 'Email address is required.');
+          return false;
+        }
+        if (!emailRegex.test(val)) {
+          setFieldError(emailField, emailError, 'Please enter a valid email address (e.g., name@domain.com).');
+          return false;
+        }
+        setFieldError(emailField, emailError, '');
+        return true;
+      }
+
+      function validatePassword() {
+        const val = passwordInput.value;
+        if (!val) {
+          setFieldError(passwordField, passwordError, 'Password is required.');
+          return false;
+        }
+        if (val.length < 6) {
+          setFieldError(passwordField, passwordError, 'Password must be at least 6 characters.');
+          return false;
+        }
+        setFieldError(passwordField, passwordError, '');
+        return true;
+      }
+
+      emailInput.addEventListener('input', function () {
+        if (emailField && emailField.classList.contains('has-error')) {
+          validateEmail();
+        }
+        hideBanner();
+      });
+
+      passwordInput.addEventListener('input', function () {
+        if (passwordField && passwordField.classList.contains('has-error')) {
+          validatePassword();
+        }
+        hideBanner();
+      });
+
+      if (togglePwBtn) {
+        togglePwBtn.addEventListener('click', function () {
+          const isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          togglePwBtn.textContent = isPassword ? 'Hide' : 'Show';
+          togglePwBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+
+      if (forgotBtn) {
+        forgotBtn.addEventListener('click', function () {
+          const val = emailInput.value.trim();
+          if (val && emailRegex.test(val)) {
+            showBanner('success', 'Password reset instructions sent to ' + val + '.');
+          } else {
+            setFieldError(emailField, emailError, 'Enter your account email above first to reset your password.');
+            emailInput.focus();
+          }
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const isEmailValid = validateEmail();
+        const isPasswordValid = validatePassword();
+
+        if (!isEmailValid || !isPasswordValid) {
+          showBanner('error', 'Please fix the highlighted fields below before signing in.');
+          if (!isEmailValid) {
+            emailInput.focus();
+          } else {
+            passwordInput.focus();
+          }
+          return;
+        }
+
+        showBanner('success', 'Submitted! Welcome back, ' + emailInput.value.trim() + '. Redirecting to your courses...');
+        form.reset();
+        if (togglePwBtn) {
+          passwordInput.setAttribute('type', 'password');
+          togglePwBtn.textContent = 'Show';
+        }
+      });
+    })();
+  </script>
+</div>

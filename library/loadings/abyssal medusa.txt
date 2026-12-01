@@ -1,0 +1,415 @@
+<div id="Abyssal-Medusa-Loader" class="loading" role="status" aria-live="polite"
+    aria-label="Loading Abyssal Telemetry">
+    <style>
+        /* ==========================================================================
+    ABYSSAL MEDUSA LOADER - SCOPED STYLES
+    ========================================================================== */
+        #Abyssal-Medusa-Loader {
+            --abyss-deep: #03111a;
+            --abyss-mid: #062233;
+            --bio-emerald: #10f5c0;
+            --bio-teal: #0ea5e9;
+            --bio-coral: #fb7185;
+            --text-ice: #e0f7fa;
+            --text-dim: #5e8b9e;
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 440px;
+            padding: 40px 24px;
+            box-sizing: border-box;
+            background: radial-gradient(ellipse at 50% 35%, var(--abyss-mid) 0%, var(--abyss-deep) 80%);
+            color: var(--text-ice);
+            font-family: "Trebuchet MS", "Lucida Sans Unicode", sans-serif;
+            border-radius: 16px;
+            border: 1px solid rgba(16, 245, 192, 0.18);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #Abyssal-Medusa-Loader *,
+        #Abyssal-Medusa-Loader *::before,
+        #Abyssal-Medusa-Loader *::after {
+            box-sizing: border-box;
+        }
+
+        /* Rising Plankton Spores */
+        #Abyssal-Medusa-Loader .aml-spores {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        #Abyssal-Medusa-Loader .aml-spore {
+            position: absolute;
+            bottom: -12px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--bio-emerald);
+            box-shadow: 0 0 10px var(--bio-emerald);
+            opacity: 0;
+            animation: aml-float-up 5.5s ease-in infinite;
+        }
+
+        #Abyssal-Medusa-Loader .aml-spore:nth-child(1) {
+            left: 18%;
+            animation-delay: 0s;
+            width: 4px;
+            height: 4px;
+        }
+
+        #Abyssal-Medusa-Loader .aml-spore:nth-child(2) {
+            left: 32%;
+            animation-delay: 1.4s;
+            background: var(--bio-teal);
+        }
+
+        #Abyssal-Medusa-Loader .aml-spore:nth-child(3) {
+            left: 68%;
+            animation-delay: 0.7s;
+            width: 5px;
+            height: 5px;
+        }
+
+        #Abyssal-Medusa-Loader .aml-spore:nth-child(4) {
+            left: 82%;
+            animation-delay: 2.3s;
+            background: var(--bio-coral);
+        }
+
+        #Abyssal-Medusa-Loader .aml-spore:nth-child(5) {
+            left: 50%;
+            animation-delay: 3.1s;
+            width: 3px;
+            height: 3px;
+        }
+
+        /* Medusa Organism Container */
+        #Abyssal-Medusa-Loader .aml-creature {
+            position: relative;
+            width: 180px;
+            height: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 24px;
+            cursor: pointer;
+            animation: aml-swim-bob 3.2s ease-in-out infinite;
+        }
+
+        /* Translucent Bell Dome */
+        #Abyssal-Medusa-Loader .aml-bell {
+            position: relative;
+            width: 132px;
+            height: 82px;
+            border-radius: 66px 66px 24px 24px / 70px 70px 18px 18px;
+            background: linear-gradient(180deg, rgba(16, 245, 192, 0.36) 0%, rgba(14, 165, 233, 0.14) 100%);
+            border: 2px solid rgba(16, 245, 192, 0.75);
+            box-shadow:
+                0 0 28px rgba(16, 245, 192, 0.35),
+                inset 0 10px 20px rgba(255, 255, 255, 0.25);
+            transform-origin: 50% 100%;
+            animation: aml-bell-contract 3.2s cubic-bezier(0.42, 0, 0.2, 1) infinite;
+            z-index: 2;
+        }
+
+        /* Inner Bioluminescent Organ */
+        #Abyssal-Medusa-Loader .aml-nucleus {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            width: 44px;
+            height: 32px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, var(--bio-emerald) 55%, transparent 100%);
+            filter: blur(2px);
+            animation: aml-nucleus-glow 3.2s ease-in-out infinite;
+        }
+
+        /* Trailing Ribbons / Tentacles */
+        #Abyssal-Medusa-Loader .aml-tentacles {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: -6px;
+            z-index: 1;
+        }
+
+        #Abyssal-Medusa-Loader .aml-ribbon {
+            width: 5px;
+            height: 98px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--bio-emerald), var(--bio-teal), transparent);
+            transform-origin: 50% 0%;
+            animation: aml-tentacle-wave 3.2s ease-in-out infinite;
+        }
+
+        #Abyssal-Medusa-Loader .aml-ribbon:nth-child(1) {
+            height: 78px;
+            animation-delay: 0.15s;
+        }
+
+        #Abyssal-Medusa-Loader .aml-ribbon:nth-child(2) {
+            height: 102px;
+            animation-delay: 0s;
+            background: linear-gradient(180deg, var(--bio-coral), var(--bio-emerald), transparent);
+        }
+
+        #Abyssal-Medusa-Loader .aml-ribbon:nth-child(3) {
+            height: 88px;
+            animation-delay: 0.3s;
+        }
+
+        #Abyssal-Medusa-Loader .aml-ribbon:nth-child(4) {
+            height: 74px;
+            animation-delay: 0.45s;
+        }
+
+        /* Sonar Depth Readout */
+        #Abyssal-Medusa-Loader .aml-hud {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        #Abyssal-Medusa-Loader .aml-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--bio-emerald);
+            text-shadow: 0 0 12px rgba(16, 245, 192, 0.45);
+        }
+
+        #Abyssal-Medusa-Loader .aml-depth-pill {
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: rgba(16, 245, 192, 0.08);
+            border: 1px solid rgba(16, 245, 192, 0.25);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            color: var(--text-dim);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Pause State */
+        #Abyssal-Medusa-Loader.pause,
+        #Abyssal-Medusa-Loader.pause *,
+        #Abyssal-Medusa-Loader.pause *::before,
+        #Abyssal-Medusa-Loader.pause *::after {
+            animation-play-state: paused !important;
+            transition: none !important;
+        }
+
+        #Abyssal-Medusa-Loader.pause .aml-creature {
+            cursor: default;
+        }
+
+        #Abyssal-Medusa-Loader.pause .aml-title {
+            color: var(--bio-coral);
+            text-shadow: 0 0 12px rgba(251, 113, 133, 0.45);
+        }
+
+        /* Keyframes */
+        @keyframes aml-swim-bob {
+
+            0%,
+            100% {
+                transform: translateY(8px);
+            }
+
+            38% {
+                transform: translateY(-16px);
+            }
+        }
+
+        @keyframes aml-bell-contract {
+
+            0%,
+            100% {
+                transform: scaleX(1.06) scaleY(0.92);
+            }
+
+            32% {
+                transform: scaleX(0.84) scaleY(1.14);
+            }
+
+            68% {
+                transform: scaleX(1.12) scaleY(0.88);
+            }
+        }
+
+        @keyframes aml-nucleus-glow {
+
+            0%,
+            100% {
+                opacity: 0.65;
+                transform: translateX(-50%) scale(0.92);
+            }
+
+            35% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.15);
+            }
+        }
+
+        @keyframes aml-tentacle-wave {
+
+            0%,
+            100% {
+                transform: skewX(-8deg) scaleY(0.95);
+            }
+
+            40% {
+                transform: skewX(10deg) scaleY(1.08);
+            }
+        }
+
+        @keyframes aml-float-up {
+            0% {
+                transform: translateY(0) scale(0.8);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.75;
+            }
+
+            85% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-420px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 640px) {
+            #Abyssal-Medusa-Loader {
+                min-height: 360px;
+                padding: 32px 16px;
+                border-radius: 12px;
+            }
+
+            #Abyssal-Medusa-Loader .aml-creature {
+                transform: scale(0.86);
+                margin-bottom: 14px;
+            }
+        }
+
+        /* ==========================================================================
+    MOBILE PREVIEW MIRROR (.is_mobile)
+    ========================================================================== */
+        #Abyssal-Medusa-Loader {
+            width: 100%;
+            position: relative;
+        }
+
+        #Abyssal-Medusa-Loader.is_mobile {
+            min-height: 360px;
+            padding: 32px 16px;
+            border-radius: 12px;
+        }
+
+        #Abyssal-Medusa-Loader.is_mobile .aml-creature {
+            transform: scale(0.86);
+            margin-bottom: 14px;
+        }
+    </style>
+
+    <div class="aml-spores" aria-hidden="true">
+        <span class="aml-spore"></span>
+        <span class="aml-spore"></span>
+        <span class="aml-spore"></span>
+        <span class="aml-spore"></span>
+        <span class="aml-spore"></span>
+    </div>
+
+    <div class="aml-creature" title="Click to toggle pause">
+        <div class="aml-bell">
+            <div class="aml-nucleus"></div>
+        </div>
+        <div class="aml-tentacles">
+            <span class="aml-ribbon"></span>
+            <span class="aml-ribbon"></span>
+            <span class="aml-ribbon"></span>
+            <span class="aml-ribbon"></span>
+        </div>
+    </div>
+
+    <div class="aml-hud">
+        <div class="aml-title">SONAR PULSE ACTIVE</div>
+        <div class="aml-depth-pill">DEPTH <span class="aml-meters">1,420</span>M &bull; BIOLUME SYNC</div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('#Abyssal-Medusa-Loader');
+            if (!root) return;
+
+            const titleEl = root.querySelector('.aml-title');
+            const metersEl = root.querySelector('.aml-meters');
+            const creatureEl = root.querySelector('.aml-creature');
+
+            let depth = 1420;
+            let timerId = null;
+
+            function isPaused() {
+                return root.classList.contains('pause');
+            }
+
+            function render() {
+                if (titleEl) {
+                    titleEl.textContent = isPaused() ? 'SONAR SUSPENDED' : 'SONAR PULSE ACTIVE';
+                }
+                if (metersEl) {
+                    metersEl.textContent = depth.toLocaleString();
+                }
+            }
+
+            function schedule() {
+                if (timerId) window.clearTimeout(timerId);
+                if (isPaused()) return;
+                timerId = window.setTimeout(() => {
+                    if (isPaused()) return;
+                    depth += Math.floor(Math.random() * 9) + 3;
+                    if (depth > 3800) depth = 1420;
+                    render();
+                    schedule();
+                }, 420);
+            }
+
+            const observer = new MutationObserver(() => {
+                render();
+                if (isPaused()) {
+                    if (timerId) window.clearTimeout(timerId);
+                } else {
+                    schedule();
+                }
+            });
+
+            observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+            if (creatureEl) {
+                creatureEl.addEventListener('click', () => {
+                    root.classList.toggle('pause');
+                });
+            }
+
+            render();
+            schedule();
+        })();
+    </script>
+</div>

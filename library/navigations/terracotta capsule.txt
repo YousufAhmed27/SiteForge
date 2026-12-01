@@ -1,0 +1,649 @@
+<div id="Navigation-2">
+    <style>
+        /* ==========================================================================
+           CSS Custom Properties & Design Tokens (Warm Terracotta Pill Theme)
+           ========================================================================== */
+        #Navigation-2 {
+            --bg-surface: #ffffff;
+            --bg-pill-track: #f5f3ef;
+            --bg-hover: #eae6df;
+            --text-primary: #1c1917;
+            --text-secondary: #57534e;
+            --accent-primary: #ea580c;
+            --accent-hover: #c2410c;
+            --accent-soft: #ffedd5;
+            --border-subtle: #e7e5e4;
+            --shadow-float: 0 12px 32px -4px rgba(28, 25, 23, 0.08), 0 4px 12px -2px rgba(28, 25, 23, 0.04);
+            --transition-spring: 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 1rem 1.25rem;
+            box-sizing: border-box;
+        }
+
+        #Navigation-2 *,
+        #Navigation-2 *::before,
+        #Navigation-2 *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ==========================================================================
+           Floating Capsule Navigation Bar
+           ========================================================================== */
+        #Navigation-2 .navbar-pill {
+            font-family: var(--font-sans);
+            max-width: 1120px;
+            margin: 0 auto;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9999px;
+            padding: 0.5rem 0.75rem 0.5rem 1.5rem;
+            box-shadow: var(--shadow-float);
+            position: relative;
+            z-index: 1002;
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        #Navigation-2 .navbar-pill.scrolled {
+            box-shadow: 0 16px 36px -6px rgba(28, 25, 23, 0.12);
+        }
+
+        #Navigation-2 .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        /* Brand Logo */
+        #Navigation-2 .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.03em;
+            cursor: pointer;
+            border-radius: 999px;
+            padding: 0.25rem 0.5rem 0.25rem 0;
+        }
+
+        #Navigation-2 .brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--accent-primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition-spring), background-color 0.25s ease;
+        }
+
+        #Navigation-2 .nav-brand:hover .brand-badge {
+            transform: rotate(-18deg) scale(1.08);
+            background-color: var(--accent-hover);
+        }
+
+        /* Center Pill Track & Sliding Magnetic Indicator */
+        #Navigation-2 .nav-menu-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #Navigation-2 .nav-menu {
+            position: relative;
+            display: flex;
+            align-items: center;
+            list-style: none;
+            background-color: var(--bg-pill-track);
+            padding: 0.3rem;
+            border-radius: 9999px;
+            gap: 0.25rem;
+        }
+
+        #Navigation-2 .nav-sliding-pill {
+            position: absolute;
+            top: 0.3rem;
+            bottom: 0.3rem;
+            left: 0.3rem;
+            background-color: var(--bg-surface);
+            border-radius: 9999px;
+            box-shadow: 0 2px 8px rgba(28, 25, 23, 0.08);
+            transition: transform var(--transition-spring), width var(--transition-spring);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #Navigation-2 .nav-item {
+            position: relative;
+            z-index: 2;
+        }
+
+        #Navigation-2 .nav-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1.15rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: color 0.25s ease;
+            user-select: none;
+        }
+
+        #Navigation-2 .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        #Navigation-2 .nav-link.active {
+            color: var(--accent-primary);
+        }
+
+        #Navigation-2 .nav-link.active::after {
+            content: unset;
+        }
+
+        /* Right Action Pill CTA */
+        #Navigation-2 .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--text-primary);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.65rem 1.35rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        #Navigation-2 .nav-cta:hover {
+            background-color: var(--accent-primary);
+            transform: translateY(-1px);
+        }
+
+        /* Mobile Morphing Grid-to-Cross Toggle Button */
+        #Navigation-2 .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-pill-track);
+            cursor: pointer;
+            position: relative;
+            z-index: 1003;
+            transition: background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        #Navigation-2 .nav-toggle:hover {
+            background-color: var(--accent-soft);
+        }
+
+        #Navigation-2 .dots-grid {
+            width: 18px;
+            height: 18px;
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            padding: 2px;
+            transition: transform var(--transition-spring);
+        }
+
+        #Navigation-2 .dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--text-primary);
+            transition: transform var(--transition-spring), background-color 0.25s ease;
+        }
+
+        #Navigation-2 .nav-toggle[aria-expanded="true"] .dots-grid {
+            transform: rotate(45deg);
+        }
+
+        #Navigation-2 .nav-toggle[aria-expanded="true"] .dot {
+            background-color: var(--accent-primary);
+        }
+
+        #Navigation-2 .nav-toggle[aria-expanded="true"] .dot:nth-child(1) {
+            transform: translate(2px, 2px) scale(1.2);
+        }
+
+        #Navigation-2 .nav-toggle[aria-expanded="true"] .dot:nth-child(2) {
+            transform: translate(-2px, 2px) scale(1.2);
+        }
+
+        #Navigation-2 .nav-toggle[aria-expanded="true"] .dot:nth-child(3) {
+            transform: translate(2px, -2px) scale(1.2);
+        }
+
+        #Navigation-2 .nav-toggle[aria-expanded="true"] .dot:nth-child(4) {
+            transform: translate(-2px, -2px) scale(1.2);
+        }
+
+        /* Backdrop Overlay */
+        #Navigation-2 .nav-backdrop {
+            position: fixed;
+            /* inset: 0; */
+            background-color: rgba(28, 25, 23, 0.25);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+            transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+        }
+
+        #Navigation-2 .nav-backdrop.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ==========================================================================
+           Responsive Mobile Radial-Expand Card Styles
+           ========================================================================== */
+        @media (max-width: 860px) {
+            #Navigation-2 .nav-toggle {
+                display: flex;
+            }
+
+            #Navigation-2 .nav-sliding-pill {
+                display: none;
+            }
+
+            #Navigation-2 .nav-menu-wrapper {
+                position: absolute;
+                top: calc(100% + 0.75rem);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                background-color: var(--bg-surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: 28px;
+                padding: 1.25rem;
+                box-shadow: var(--shadow-float);
+                gap: 0.75rem;
+                z-index: 1001;
+
+                /* Clip-Path Circle Expansion from Top-Right Toggle Button */
+                clip-path: circle(0% at calc(100% - 2.25rem) 0%);
+                opacity: 0;
+                visibility: hidden;
+                transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.3s ease,
+                    visibility 0.3s ease;
+            }
+
+            #Navigation-2 .nav-menu-wrapper.open {
+                clip-path: circle(150% at calc(100% - 2.25rem) 0%);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            #Navigation-2 .nav-menu {
+                flex-direction: column;
+                align-items: stretch;
+                background-color: transparent;
+                padding: 0;
+                border-radius: 0;
+                gap: 0.35rem;
+            }
+
+            /* Staggered Item Entrance Animation */
+            #Navigation-2 .nav-item {
+                opacity: 0;
+                transform: translateX(18px);
+                transition: opacity 0.35s ease, transform var(--transition-spring);
+            }
+
+            #Navigation-2 .nav-menu-wrapper.open .nav-item {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            #Navigation-2 .nav-menu-wrapper.open .nav-item:nth-child(1) {
+                transition-delay: 0.08s;
+            }
+
+            #Navigation-2 .nav-menu-wrapper.open .nav-item:nth-child(2) {
+                transition-delay: 0.13s;
+            }
+
+            #Navigation-2 .nav-menu-wrapper.open .nav-item:nth-child(3) {
+                transition-delay: 0.18s;
+            }
+
+            #Navigation-2 .nav-menu-wrapper.open .nav-item:nth-child(4) {
+                transition-delay: 0.23s;
+            }
+
+            #Navigation-2 .nav-menu-wrapper.open .nav-item:nth-child(5) {
+                transition-delay: 0.28s;
+            }
+
+            #Navigation-2 .nav-link {
+                width: 100%;
+                padding: 0.85rem 1.15rem;
+                font-size: 1rem;
+                border-radius: 16px;
+                justify-content: space-between;
+            }
+
+            #Navigation-2 .nav-link:hover {
+                background-color: var(--bg-pill-track);
+            }
+
+            #Navigation-2 .nav-link.active {
+                background-color: var(--accent-soft);
+                color: var(--accent-primary);
+            }
+
+            #Navigation-2 .nav-link.active::after {
+                content: '●';
+                font-size: 0.65rem;
+                color: var(--accent-primary);
+            }
+
+            #Navigation-2 .nav-cta {
+                justify-content: center;
+                padding: 0.9rem 1.25rem;
+                border-radius: 16px;
+                margin-top: 0.25rem;
+            }
+        }
+
+        /* ==========================================================================
+           Remove this part this acts like media query using class
+           ========================================================================== */
+        #Navigation-2 {
+            width: 100%;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        #Navigation-2.is_mobile {
+            width: 768px;
+        }
+
+        #Navigation-2.is_mobile .nav-toggle {
+            display: flex;
+        }
+
+        #Navigation-2.is_mobile .nav-sliding-pill {
+            display: none;
+        }
+
+        #Navigation-2.is_mobile .nav-menu-wrapper {
+            position: absolute;
+            top: calc(100% + 0.75rem);
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            align-items: stretch;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-float);
+            gap: 0.75rem;
+            z-index: 1001;
+            clip-path: circle(0% at calc(100% - 2.25rem) 0%);
+            opacity: 0;
+            visibility: hidden;
+            transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.3s ease,
+                visibility 0.3s ease;
+        }
+
+        #Navigation-2.is_mobile .nav-menu-wrapper.open {
+            clip-path: circle(150% at calc(100% - 2.25rem) 0%);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #Navigation-2.is_mobile .nav-menu {
+            flex-direction: column;
+            align-items: stretch;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            gap: 0.35rem;
+        }
+
+        #Navigation-2.is_mobile .nav-item {
+            opacity: 0;
+            transform: translateX(18px);
+            transition: opacity 0.35s ease, transform var(--transition-spring);
+        }
+
+        #Navigation-2.is_mobile .nav-menu-wrapper.open .nav-item {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        #Navigation-2.is_mobile .nav-menu-wrapper.open .nav-item:nth-child(1) {
+            transition-delay: 0.08s;
+        }
+
+        #Navigation-2.is_mobile .nav-menu-wrapper.open .nav-item:nth-child(2) {
+            transition-delay: 0.13s;
+        }
+
+        #Navigation-2.is_mobile .nav-menu-wrapper.open .nav-item:nth-child(3) {
+            transition-delay: 0.18s;
+        }
+
+        #Navigation-2.is_mobile .nav-menu-wrapper.open .nav-item:nth-child(4) {
+            transition-delay: 0.23s;
+        }
+
+        #Navigation-2.is_mobile .nav-menu-wrapper.open .nav-item:nth-child(5) {
+            transition-delay: 0.28s;
+        }
+
+        #Navigation-2.is_mobile .nav-link {
+            width: 100%;
+            padding: 0.85rem 1.15rem;
+            font-size: 1rem;
+            border-radius: 16px;
+            justify-content: space-between;
+        }
+
+        #Navigation-2.is_mobile .nav-link:hover {
+            background-color: var(--bg-pill-track);
+        }
+
+        #Navigation-2.is_mobile .nav-link.active {
+            background-color: var(--accent-soft);
+            color: var(--accent-primary);
+        }
+
+        #Navigation-2.is_mobile .nav-link.active::after {
+            content: '●';
+            font-size: 0.65rem;
+            color: var(--accent-primary);
+        }
+
+        #Navigation-2.is_mobile .nav-cta {
+            justify-content: center;
+            padding: 0.9rem 1.25rem;
+            border-radius: 16px;
+            margin-top: 0.25rem;
+        }
+    </style>
+
+    <!-- Mobile Backdrop Overlay -->
+    <div class="nav-backdrop" id="navBackdrop2" aria-hidden="true"></div>
+
+    <!-- Floating Pill Header -->
+    <header class="navbar-pill" id="navbar2">
+        <nav class="nav-container" aria-label="Primary Capsule Navigation">
+            <!-- Brand Logo -->
+            <a class="nav-brand" data-link="Studio">
+                <span class="brand-badge" aria-hidden="true"
+                    style="background:radial-gradient(#fff 3px, #ea580c 4px,#ea580c 11px, #fff 12px,#fff 14px, #ea580c 15px)">
+                </span>
+                <span>Kinetix</span>
+            </a>
+
+            <!-- Mobile Bento-Dots Toggle -->
+            <button type="button" class="nav-toggle" id="navToggle2" aria-controls="navMenuWrapper2"
+                aria-expanded="false" aria-label="Toggle navigation menu">
+                <span class="dots-grid" aria-hidden="true">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </span>
+            </button>
+
+            <!-- Navigation Pill Track + CTA -->
+            <div class="nav-menu-wrapper" id="navMenuWrapper2">
+                <ul class="nav-menu" id="navMenu2" role="menubar">
+                    <div class="nav-sliding-pill" id="navSlidingPill2" aria-hidden="true"></div>
+                    <li class="nav-item" role="none">
+                        <a class="nav-link active" role="menuitem" aria-current="page" data-link="Studio">Studio</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a class="nav-link" role="menuitem" data-link="Showcase">Showcase</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a class="nav-link" role="menuitem" data-link="Journal">Journal</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a class="nav-link" role="menuitem" data-link="Manifesto">Manifesto</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a class="nav-link" role="menuitem" data-link="Careers">Careers</a>
+                    </li>
+                </ul>
+
+                <a class="nav-cta" data-link="Start Project">
+                    <span>Start Project</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <script>
+        try {
+            const Navigation2 = document.querySelector('#Navigation-2');
+            const navbar2 = Navigation2.querySelector('#navbar2');
+            const navToggle2 = Navigation2.querySelector('#navToggle2');
+            const navMenuWrapper2 = Navigation2.querySelector('#navMenuWrapper2');
+            const navBackdrop2 = Navigation2.querySelector('#navBackdrop2');
+            const navLinks2 = Navigation2.querySelectorAll('.nav-link');
+            const slidingPill2 = Navigation2.querySelector('#navSlidingPill2');
+            const brandLink2 = Navigation2.querySelector('.nav-brand');
+
+            const MOBILE_BREAKPOINT_2 = 860;
+
+            function isMobileMode() {
+                return window.innerWidth <= MOBILE_BREAKPOINT_2 || Navigation2.classList.contains('is_mobile');
+            }
+
+            /**
+             * Moves the spring-animated white pill behind the active desktop link
+             */
+            function updateSlidingPill(activeLink) {
+                if (!slidingPill2 || !activeLink || isMobileMode()) return;
+                const parentItem = activeLink.parentElement;
+                slidingPill2.style.width = `${parentItem.offsetWidth}px`;
+                slidingPill2.style.transform = `translateX(${parentItem.offsetLeft - 4.8}px)`;
+            }
+
+            function toggleMenu2(forceState) {
+                const isExpanded = navToggle2.getAttribute('aria-expanded') === 'true';
+                const nextState = typeof forceState === 'boolean' ? forceState : !isExpanded;
+
+                navToggle2.setAttribute('aria-expanded', String(nextState));
+                navMenuWrapper2.classList.toggle('open', nextState);
+                navBackdrop2.classList.toggle('visible', nextState);
+            }
+
+            function setActiveLink2(targetLink) {
+                navLinks2.forEach((link) => {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                });
+
+                targetLink.classList.add('active');
+                targetLink.setAttribute('aria-current', 'page');
+                updateSlidingPill(targetLink);
+            }
+
+            // Initialize pill position on load and font settle
+            const initialActive2 = Navigation2.querySelector('.nav-link.active');
+            if (initialActive2) {
+                requestAnimationFrame(() => updateSlidingPill(initialActive2));
+            }
+
+            navToggle2.addEventListener('click', () => toggleMenu2());
+            navBackdrop2.addEventListener('click', () => toggleMenu2(false));
+
+            navLinks2.forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    setActiveLink2(link);
+
+                    if (isMobileMode()) {
+                        toggleMenu2(false);
+                    }
+                });
+            });
+
+            if (brandLink2) {
+                brandLink2.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const firstLink = Navigation2.querySelector('.nav-link[data-link="Studio"]');
+                    if (firstLink) setActiveLink2(firstLink);
+                    if (isMobileMode()) toggleMenu2(false);
+                });
+            }
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && navMenuWrapper2.classList.contains('open')) {
+                    toggleMenu2(false);
+                    navToggle2.focus();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                const currentActive = Navigation2.querySelector('.nav-link.active');
+                if (!isMobileMode()) {
+                    if (navMenuWrapper2.classList.contains('open')) {
+                        toggleMenu2(false);
+                    }
+                    if (currentActive) updateSlidingPill(currentActive);
+                }
+            });
+
+            window.addEventListener('scroll', () => {
+                navbar2.classList.toggle('scrolled', window.scrollY > 10);
+            }, { passive: true });
+
+        } catch (error) {
+            console.error('Navigation-2 initialization error:', error);
+        }
+    </script>
+</div>

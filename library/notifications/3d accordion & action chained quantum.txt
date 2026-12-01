@@ -1,0 +1,1013 @@
+<div id="Toast-6">
+  <style>
+    #Toast-6 {
+      --t6-void: #05040a;
+      --t6-panel: #0d0b1a;
+      --t6-panel-elev: #15122b;
+      --t6-text: #f8fafc;
+      --t6-muted: #94a3b8;
+      --t6-border: rgba(168, 85, 247, 0.28);
+      --t6-success: #10b981;
+      --t6-success-glow: rgba(16, 185, 129, 0.35);
+      --t6-info: #38bdf8;
+      --t6-info-glow: rgba(56, 189, 248, 0.35);
+      --t6-warning: #f59e0b;
+      --t6-warning-glow: rgba(245, 158, 11, 0.35);
+      --t6-error: #f43f5e;
+      --t6-error-glow: rgba(244, 63, 94, 0.4);
+      --t6-cosmic: #a855f7;
+      --t6-radius: 14px;
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      color: var(--t6-text);
+    }
+
+    #Toast-6 *,
+    #Toast-6 *::before,
+    #Toast-6 *::after {
+      box-sizing: border-box;
+    }
+
+    /* Reactor Control Deck */
+    #Toast-6 .t6-deck {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 18px;
+      background: radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.16), transparent 45%),
+                  linear-gradient(145deg, var(--t6-void) 0%, var(--t6-panel) 100%);
+      border: 1px solid var(--t6-border);
+      border-radius: var(--t6-radius);
+      box-shadow: 0 18px 38px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #Toast-6 .t6-deck-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #Toast-6 .t6-trigger-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #Toast-6 .t6-trigger {
+      appearance: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--t6-text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    #Toast-6 .t6-trigger:hover {
+      transform: translateY(-1px);
+    }
+
+    #Toast-6 .t6-trigger:active {
+      transform: scale(0.97);
+    }
+
+    #Toast-6 .t6-trigger[data-variant="success"] {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+    }
+    #Toast-6 .t6-trigger[data-variant="success"]:hover {
+      box-shadow: 0 0 18px var(--t6-success-glow);
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    #Toast-6 .t6-trigger[data-variant="info"] {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+    }
+    #Toast-6 .t6-trigger[data-variant="info"]:hover {
+      box-shadow: 0 0 18px var(--t6-info-glow);
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    #Toast-6 .t6-trigger[data-variant="warning"] {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+    }
+    #Toast-6 .t6-trigger[data-variant="warning"]:hover {
+      box-shadow: 0 0 18px var(--t6-warning-glow);
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    #Toast-6 .t6-trigger[data-variant="error"] {
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.1);
+    }
+    #Toast-6 .t6-trigger[data-variant="error"]:hover {
+      box-shadow: 0 0 18px var(--t6-error-glow);
+      background: rgba(244, 63, 94, 0.18);
+    }
+
+    #Toast-6 .t6-trigger[data-action="burst"] {
+      border-color: rgba(168, 85, 247, 0.6);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.2));
+      color: #e9d5ff;
+    }
+    #Toast-6 .t6-trigger[data-action="burst"]:hover {
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);
+    }
+
+    #Toast-6 .t6-trigger[data-action="purge"] {
+      border-color: rgba(148, 163, 184, 0.25);
+      color: var(--t6-muted);
+    }
+    #Toast-6 .t6-trigger[data-action="purge"]:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Secondary Telemetry & Options Row */
+    #Toast-6 .t6-deck-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: var(--t6-muted);
+    }
+
+    #Toast-6 .t6-select-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #Toast-6 .t6-select {
+      appearance: none;
+      background: var(--t6-panel-elev);
+      color: var(--t6-text);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    #Toast-6 .t6-telemetry {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+
+    #Toast-6 .t6-telemetry-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      color: #d8b4fe;
+    }
+
+    /* Persistent All-States Showcase */
+    #Toast-6 .t6-showcase {
+      background: linear-gradient(180deg, var(--t6-void) 0%, #090714 100%);
+      border: 1px solid var(--t6-border);
+      border-radius: var(--t6-radius);
+      padding: 18px;
+    }
+
+    #Toast-6 .t6-showcase-label {
+      margin: 0 0 14px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c084fc;
+    }
+
+    #Toast-6 .t6-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* Fixed Edge Viewport with 3D Stacked Depth */
+    #Toast-6 .t6-viewport {
+      position: fixed;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 390px;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    #Toast-6 .t6-viewport[data-position="bottom-right"] {
+      bottom: 20px;
+      right: 20px;
+    }
+
+    #Toast-6 .t6-viewport[data-position="bottom-left"] {
+      bottom: 20px;
+      left: 20px;
+    }
+
+    #Toast-6 .t6-viewport[data-position="top-right"] {
+      top: 20px;
+      right: 20px;
+      flex-direction: column-reverse;
+    }
+
+    #Toast-6 .t6-viewport[data-position="top-left"] {
+      top: 20px;
+      left: 20px;
+      flex-direction: column-reverse;
+    }
+
+    /* Stacked Accordion Compression when > 3 toasts exist */
+    #Toast-6 .t6-viewport[data-stack-mode="stacked"]:not(:hover) .t6-item:nth-last-child(n+4) {
+      opacity: 0.55;
+      transform: scale(0.94);
+      margin-top: -34px;
+      filter: blur(0.4px);
+    }
+
+    #Toast-6 .t6-viewport[data-position^="top"][data-stack-mode="stacked"]:not(:hover) .t6-item:nth-last-child(n+4) {
+      margin-top: 0;
+      margin-bottom: -34px;
+    }
+
+    /* Individual Quantum Toast Card */
+    #Toast-6 .t6-item {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 15px 16px;
+      background: linear-gradient(135deg, rgba(21, 18, 43, 0.96) 0%, rgba(9, 7, 20, 0.98) 100%);
+      color: var(--t6-text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--t6-radius);
+      box-shadow: 0 18px 34px -8px rgba(0, 0, 0, 0.72);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin 0.25s ease, filter 0.25s ease, border-color 0.2s ease;
+    }
+
+    /* Animated Holographic Rim Glow */
+    #Toast-6 .t6-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    #Toast-6 .t6-item[data-type="success"] {
+      border-color: rgba(16, 185, 129, 0.48);
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.7), 0 0 20px rgba(16, 185, 129, 0.15);
+    }
+    #Toast-6 .t6-item[data-type="info"] {
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.7), 0 0 20px rgba(56, 189, 248, 0.15);
+    }
+    #Toast-6 .t6-item[data-type="warning"] {
+      border-color: rgba(245, 158, 11, 0.48);
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 158, 11, 0.15);
+    }
+    #Toast-6 .t6-item[data-type="error"] {
+      border-color: rgba(244, 63, 94, 0.55);
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.7), 0 0 22px rgba(244, 63, 94, 0.2);
+    }
+
+    #Toast-6 .t6-viewport .t6-item {
+      animation: t6WarpIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #Toast-6 .t6-viewport .t6-item.is-leaving {
+      animation: t6WarpOut 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    #Toast-6 .t6-item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Radial SVG Countdown Ring */
+    #Toast-6 .t6-ring-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #Toast-6 .t6-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 32px;
+      height: 32px;
+      transform: rotate(-90deg);
+    }
+
+    #Toast-6 .t6-ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 2.5;
+    }
+
+    #Toast-6 .t6-ring-fill {
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 88;
+      stroke-dashoffset: 0;
+    }
+
+    #Toast-6 .t6-viewport .t6-ring-fill {
+      animation: t6RingDrain linear forwards;
+    }
+
+    #Toast-6 .t6-viewport .t6-item:hover .t6-ring-fill,
+    #Toast-6 .t6-viewport .t6-item:hover .t6-progress {
+      animation-play-state: paused;
+    }
+
+    #Toast-6 .t6-showcase .t6-ring-fill {
+      stroke-dashoffset: 26;
+    }
+
+    #Toast-6 .t6-item[data-type="success"] .t6-ring-fill { stroke: var(--t6-success); }
+    #Toast-6 .t6-item[data-type="info"] .t6-ring-fill { stroke: var(--t6-info); }
+    #Toast-6 .t6-item[data-type="warning"] .t6-ring-fill { stroke: var(--t6-warning); }
+    #Toast-6 .t6-item[data-type="error"] .t6-ring-fill { stroke: var(--t6-error); }
+
+    #Toast-6 .t6-ring-glyph {
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    #Toast-6 .t6-item[data-type="success"] .t6-ring-glyph { color: var(--t6-success); }
+    #Toast-6 .t6-item[data-type="info"] .t6-ring-glyph { color: var(--t6-info); }
+    #Toast-6 .t6-item[data-type="warning"] .t6-ring-glyph { color: var(--t6-warning); }
+    #Toast-6 .t6-item[data-type="error"] .t6-ring-glyph { color: var(--t6-error); }
+
+    #Toast-6 .t6-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #Toast-6 .t6-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    #Toast-6 .t6-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--t6-text);
+    }
+
+    #Toast-6 .t6-dupe-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(168, 85, 247, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      color: #e9d5ff;
+      animation: t6PulseBump 0.28s ease;
+    }
+
+    #Toast-6 .t6-msg {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--t6-muted);
+    }
+
+    #Toast-6 .t6-close {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--t6-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    #Toast-6 .t6-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* Interactive Inline Action Footer inside Toast */
+    #Toast-6 .t6-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-left: 44px;
+    }
+
+    #Toast-6 .t6-action-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--t6-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    #Toast-6 .t6-action-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    #Toast-6 .t6-item[data-type="success"] .t6-action-btn.is-primary {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    #Toast-6 .t6-item[data-type="info"] .t6-action-btn.is-primary {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+
+    #Toast-6 .t6-item[data-type="warning"] .t6-action-btn.is-primary {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    #Toast-6 .t6-item[data-type="error"] .t6-action-btn.is-primary {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fda4af;
+    }
+
+    /* Bottom Laser Progress Bar */
+    #Toast-6 .t6-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left;
+    }
+
+    #Toast-6 .t6-viewport .t6-progress {
+      animation: t6LaserDrain linear forwards;
+    }
+
+    #Toast-6 .t6-showcase .t6-progress {
+      transform: scaleX(0.72);
+    }
+
+    #Toast-6 .t6-item[data-type="success"] .t6-progress { background: var(--t6-success); box-shadow: 0 0 10px var(--t6-success); }
+    #Toast-6 .t6-item[data-type="info"] .t6-progress { background: var(--t6-info); box-shadow: 0 0 10px var(--t6-info); }
+    #Toast-6 .t6-item[data-type="warning"] .t6-progress { background: var(--t6-warning); box-shadow: 0 0 10px var(--t6-warning); }
+    #Toast-6 .t6-item[data-type="error"] .t6-progress { background: var(--t6-error); box-shadow: 0 0 10px var(--t6-error); }
+
+    @keyframes t6WarpIn {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.92);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes t6WarpOut {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(26px) scale(0.9);
+      }
+    }
+
+    @keyframes t6RingDrain {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 88; }
+    }
+
+    @keyframes t6LaserDrain {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    @keyframes t6PulseBump {
+      0% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 680px) {
+      #Toast-6 .t6-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #Toast-6 .t6-viewport {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+        left: 12px;
+        right: 12px;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+  </style>
+
+  <!-- Reactor Control Deck -->
+  <div class="t6-deck">
+    <div class="t6-deck-top">
+      <div class="t6-trigger-group">
+        <button type="button" class="t6-trigger" data-variant="success">✓ Quantum Sync</button>
+        <button type="button" class="t6-trigger" data-variant="info">i Telemetry Ping</button>
+        <button type="button" class="t6-trigger" data-variant="warning">! Core Drift</button>
+        <button type="button" class="t6-trigger" data-variant="error">✕ Breach Alert</button>
+        <button type="button" class="t6-trigger" data-action="burst">⚡ Burst ×4</button>
+        <button type="button" class="t6-trigger" data-action="purge">Purge All</button>
+      </div>
+    </div>
+
+    <div class="t6-deck-bottom">
+      <div class="t6-select-group">
+        <select class="t6-select" data-control="position" aria-label="Edge corner">
+          <option value="bottom-right" selected>Corner: Bottom Right</option>
+          <option value="bottom-left">Corner: Bottom Left</option>
+          <option value="top-right">Corner: Top Right</option>
+          <option value="top-left">Corner: Top Left</option>
+        </select>
+
+        <select class="t6-select" data-control="stack" aria-label="Stack layout">
+          <option value="stacked" selected>Stack: 3D Accordion</option>
+          <option value="expanded">Stack: Expanded List</option>
+        </select>
+
+        <select class="t6-select" data-control="dedupe" aria-label="Duplicate collapsing">
+          <option value="on" selected>Dedupe: Collapse ×N</option>
+          <option value="off">Dedupe: Separate Cards</option>
+        </select>
+      </div>
+
+      <div class="t6-telemetry">
+        <span>ACTIVE QUEUE:</span>
+        <span class="t6-telemetry-pill" data-active-count>0 / 6 MAX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent All-States Showcase Inside Parent -->
+  <div class="t6-showcase" aria-label="All hyper-toast states">
+    <p class="t6-showcase-label">Quantum State Matrix (Radial Ring + Action Hooks + Dedupe Counter)</p>
+    <div class="t6-showcase-grid">
+      <div class="t6-item" data-type="success" role="status">
+        <div class="t6-item-main">
+          <div class="t6-ring-wrap">
+            <svg class="t6-ring-svg" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="t6-ring-track" cx="16" cy="16" r="14"></circle>
+              <circle class="t6-ring-fill" cx="16" cy="16" r="14"></circle>
+            </svg>
+            <span class="t6-ring-glyph" aria-hidden="true">✓</span>
+          </div>
+          <div class="t6-body">
+            <div class="t6-title-row">
+              <p class="t6-title">Cluster Snapshot Verified</p>
+              <span class="t6-dupe-pill">×3</span>
+            </div>
+            <p class="t6-msg">Multi-region state replicated across 12 edge nodes.</p>
+          </div>
+          <button type="button" class="t6-close" aria-label="Sample close">&times;</button>
+        </div>
+        <div class="t6-item-actions">
+          <button type="button" class="t6-action-btn">Inspect Hash</button>
+          <button type="button" class="t6-action-btn is-primary">Promote</button>
+        </div>
+        <span class="t6-progress"></span>
+      </div>
+
+      <div class="t6-item" data-type="info" role="status">
+        <div class="t6-item-main">
+          <div class="t6-ring-wrap">
+            <svg class="t6-ring-svg" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="t6-ring-track" cx="16" cy="16" r="14"></circle>
+              <circle class="t6-ring-fill" cx="16" cy="16" r="14"></circle>
+            </svg>
+            <span class="t6-ring-glyph" aria-hidden="true">i</span>
+          </div>
+          <div class="t6-body">
+            <div class="t6-title-row">
+              <p class="t6-title">Neural Index Rebuilding</p>
+            </div>
+            <p class="t6-msg">Streaming 48,200 vector shards into memory cache.</p>
+          </div>
+          <button type="button" class="t6-close" aria-label="Sample close">&times;</button>
+        </div>
+        <div class="t6-item-actions">
+          <button type="button" class="t6-action-btn is-primary">View Stream</button>
+        </div>
+        <span class="t6-progress"></span>
+      </div>
+
+      <div class="t6-item" data-type="warning" role="status">
+        <div class="t6-item-main">
+          <div class="t6-ring-wrap">
+            <svg class="t6-ring-svg" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="t6-ring-track" cx="16" cy="16" r="14"></circle>
+              <circle class="t6-ring-fill" cx="16" cy="16" r="14"></circle>
+            </svg>
+            <span class="t6-ring-glyph" aria-hidden="true">!</span>
+          </div>
+          <div class="t6-body">
+            <div class="t6-title-row">
+              <p class="t6-title">Thermal Throttling Risk</p>
+              <span class="t6-dupe-pill">×2</span>
+            </div>
+            <p class="t6-msg">GPU core #4 reached 89°C under sustained load.</p>
+          </div>
+          <button type="button" class="t6-close" aria-label="Sample close">&times;</button>
+        </div>
+        <div class="t6-item-actions">
+          <button type="button" class="t6-action-btn">Ignore</button>
+          <button type="button" class="t6-action-btn is-primary">Throttle 20%</button>
+        </div>
+        <span class="t6-progress"></span>
+      </div>
+
+      <div class="t6-item" data-type="error" role="alert">
+        <div class="t6-item-main">
+          <div class="t6-ring-wrap">
+            <svg class="t6-ring-svg" viewBox="0 0 32 32" aria-hidden="true">
+              <circle class="t6-ring-track" cx="16" cy="16" r="14"></circle>
+              <circle class="t6-ring-fill" cx="16" cy="16" r="14"></circle>
+            </svg>
+            <span class="t6-ring-glyph" aria-hidden="true">✕</span>
+          </div>
+          <div class="t6-body">
+            <div class="t6-title-row">
+              <p class="t6-title">Zero-Day Payload Blocked</p>
+            </div>
+            <p class="t6-msg">Unauthorized mutation intercepted on /api/v9/vault.</p>
+          </div>
+          <button type="button" class="t6-close" aria-label="Sample close">&times;</button>
+        </div>
+        <div class="t6-item-actions">
+          <button type="button" class="t6-action-btn">Trace IP</button>
+          <button type="button" class="t6-action-btn is-primary">Quarantine</button>
+        </div>
+        <span class="t6-progress"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Edge Quantum Toast Viewport -->
+  <div class="t6-viewport" data-position="bottom-right" data-stack-mode="stacked" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#Toast-6');
+      if (!root) return;
+
+      const viewport = root.querySelector('.t6-viewport');
+      const countBadge = root.querySelector('[data-active-count]');
+      const triggers = root.querySelectorAll('.t6-trigger[data-variant]');
+      const burstBtn = root.querySelector('[data-action="burst"]');
+      const purgeBtn = root.querySelector('[data-action="purge"]');
+      const posSelect = root.querySelector('[data-control="position"]');
+      const stackSelect = root.querySelector('[data-control="stack"]');
+      const dedupeSelect = root.querySelector('[data-control="dedupe"]');
+
+      const MAX_VISIBLE = 6;
+      const activeMap = new Map();
+
+      const presets = {
+        success: {
+          key: 'quantum-sync',
+          glyph: '✓',
+          title: 'Cluster Snapshot Verified',
+          message: 'Multi-region state replicated across 12 edge nodes.',
+          actions: [
+            { label: 'Inspect Hash', primary: false, reply: 'SHA-256 hash 0x94F2...C81A verified.' },
+            { label: 'Promote', primary: true, reply: 'Snapshot promoted to active production.' }
+          ]
+        },
+        info: {
+          key: 'telemetry-ping',
+          glyph: 'i',
+          title: 'Neural Index Rebuilding',
+          message: 'Streaming 48,200 vector shards into memory cache.',
+          actions: [
+            { label: 'View Stream', primary: true, reply: 'Attached to live shard telemetry stream.' }
+          ]
+        },
+        warning: {
+          key: 'core-drift',
+          glyph: '!',
+          title: 'Thermal Throttling Risk',
+          message: 'GPU core #4 reached 89°C under sustained load.',
+          actions: [
+            { label: 'Ignore', primary: false, reply: 'Thermal warning snoozed for 10m.' },
+            { label: 'Throttle 20%', primary: true, reply: 'Clock cap applied; core cooling to 71°C.' }
+          ]
+        },
+        error: {
+          key: 'breach-alert',
+          glyph: '✕',
+          title: 'Zero-Day Payload Blocked',
+          message: 'Unauthorized mutation intercepted on /api/v9/vault.',
+          actions: [
+            { label: 'Trace IP', primary: false, reply: 'Origin traced to AS14061 (198.51.100.42).' },
+            { label: 'Quarantine', primary: true, reply: 'Session token revoked and subnet jailed.' }
+          ]
+        }
+      };
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function updateTelemetry() {
+        const current = viewport.querySelectorAll('.t6-item:not(.is-leaving)').length;
+        countBadge.textContent = `${current} / ${MAX_VISIBLE} MAX`;
+      }
+
+      function createToast({
+        key = '',
+        type = 'info',
+        glyph = 'i',
+        title = '',
+        message = '',
+        actions = [],
+        duration = 5000
+      }) {
+        const dedupeEnabled = dedupeSelect.value === 'on';
+
+        // Collapse duplicate active toast if enabled
+        if (dedupeEnabled && key && activeMap.has(key)) {
+          const existing = activeMap.get(key);
+          existing.count += 1;
+          existing.updateBadge(existing.count);
+          existing.resetTimer();
+          return { dismiss: existing.dismiss };
+        }
+
+        // Enforce queue cap by dismissing oldest active toast
+        const liveItems = viewport.querySelectorAll('.t6-item:not(.is-leaving)');
+        if (liveItems.length >= MAX_VISIBLE) {
+          const oldest = liveItems[0];
+          if (oldest && typeof oldest._dismiss === 'function') {
+            oldest._dismiss();
+          }
+        }
+
+        const el = document.createElement('div');
+        el.className = 't6-item';
+        el.dataset.type = type;
+        el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+
+        const actionsHTML = actions.length
+          ? `<div class="t6-item-actions">
+              ${actions
+                .map(
+                  (act, idx) =>
+                    `<button type="button" class="t6-action-btn ${act.primary ? 'is-primary' : ''}" data-act-idx="${idx}">${escapeHTML(act.label)}</button>`
+                )
+                .join('')}
+            </div>`
+          : '';
+
+        el.innerHTML = `
+          <div class="t6-item-main">
+            <div class="t6-ring-wrap">
+              <svg class="t6-ring-svg" viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="t6-ring-track" cx="16" cy="16" r="14"></circle>
+                <circle class="t6-ring-fill" cx="16" cy="16" r="14" style="animation-duration:${duration}ms;"></circle>
+              </svg>
+              <span class="t6-ring-glyph" aria-hidden="true">${escapeHTML(glyph)}</span>
+            </div>
+            <div class="t6-body">
+              <div class="t6-title-row">
+                <p class="t6-title">${escapeHTML(title)}</p>
+              </div>
+              ${message ? `<p class="t6-msg">${escapeHTML(message)}</p>` : ''}
+            </div>
+            <button type="button" class="t6-close" aria-label="Dismiss">&times;</button>
+          </div>
+          ${actionsHTML}
+          <span class="t6-progress" style="animation-duration:${duration}ms;"></span>
+        `;
+
+        let remaining = duration;
+        let start = Date.now();
+        let timer = null;
+        let isDismissed = false;
+
+        function dismiss() {
+          if (isDismissed) return;
+          isDismissed = true;
+          clearTimeout(timer);
+          if (key && activeMap.get(key)?.el === el) {
+            activeMap.delete(key);
+          }
+          el.classList.add('is-leaving');
+          updateTelemetry();
+          el.addEventListener(
+            'animationend',
+            () => {
+              el.remove();
+              updateTelemetry();
+            },
+            { once: true }
+          );
+        }
+
+        function startTimer() {
+          if (isDismissed) return;
+          start = Date.now();
+          timer = setTimeout(dismiss, remaining);
+        }
+
+        function pauseTimer() {
+          clearTimeout(timer);
+          remaining = Math.max(200, remaining - (Date.now() - start));
+        }
+
+        function resetTimer() {
+          clearTimeout(timer);
+          remaining = duration;
+          const ring = el.querySelector('.t6-ring-fill');
+          const bar = el.querySelector('.t6-progress');
+          [ring, bar].forEach((node) => {
+            if (!node) return;
+            node.style.animation = 'none';
+            void node.offsetWidth;
+            node.style.animation = '';
+            node.style.animationDuration = `${duration}ms`;
+          });
+          startTimer();
+        }
+
+        function updateBadge(count) {
+          const titleRow = el.querySelector('.t6-title-row');
+          let pill = titleRow.querySelector('.t6-dupe-pill');
+          if (!pill) {
+            pill = document.createElement('span');
+            pill.className = 't6-dupe-pill';
+            titleRow.appendChild(pill);
+          }
+          pill.textContent = `×${count}`;
+          pill.style.animation = 'none';
+          void pill.offsetWidth;
+          pill.style.animation = '';
+        }
+
+        el._dismiss = dismiss;
+        el.addEventListener('mouseenter', pauseTimer);
+        el.addEventListener('mouseleave', startTimer);
+        el.querySelector('.t6-close').addEventListener('click', dismiss);
+
+        el.querySelectorAll('[data-act-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const act = actions[Number(btn.dataset.actIdx)];
+            dismiss();
+            if (act && act.reply) {
+              createToast({
+                key: '',
+                type: 'success',
+                glyph: '✓',
+                title: `Executed: ${act.label}`,
+                message: act.reply,
+                duration: 3000
+              });
+            }
+          });
+        });
+
+        viewport.appendChild(el);
+        if (key) {
+          activeMap.set(key, { el, count: 1, dismiss, resetTimer, updateBadge });
+        }
+        startTimer();
+        updateTelemetry();
+
+        return { dismiss };
+      }
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.variant;
+          const p = presets[v] || presets.info;
+          createToast({
+            key: p.key,
+            type: v,
+            glyph: p.glyph,
+            title: p.title,
+            message: p.message,
+            actions: p.actions,
+            duration: 5000
+          });
+        });
+      });
+
+      burstBtn.addEventListener('click', () => {
+        const order = ['info', 'warning', 'error', 'success'];
+        order.forEach((variant, idx) => {
+          setTimeout(() => {
+            const p = presets[variant];
+            createToast({
+              key: `${p.key}-burst-${idx}`,
+              type: variant,
+              glyph: p.glyph,
+              title: p.title,
+              message: p.message,
+              actions: p.actions,
+              duration: 5500
+            });
+          }, idx * 140);
+        });
+      });
+
+      purgeBtn.addEventListener('click', () => {
+        viewport.querySelectorAll('.t6-item').forEach((item) => {
+          if (typeof item._dismiss === 'function') item._dismiss();
+        });
+      });
+
+      posSelect.addEventListener('change', (e) => {
+        viewport.dataset.position = e.target.value;
+      });
+
+      stackSelect.addEventListener('change', (e) => {
+        viewport.dataset.stackMode = e.target.value;
+      });
+
+      root.showToast = createToast;
+    })();
+  </script>
+</div>

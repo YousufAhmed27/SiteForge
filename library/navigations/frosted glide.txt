@@ -1,0 +1,524 @@
+<div id="Navigation-1">
+    <style>
+        /* ==========================================================================
+           CSS Custom Properties & Design Tokens
+           ========================================================================== */
+        #Navigation-1 {
+            --bg-body: #f8fafc;
+            --bg-nav: rgba(255, 255, 255, 0.85);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-subtle: #eff6ff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --nav-height: 72px;
+            --transition-speed: 0.3s;
+            --transition-ease: cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Automatic Dark Mode Adaptation */
+        @media (prefers-color-scheme: dark) {
+            #Navigation-1 {
+                --bg-body: #090d16;
+                --bg-nav: rgba(15, 23, 42, 0.85);
+                --text-primary: #f8fafc;
+                --text-secondary: #94a3b8;
+                --accent-color: #3b82f6;
+                --accent-hover: #60a5fa;
+                --accent-subtle: rgba(59, 130, 246, 0.15);
+                --border-color: #1e293b;
+                --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+                --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        /* ==========================================================================
+        Navigation Bar Styles
+        ========================================================================== */
+        #Navigation-1 .navbar {
+            font-family: var(--font-sans);
+            height: var(--nav-height);
+            background-color: var(--bg-nav);
+            border-bottom: 1px solid var(--border-color);
+            transition: box-shadow var(--transition-speed) var(--transition-ease),
+                background-color var(--transition-speed) var(--transition-ease);
+        }
+
+        #Navigation-1 .nav-container {
+            max-width: 1200px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Brand Logo */
+        #Navigation-1 .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.025em;
+            z-index: 1001;
+            border-radius: 8px;
+            padding: 0.25rem;
+            transition: opacity 0.2s ease;
+        }
+
+        #Navigation-1 .nav-brand:hover {
+            opacity: 0.85;
+        }
+
+        #Navigation-1 .nav-brand:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        #Navigation-1 .brand-icon {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, var(--accent-color), #6366f1);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Desktop Navigation Menu */
+        #Navigation-1 .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        #Navigation-1 .nav-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 0.95rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: color 0.2s var(--transition-ease),
+                background-color 0.2s var(--transition-ease);
+        }
+
+        #Navigation-1 .nav-link:hover {
+            color: var(--text-primary);
+            background-color: var(--accent-subtle);
+        }
+
+        #Navigation-1 .nav-link:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* Active Link State & Animated Indicator */
+        #Navigation-1 .nav-link.active {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        #Navigation-1 .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            border-radius: 999px;
+            transform: translateX(-50%);
+            transition: width var(--transition-speed) var(--transition-ease);
+        }
+
+        #Navigation-1 .nav-link.active::after {
+            width: calc(100% - 1.9rem);
+        }
+
+        /* Mobile Hamburger Toggle Button */
+        #Navigation-1 .nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 44px;
+            height: 44px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            z-index: 1001;
+            gap: 5px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        #Navigation-1 .nav-toggle:hover {
+            background-color: var(--accent-subtle);
+        }
+
+        #Navigation-1 .nav-toggle:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        #Navigation-1 .hamburger-line {
+            width: 22px;
+            height: 2px;
+            background-color: var(--text-primary);
+            border-radius: 2px;
+            transition: transform var(--transition-speed) var(--transition-ease),
+                opacity var(--transition-speed) var(--transition-ease);
+            transform-origin: center;
+        }
+
+        /* Hamburger to 'X' Animation */
+        #Navigation-1 .nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        #Navigation-1 .nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        #Navigation-1 .nav-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ==========================================================================
+           Responsive Mobile Drawer Styles
+           ========================================================================== */
+        @media (max-width: 768px) {
+            #Navigation-1 .nav-toggle {
+                display: flex;
+            }
+
+            #Navigation-1 .nav-menu {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                background-color: var(--bg-nav);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border-bottom: 1px solid var(--border-color);
+                padding: 1rem 1.5rem 1.5rem;
+                gap: 0.375rem;
+                box-shadow: var(--shadow-md);
+                z-index: 1000;
+
+                /* Smooth Slide & Fade Transition */
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-12px);
+                transition: opacity var(--transition-speed) var(--transition-ease),
+                    transform var(--transition-speed) var(--transition-ease),
+                    visibility var(--transition-speed) var(--transition-ease);
+            }
+
+            #Navigation-1 .nav-menu.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            #Navigation-1 .nav-link {
+                padding: 0.85rem 1rem;
+                font-size: 1rem;
+                border-radius: 10px;
+                justify-content: flex-start;
+            }
+
+            #Navigation-1 .nav-link.active {
+                background-color: var(--accent-subtle);
+            }
+
+            /* Left-aligned vertical pill indicator for mobile active link */
+            #Navigation-1 .nav-link::after {
+                bottom: auto;
+                left: 0;
+                top: 50%;
+                width: 3px;
+                height: 0;
+                transform: translateY(-50%);
+                transition: height var(--transition-speed) var(--transition-ease);
+            }
+
+            #Navigation-1 .nav-link.active::after {
+                width: 3px;
+                height: 60%;
+            }
+        }
+
+        /* Backdrop Overlay for Mobile Menu */
+        #Navigation-1 .nav-backdrop {
+            position: fixed;
+            /* inset: 0; */
+            background-color: rgba(15, 23, 42, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            transition: opacity var(--transition-speed) var(--transition-ease),
+                visibility var(--transition-speed) var(--transition-ease);
+        }
+
+        #Navigation-1 .nav-backdrop.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        /* ==========================================================================
+           Remove this part this acts like media query using class
+           ========================================================================== */
+        #Navigation-1 {
+            width: 100%;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        #Navigation-1.is_mobile {
+            width: 768px;
+        }
+
+        #Navigation-1.is_mobile .nav-toggle {
+            display: flex;
+        }
+
+        #Navigation-1.is_mobile .nav-menu {
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            align-items: stretch;
+            background-color: var(--bg-nav);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.5rem 1.5rem;
+            gap: 0.375rem;
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            /* Smooth Slide & Fade Transition */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px);
+            transition: opacity var(--transition-speed) var(--transition-ease),
+                transform var(--transition-speed) var(--transition-ease),
+                visibility var(--transition-speed) var(--transition-ease);
+        }
+
+        #Navigation-1.is_mobile .nav-menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #Navigation-1.is_mobile .nav-link {
+            padding: 0.85rem 1rem;
+            font-size: 1rem;
+            border-radius: 10px;
+            justify-content: flex-start;
+        }
+
+        #Navigation-1.is_mobile .nav-link.active {
+            background-color: var(--accent-subtle);
+        }
+
+        /* Left-aligned vertical pill indicator for mobile active link */
+        #Navigation-1.is_mobile .nav-link::after {
+            bottom: auto;
+            left: 0;
+            top: 50%;
+            width: 3px;
+            height: 0;
+            transform: translateY(-50%);
+            transition: height var(--transition-speed) var(--transition-ease);
+        }
+
+        #Navigation-1.is_mobile .nav-link.active::after {
+            width: 3px;
+            height: 60%;
+        }
+    </style>
+
+    <!-- Mobile Backdrop Overlay -->
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar" id="navbar">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <!-- Brand Logo -->
+            <a class="nav-brand" data-link="Home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </span>
+                <span>Veloce</span>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button type="button" class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false"
+                aria-label="Toggle navigation menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <ul class="nav-menu" id="navMenu" role="menubar">
+                <li role="none">
+                    <a class="nav-link active" role="menuitem" aria-current="page" data-link="Home">Home</a>
+                </li>
+
+                <li role="none">
+                    <a class="nav-link" role="menuitem" data-link="Features">Features</a>
+                </li>
+
+                <li role="none">
+                    <a class="nav-link" role="menuitem" data-link="Solutions">Solutions</a>
+                </li>
+
+                <li role="none">
+                    <a class="nav-link" role="menuitem" data-link="Pricing">Pricing</a>
+                </li>
+
+                <li role="none">
+                    <a class="nav-link" role="menuitem" data-link="About">About</a>
+                </li>
+
+                <li role="none">
+                    <a class="nav-link" role="menuitem" data-link="Contact">Contact</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <script>
+        /**
+         * Vanilla JS Navigation Controller
+         * Handles mobile menu toggling, active link state transitions,
+         * keyboard accessibility (Escape key), and viewport resize cleanup.
+         */
+        // document.addEventListener('DOMContentLoaded', () => {
+        try {
+            const Navigation1 = document.querySelector("#Navigation-1");
+            const navbar = Navigation1.querySelector('#navbar');
+            const navToggle = Navigation1.querySelector('#navToggle');
+            const navMenu = Navigation1.querySelector('#navMenu');
+            const navBackdrop = Navigation1.querySelector('#navBackdrop');
+            const navLinks = Navigation1.querySelectorAll('.nav-link');
+            const brandLink = Navigation1.querySelector('.nav-brand');
+
+            const MOBILE_BREAKPOINT = 768;
+
+            /**
+             * Opens or closes the mobile navigation drawer
+             * @param {boolean} forceState - Optional explicit state
+             */
+            function toggleMenu(forceState) {
+                const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+                const nextState = typeof forceState === 'boolean' ? forceState : !isExpanded;
+
+                navToggle.setAttribute('aria-expanded', String(nextState));
+                navMenu.classList.toggle('open', nextState);
+                navBackdrop.classList.toggle('visible', nextState);
+
+                // Prevent background scroll when mobile menu is open
+                document.body.style.overflow = nextState ? 'hidden' : '';
+            }
+
+            /**
+             * Updates the active link indicator and ARIA attributes
+             * @param {HTMLElement} targetLink - The clicked navigation link element
+             */
+            function setActiveLink(targetLink) {
+                navLinks.forEach((link) => {
+                    link.classList.remove('active');
+                    link.removeAttribute('aria-current');
+                });
+
+                targetLink.classList.add('active');
+                targetLink.setAttribute('aria-current', 'page');
+            }
+
+            // Toggle button click event
+            navToggle.addEventListener('click', () => toggleMenu());
+            // Close menu when clicking outside on the backdrop
+            navBackdrop.addEventListener('click', () => toggleMenu(false));
+
+            // Handle navigation link clicks
+            navLinks.forEach((link) => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    setActiveLink(link);
+
+                    // Automatically close mobile menu after selecting a link
+                    if (window.innerWidth <= MOBILE_BREAKPOINT) {
+                        toggleMenu(false);
+                    }
+                });
+            });
+
+            // Brand logo resets active state to Home
+            if (brandLink) {
+                brandLink.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const homeLink = Navigation1.querySelector('.nav-link[data-link="Home"]');
+                    if (homeLink) {
+                        setActiveLink(homeLink);
+                    }
+                    if (window.innerWidth <= MOBILE_BREAKPOINT) {
+                        toggleMenu(false);
+                    }
+                });
+            }
+
+            // Close mobile menu on Escape key press
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && navMenu.classList.contains('open')) {
+                    toggleMenu(false);
+                    navToggle.focus();
+                }
+            });
+
+            // Reset mobile menu state if window resizes above mobile breakpoint
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > MOBILE_BREAKPOINT && navMenu.classList.contains('open')) {
+                    toggleMenu(false);
+                }
+            });
+
+            // Add subtle elevation shadow when scrolling
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 10);
+            }, { passive: true });
+
+        } catch (error) {
+            console.error('Navigation initialization error:', error);
+        }
+        // });
+    </script>
+</div>

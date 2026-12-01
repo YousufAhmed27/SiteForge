@@ -1,0 +1,256 @@
+<div id="Hex-Honeycomb-Loader" class="loading" role="status" aria-live="polite" aria-label="Loading Hex Honeycomb">
+    <style>
+        /* ==========================================================================
+    HEX HONEYCOMB LOADER - SCOPED STYLES
+    ========================================================================== */
+        #Hex-Honeycomb-Loader {
+            --hive-dark: #17120b;
+            --hive-amber: #f59e0b;
+            --hive-gold: #fde047;
+            --hive-wax: #78350f;
+            --text-honey: #fef3c7;
+            --text-muted: #a88b5c;
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 420px;
+            padding: 40px 24px;
+            box-sizing: border-box;
+            background: radial-gradient(circle at 50% 45%, #2b1d0c 0%, var(--hive-dark) 80%);
+            color: var(--text-honey);
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            border-radius: 16px;
+            border: 1px solid rgba(245, 158, 11, 0.24);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #Hex-Honeycomb-Loader *,
+        #Hex-Honeycomb-Loader *::before,
+        #Hex-Honeycomb-Loader *::after {
+            box-sizing: border-box;
+        }
+
+        /* Hexagonal Cluster Stage */
+        #Hex-Honeycomb-Loader .hhl-cluster {
+            position: relative;
+            width: 190px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            cursor: pointer;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-hex {
+            position: absolute;
+            width: 52px;
+            height: 58px;
+            background: var(--hive-wax);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: hhl-hex-ignite 1.8s ease-in-out infinite;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-hex-center {
+            transform: translate(0, 0);
+            animation-delay: 0s;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-hex-top {
+            transform: translate(0, -54px);
+            animation-delay: 0.2s;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-hex-bot {
+            transform: translate(0, 54px);
+            animation-delay: 0.4s;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-hex-tl {
+            transform: translate(-47px, -27px);
+            animation-delay: 0.6s;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-hex-tr {
+            transform: translate(47px, -27px);
+            animation-delay: 0.8s;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-hex-bl {
+            transform: translate(-47px, 27px);
+            animation-delay: 1.0s;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-hex-br {
+            transform: translate(47px, 27px);
+            animation-delay: 1.2s;
+        }
+
+        /* Caption */
+        #Hex-Honeycomb-Loader .hhl-caption {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        #Hex-Honeycomb-Loader .hhl-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--hive-gold);
+        }
+
+        #Hex-Honeycomb-Loader .hhl-cells {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* Pause State */
+        #Hex-Honeycomb-Loader.pause,
+        #Hex-Honeycomb-Loader.pause *,
+        #Hex-Honeycomb-Loader.pause *::before,
+        #Hex-Honeycomb-Loader.pause *::after {
+            animation-play-state: paused !important;
+            transition: none !important;
+        }
+
+        #Hex-Honeycomb-Loader.pause .hhl-cluster {
+            cursor: default;
+        }
+
+        #Hex-Honeycomb-Loader.pause .hhl-title {
+            color: var(--hive-amber);
+        }
+
+        /* Keyframes */
+        @keyframes hhl-hex-ignite {
+
+            0%,
+            100% {
+                background: var(--hive-wax);
+                filter: scale(0.92);
+            }
+
+            40% {
+                background: linear-gradient(135deg, var(--hive-gold), var(--hive-amber));
+                filter: scale(1.06) drop-shadow(0 0 10px rgba(245, 158, 11, 0.65));
+            }
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 640px) {
+            #Hex-Honeycomb-Loader {
+                min-height: 350px;
+                padding: 32px 16px;
+                border-radius: 12px;
+            }
+
+            #Hex-Honeycomb-Loader .hhl-cluster {
+                transform: scale(0.84);
+                margin-bottom: 16px;
+            }
+        }
+
+        /* ==========================================================================
+    MOBILE PREVIEW MIRROR (.is_mobile)
+    ========================================================================== */
+        #Hex-Honeycomb-Loader {
+            width: 100%;
+            position: relative;
+        }
+
+        #Hex-Honeycomb-Loader.is_mobile {
+            min-height: 350px;
+            padding: 32px 16px;
+            border-radius: 12px;
+        }
+
+        #Hex-Honeycomb-Loader.is_mobile .hhl-cluster {
+            transform: scale(0.84);
+            margin-bottom: 16px;
+        }
+    </style>
+
+    <div class="hhl-cluster" title="Click to toggle pause">
+        <div class="hhl-hex hhl-hex-center"></div>
+        <div class="hhl-hex hhl-hex-top"></div>
+        <div class="hhl-hex hhl-hex-bot"></div>
+        <div class="hhl-hex hhl-hex-tl"></div>
+        <div class="hhl-hex hhl-hex-tr"></div>
+        <div class="hhl-hex hhl-hex-bl"></div>
+        <div class="hhl-hex hhl-hex-br"></div>
+    </div>
+
+    <div class="hhl-caption">
+        <div class="hhl-title">CHARGING CELLS</div>
+        <div class="hhl-cells">NODES <span class="hhl-active">07</span>/07 &bull; NECTAR GRID</div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('#Hex-Honeycomb-Loader');
+            if (!root) return;
+
+            const titleEl = root.querySelector('.hhl-title');
+            const activeEl = root.querySelector('.hhl-active');
+            const clusterEl = root.querySelector('.hhl-cluster');
+
+            let activeCount = 7;
+            let timerId = null;
+
+            function isPaused() {
+                return root.classList.contains('pause');
+            }
+
+            function render() {
+                if (titleEl) {
+                    titleEl.textContent = isPaused() ? 'CELLS DORMANT' : 'CHARGING CELLS';
+                }
+                if (activeEl) {
+                    activeEl.textContent = String(activeCount).padStart(2, '0');
+                }
+            }
+
+            function schedule() {
+                if (timerId) window.clearTimeout(timerId);
+                if (isPaused()) return;
+                timerId = window.setTimeout(() => {
+                    if (isPaused()) return;
+                    activeCount = activeCount === 7 ? 5 : activeCount + 1;
+                    render();
+                    schedule();
+                }, 450);
+            }
+
+            const observer = new MutationObserver(() => {
+                render();
+                if (isPaused()) {
+                    if (timerId) window.clearTimeout(timerId);
+                } else {
+                    schedule();
+                }
+            });
+
+            observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+            if (clusterEl) {
+                clusterEl.addEventListener('click', () => {
+                    root.classList.toggle('pause');
+                });
+            }
+
+            render();
+            schedule();
+        })();
+    </script>
+</div>

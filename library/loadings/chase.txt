@@ -1,0 +1,45 @@
+<div class="loading" id="Chase">
+    <style>
+        @keyframes Basic {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading#Chase.pause,
+        .loading#Chase.pause::after,
+        .loading#Chase.pause::before {
+            animation-play-state: paused;
+        }
+
+        .loading#Chase {
+            --back: rgb(36, 64, 185);
+            --select: #6b85a5;
+            --dim: 20px;
+
+            width: var(--dim);
+            height: var(--dim);
+            border-radius: 50%;
+            border: 5px solid var(--back);
+            position: relative;
+        }
+
+        .loading#Chase::before,
+        .loading#Chase::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            translate: -50% -50%;
+            width: calc(var(--dim) * 0.5);
+            height: calc(var(--dim) * 0.5);
+            border-radius: 50%;
+            box-shadow: 0px calc(var(--dim) * -1.15) 0 0 var(--back);
+            animation: Basic 1s infinite;
+        }
+
+        .loading#Chase::after {
+            animation-delay: 0.6s;
+        }
+    </style>
+</div>

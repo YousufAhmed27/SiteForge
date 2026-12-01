@@ -1,0 +1,458 @@
+<section id="FaqAccordionVault">
+  <style>
+    /* ==========================================================================
+       SiteForge Component: FaqAccordionVault
+       Customizable Design Tokens (Edit these variables to theme the component)
+       ========================================================================== */
+    #FaqAccordionVault {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-active: #faf7f2;
+      --border: rgba(28, 25, 23, 0.12);
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #1e3a2f;
+      --accent-warm: #c2410c;
+      --radius: 16px;
+      --padding-y: clamp(3.5rem, 7vw, 6.5rem);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+
+      position: relative;
+      width: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      padding: var(--padding-y) 1.5rem;
+      isolation: isolate;
+    }
+
+    /* Scoped Reset */
+    #FaqAccordionVault,
+    #FaqAccordionVault *,
+    #FaqAccordionVault *::before,
+    #FaqAccordionVault *::after {
+      box-sizing: border-box;
+    }
+
+    /* Main Centered Container */
+    #FaqAccordionVault .sf-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    /* Left Sticky / Intro Column */
+    #FaqAccordionVault .sf-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #FaqAccordionVault .sf-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-warm);
+      margin-bottom: 0.85rem;
+    }
+
+    #FaqAccordionVault .sf-title {
+      margin: 0 0 1rem 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    #FaqAccordionVault .sf-subtitle {
+      margin: 0 0 1.75rem 0;
+      font-size: clamp(0.95rem, 1.25vw, 1.06rem);
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    #FaqAccordionVault .sf-support-card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 4px);
+      padding: 1.25rem;
+    }
+
+    #FaqAccordionVault .sf-support-title {
+      margin: 0 0 0.35rem 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    #FaqAccordionVault .sf-support-copy {
+      margin: 0 0 1rem 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    #FaqAccordionVault .sf-support-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    #FaqAccordionVault .sf-support-btn:hover {
+      background-color: #142820;
+      transform: translateY(-1px);
+    }
+
+    /* Right Column: Category Filter + Accordion List */
+    #FaqAccordionVault .sf-faq-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #FaqAccordionVault .sf-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    #FaqAccordionVault .sf-filter-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #FaqAccordionVault .sf-filter-btn[aria-pressed="true"] {
+      background-color: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+
+    #FaqAccordionVault .sf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    #FaqAccordionVault .sf-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 4px);
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    #FaqAccordionVault .sf-item.is-hidden {
+      display: none;
+    }
+
+    #FaqAccordionVault .sf-item.is-open {
+      background-color: var(--surface-active);
+      border-color: rgba(28, 25, 23, 0.28);
+    }
+
+    #FaqAccordionVault .sf-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.35rem;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    #FaqAccordionVault .sf-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text);
+      transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    #FaqAccordionVault .sf-item.is-open .sf-icon {
+      transform: rotate(45deg);
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    #FaqAccordionVault .sf-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    #FaqAccordionVault .sf-item.is-open .sf-panel {
+      grid-template-rows: 1fr;
+    }
+
+    #FaqAccordionVault .sf-panel-inner {
+      overflow: hidden;
+    }
+
+    #FaqAccordionVault .sf-answer {
+      margin: 0;
+      padding: 0 1.35rem 1.25rem 1.35rem;
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 900px) {
+      #FaqAccordionVault .sf-container {
+        grid-template-columns: 1fr;
+      }
+
+      #FaqAccordionVault .sf-support-card {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 540px) {
+      #FaqAccordionVault {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      #FaqAccordionVault .sf-trigger {
+        padding: 1rem;
+        font-size: 0.92rem;
+      }
+
+      #FaqAccordionVault .sf-answer {
+        padding: 0 1rem 1.05rem 1rem;
+        font-size: 0.86rem;
+      }
+    }
+
+    /* ==========================================================================
+       Media class
+       ========================================================================== */
+    #FaqAccordionVault.is_mobile .sf-container {
+      max-width: 680px;
+      grid-template-columns: 1fr;
+    }
+
+    #FaqAccordionVault.is_mobile .sf-support-card {
+      max-width: 100%;
+    }
+
+    #FaqAccordionVault.is_mobile {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    #FaqAccordionVault.is_mobile .sf-trigger {
+      padding: 1rem;
+      font-size: 0.92rem;
+    }
+
+    #FaqAccordionVault.is_mobile .sf-answer {
+      padding: 0 1rem 1.05rem 1rem;
+      font-size: 0.86rem;
+    }
+  </style>
+
+  <div class="sf-container">
+    <!-- Left Column -->
+    <div class="sf-intro">
+      <span class="sf-kicker">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <span>Customer Answers</span>
+      </span>
+
+      <h2 class="sf-title">
+        Common questions, clear answers.
+      </h2>
+
+      <p class="sf-subtitle">
+        Everything you need to know about hide sourcing, custom monogramming, international shipping, and our lifetime stitch warranty.
+      </p>
+
+      <div class="sf-support-card">
+        <h3 class="sf-support-title">Still have a question?</h3>
+        <p class="sf-support-copy">Our studio specialists reply within one business day on sizing, gift notes, and bulk orders.</p>
+        <a class="sf-support-btn">
+          <span>Message Studio Support</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="sf-faq-col">
+      <div class="sf-filters" role="group" aria-label="Filter FAQ by Topic">
+        <button type="button" class="sf-filter-btn" aria-pressed="true" data-filter="all">All Questions</button>
+        <button type="button" class="sf-filter-btn" aria-pressed="false" data-filter="craft">Materials &amp; Care</button>
+        <button type="button" class="sf-filter-btn" aria-pressed="false" data-filter="shipping">Shipping &amp; Returns</button>
+      </div>
+
+      <div class="sf-list">
+        <div class="sf-item is-open" data-category="craft">
+          <button type="button" class="sf-trigger" aria-expanded="true">
+            <span>How does vegetable-tanned leather age over time?</span>
+            <span class="sf-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="sf-panel">
+            <div class="sf-panel-inner">
+              <p class="sf-answer">
+                Unlike plastic-coated splits, full-grain vegetable-tanned hides absorb natural oils from your hands and environment, developing a rich, glossy patina and subtle creases unique to your journeys.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-item" data-category="craft">
+          <button type="button" class="sf-trigger" aria-expanded="false">
+            <span>What does the Lifetime Stitch Guarantee cover?</span>
+            <span class="sf-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="sf-panel">
+            <div class="sf-panel-inner">
+              <p class="sf-answer">
+                If saddle stitching, solid brass hardware, or seam bindings fail during normal everyday carry, we repair or replace the piece free of charge at our workshop.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-item" data-category="shipping">
+          <button type="button" class="sf-trigger" aria-expanded="false">
+            <span>Do you offer free shipping and hassle-free returns?</span>
+            <span class="sf-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="sf-panel">
+            <div class="sf-panel-inner">
+              <p class="sf-answer">
+                Orders over $150 ship free with insured tracking, and unmonogrammed items can be returned or exchanged within 30 days of delivery using our prepaid label.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-item" data-category="shipping">
+          <button type="button" class="sf-trigger" aria-expanded="false">
+            <span>Can I add custom initials before checkout?</span>
+            <span class="sf-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="sf-panel">
+            <div class="sf-panel-inner">
+              <p class="sf-answer">
+                Yes—blind or gold-foil debossing of up to four characters is available on select tags and interior pockets, adding roughly one business day prior to dispatch.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById('FaqAccordionVault');
+      if (!root) return;
+
+      // 1. Accordion Toggle
+      const triggers = root.querySelectorAll('.sf-trigger');
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.sf-item');
+          if (!item) return;
+          const isOpen = item.classList.contains('is-open');
+          item.classList.toggle('is-open', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      // 2. Category Filter
+      const filterBtns = root.querySelectorAll('.sf-filter-btn');
+      const items = root.querySelectorAll('.sf-item');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const category = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+
+          items.forEach((item) => {
+            const itemCat = item.getAttribute('data-category');
+            const show = category === 'all' || itemCat === category;
+            item.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+    })();
+  </script>
+</section>

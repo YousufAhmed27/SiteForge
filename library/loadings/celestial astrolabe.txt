@@ -1,0 +1,309 @@
+<div id="Celestial-Astrolabe-Loader" class="loading" role="status" aria-live="polite"
+    aria-label="Loading Celestial Astrolabe">
+    <style>
+        /* ==========================================================================
+    CELESTIAL ASTROLABE LOADER - SCOPED STYLES
+    ========================================================================== */
+        #Celestial-Astrolabe-Loader {
+            --obsidian-bg: #120f17;
+            --indigo-glow: #251d3a;
+            --brass-gold: #eab308;
+            --brass-bright: #fef08a;
+            --copper-rose: #f97316;
+            --parchment-text: #fefce8;
+            --muted-bronze: #a1885f;
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 460px;
+            padding: 40px 24px;
+            box-sizing: border-box;
+            background: radial-gradient(circle at 50% 45%, var(--indigo-glow) 0%, var(--obsidian-bg) 78%);
+            color: var(--parchment-text);
+            font-family: Georgia, "Times New Roman", serif;
+            border-radius: 16px;
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #Celestial-Astrolabe-Loader *,
+        #Celestial-Astrolabe-Loader *::before,
+        #Celestial-Astrolabe-Loader *::after {
+            box-sizing: border-box;
+        }
+
+        /* Astrolabe Mechanical Stage */
+        #Celestial-Astrolabe-Loader .cal-orrery {
+            position: relative;
+            width: 230px;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            cursor: pointer;
+        }
+
+        /* Rotating Octagonal Brass Frame */
+        #Celestial-Astrolabe-Loader .cal-octagon-outer {
+            position: absolute;
+            width: 204px;
+            height: 204px;
+            border: 2px solid var(--brass-gold);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            background: rgba(234, 179, 8, 0.04);
+            animation: cal-rotate-cw 18s linear infinite;
+        }
+
+        /* Counter-Rotating Diamond Star Frame */
+        #Celestial-Astrolabe-Loader .cal-diamond-mid {
+            position: absolute;
+            width: 148px;
+            height: 148px;
+            border: 1.5px solid var(--copper-rose);
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.25);
+            animation: cal-rotate-ccw 10s linear infinite;
+        }
+
+        #Celestial-Astrolabe-Loader .cal-diamond-mid::after {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border: 1px dashed rgba(254, 240, 138, 0.55);
+            transform: rotate(45deg);
+        }
+
+        /* Orbiting Planet Nodes */
+        #Celestial-Astrolabe-Loader .cal-planet-track {
+            position: absolute;
+            width: 184px;
+            height: 184px;
+            border-radius: 50%;
+            border: 1px dotted rgba(234, 179, 8, 0.4);
+            animation: cal-rotate-cw 6.5s linear infinite;
+        }
+
+        #Celestial-Astrolabe-Loader .cal-planet-moon {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle at 35% 35%, #ffffff, var(--brass-gold));
+            box-shadow: 0 0 12px var(--brass-gold);
+        }
+
+        #Celestial-Astrolabe-Loader .cal-planet-amber {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            background: var(--copper-rose);
+            box-shadow: 0 0 10px var(--copper-rose);
+        }
+
+        /* Central Solar Starburst */
+        #Celestial-Astrolabe-Loader .cal-sun-core {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            background: radial-gradient(circle, var(--brass-bright) 0%, var(--brass-gold) 65%, var(--copper-rose) 100%);
+            clip-path: polygon(50% 0%, 63% 32%, 98% 35%, 71% 57%,
+                    79% 91%, 50% 72%, 21% 91%, 29% 57%,
+                    2% 35%, 37% 32%);
+            animation: cal-sun-breathe 3s ease-in-out infinite;
+        }
+
+        /* Engraving Caption */
+        #Celestial-Astrolabe-Loader .cal-caption {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            text-align: center;
+        }
+
+        #Celestial-Astrolabe-Loader .cal-heading {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--brass-bright);
+        }
+
+        #Celestial-Astrolabe-Loader .cal-ephemeris {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--muted-bronze);
+            letter-spacing: 0.06em;
+        }
+
+        /* Pause State */
+        #Celestial-Astrolabe-Loader.pause,
+        #Celestial-Astrolabe-Loader.pause *,
+        #Celestial-Astrolabe-Loader.pause *::before,
+        #Celestial-Astrolabe-Loader.pause *::after {
+            animation-play-state: paused !important;
+            transition: none !important;
+        }
+
+        #Celestial-Astrolabe-Loader.pause .cal-orrery {
+            cursor: default;
+        }
+
+        #Celestial-Astrolabe-Loader.pause .cal-heading {
+            color: var(--copper-rose);
+        }
+
+        /* Keyframes */
+        @keyframes cal-rotate-cw {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes cal-rotate-ccw {
+            0% {
+                transform: rotate(360deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes cal-sun-breathe {
+
+            0%,
+            100% {
+                transform: scale(0.92) rotate(0deg);
+                filter: brightness(0.95);
+            }
+
+            50% {
+                transform: scale(1.12) rotate(18deg);
+                filter: brightness(1.25);
+            }
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 640px) {
+            #Celestial-Astrolabe-Loader {
+                min-height: 380px;
+                padding: 32px 16px;
+                border-radius: 12px;
+            }
+
+            #Celestial-Astrolabe-Loader .cal-orrery {
+                transform: scale(0.84);
+                margin-bottom: 18px;
+            }
+        }
+
+        /* ==========================================================================
+    MOBILE PREVIEW MIRROR (.is_mobile)
+    ========================================================================== */
+        #Celestial-Astrolabe-Loader {
+            width: 100%;
+            position: relative;
+        }
+
+        #Celestial-Astrolabe-Loader.is_mobile {
+            min-height: 380px;
+            padding: 32px 16px;
+            border-radius: 12px;
+        }
+
+        #Celestial-Astrolabe-Loader.is_mobile .cal-orrery {
+            transform: scale(0.84);
+            margin-bottom: 18px;
+        }
+    </style>
+
+    <div class="cal-orrery" title="Click to toggle pause">
+        <div class="cal-octagon-outer"></div>
+        <div class="cal-diamond-mid"></div>
+        <div class="cal-planet-track">
+            <span class="cal-planet-moon"></span>
+            <span class="cal-planet-amber"></span>
+        </div>
+        <div class="cal-sun-core"></div>
+    </div>
+
+    <div class="cal-caption">
+        <div class="cal-heading">ALIGNING MERIDIANS</div>
+        <div class="cal-ephemeris">Arc <span class="cal-arc">000</span>&deg; &mdash; Celestial Ephemeris</div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('#Celestial-Astrolabe-Loader');
+            if (!root) return;
+
+            const headingEl = root.querySelector('.cal-heading');
+            const arcEl = root.querySelector('.cal-arc');
+            const orreryEl = root.querySelector('.cal-orrery');
+
+            let degrees = 0;
+            let timerId = null;
+
+            function isPaused() {
+                return root.classList.contains('pause');
+            }
+
+            function render() {
+                if (headingEl) {
+                    headingEl.textContent = isPaused() ? 'ASTROLABE LOCKED' : 'ALIGNING MERIDIANS';
+                }
+                if (arcEl) {
+                    arcEl.textContent = String(degrees).padStart(3, '0');
+                }
+            }
+
+            function schedule() {
+                if (timerId) window.clearTimeout(timerId);
+                if (isPaused()) return;
+                timerId = window.setTimeout(() => {
+                    if (isPaused()) return;
+                    degrees = (degrees + 3) % 360;
+                    render();
+                    schedule();
+                }, 120);
+            }
+
+            const observer = new MutationObserver(() => {
+                render();
+                if (isPaused()) {
+                    if (timerId) window.clearTimeout(timerId);
+                } else {
+                    schedule();
+                }
+            });
+
+            observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+            if (orreryEl) {
+                orreryEl.addEventListener('click', () => {
+                    root.classList.toggle('pause');
+                });
+            }
+
+            render();
+            schedule();
+        })();
+    </script>
+</div>

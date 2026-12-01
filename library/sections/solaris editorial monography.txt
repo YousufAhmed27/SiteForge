@@ -1,0 +1,485 @@
+<section id="HeroSolarisEditorial">
+  <style>
+    /* ==========================================================================
+       SiteForge Component: HeroSolarisEditorial
+       Customizable Design Tokens (Edit these variables to theme the component)
+       ========================================================================== */
+    #HeroSolarisEditorial {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-alt: #ece6d8;
+      --border: rgba(24, 24, 27, 0.14);
+      --text: #141413;
+      --muted: #57534e;
+      --accent: #c2410c;
+      --accent-secondary: #15803d;
+      --btn-text: #fff7ed;
+      --radius: 18px;
+      --padding-y: clamp(4rem, 8vw, 7rem);
+      --font-sans: Georgia, "Times New Roman", Times, serif;
+      --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      padding: var(--padding-y) 1.5rem;
+      isolation: isolate;
+    }
+
+    /* Scoped Reset */
+    #HeroSolarisEditorial,
+    #HeroSolarisEditorial *,
+    #HeroSolarisEditorial *::before,
+    #HeroSolarisEditorial *::after {
+      box-sizing: border-box;
+    }
+
+    /* Subtle Paper Grain & Decorative Frame */
+    #HeroSolarisEditorial .sf-top-rule {
+      max-width: 1200px;
+      margin: 0 auto 2.5rem auto;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    #HeroSolarisEditorial .sf-issue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Split Editorial Layout */
+    #HeroSolarisEditorial .sf-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    #HeroSolarisEditorial .sf-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #HeroSolarisEditorial .sf-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-bottom: 1rem;
+    }
+
+    #HeroSolarisEditorial .sf-headline {
+      margin: 0 0 1.4rem 0;
+      font-size: clamp(2.5rem, 5.2vw, 4.15rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    #HeroSolarisEditorial .sf-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    #HeroSolarisEditorial .sf-lead {
+      margin: 0 0 2rem 0;
+      font-family: var(--font-ui);
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    /* CTA Controls */
+    #HeroSolarisEditorial .sf-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.75rem;
+    }
+
+    #HeroSolarisEditorial .sf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.6rem;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--text);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    #HeroSolarisEditorial .sf-btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--btn-text);
+    }
+
+    #HeroSolarisEditorial .sf-btn-primary:hover {
+      transform: translateY(-2px);
+      background-color: #9a3412;
+      border-color: #9a3412;
+    }
+
+    #HeroSolarisEditorial .sf-btn-outline {
+      background-color: transparent;
+      color: var(--text);
+    }
+
+    #HeroSolarisEditorial .sf-btn-outline:hover {
+      background-color: var(--surface-alt);
+    }
+
+    /* Editorial Strip / Highlight Pillars */
+    #HeroSolarisEditorial .sf-pillars {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-ui);
+    }
+
+    #HeroSolarisEditorial .sf-pillar-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    #HeroSolarisEditorial .sf-pillar-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Right Column: Stacked Editorial Showcase Card + Interactive Mode Switcher */
+    #HeroSolarisEditorial .sf-right {
+      position: relative;
+    }
+
+    #HeroSolarisEditorial .sf-showcase {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 10px 10px 0px var(--surface-alt);
+    }
+
+    #HeroSolarisEditorial .sf-showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-ui);
+    }
+
+    #HeroSolarisEditorial .sf-mode-group {
+      display: inline-flex;
+      background-color: var(--bg);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    #HeroSolarisEditorial .sf-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #HeroSolarisEditorial .sf-mode-btn[aria-pressed="true"] {
+      background-color: var(--text);
+      color: var(--surface);
+    }
+
+    /* Archival Graphic Illustration Frame */
+    #HeroSolarisEditorial .sf-art-box {
+      position: relative;
+      border-radius: calc(var(--radius) - 6px);
+      background: linear-gradient(145deg, #fde68a 0%, #fed7aa 48%, #bbf7d0 100%);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    #HeroSolarisEditorial .sf-art-caption {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #292524;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      align-self: flex-start;
+      backdrop-filter: blur(6px);
+    }
+
+    #HeroSolarisEditorial .sf-art-quote {
+      margin: 1rem 0 0 0;
+      font-family: var(--font-sans);
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      line-height: 1.3;
+      color: #1c1917;
+      max-width: 28ch;
+    }
+
+    #HeroSolarisEditorial .sf-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    #HeroSolarisEditorial .sf-card-author {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 960px) {
+      #HeroSolarisEditorial .sf-container {
+        grid-template-columns: 1fr;
+      }
+
+      #HeroSolarisEditorial .sf-showcase {
+        max-width: 600px;
+        margin: 0 auto;
+        box-shadow: 6px 6px 0px var(--surface-alt);
+      }
+    }
+
+    @media (max-width: 600px) {
+      #HeroSolarisEditorial {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      #HeroSolarisEditorial .sf-pillars {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      #HeroSolarisEditorial .sf-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      #HeroSolarisEditorial .sf-showcase-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ==========================================================================
+       Media class
+       ========================================================================== */
+    #HeroSolarisEditorial.is_mobile .sf-container {
+      grid-template-columns: 1fr;
+    }
+
+    #HeroSolarisEditorial.is_mobile .sf-showcase {
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 6px 6px 0px var(--surface-alt);
+    }
+
+    #HeroSolarisEditorial.is_mobile {
+      padding-left: 1rem;
+      padding-right: 1rem;
+      width: 680px;
+    }
+
+    #HeroSolarisEditorial.is_mobile .sf-pillars {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    #HeroSolarisEditorial.is_mobile .sf-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    #HeroSolarisEditorial.is_mobile .sf-showcase-top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  </style>
+
+  <div class="sf-top-rule">
+    <span class="sf-issue-pill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <span>Autumn Monograph · Vol. 09</span>
+    </span>
+    <span>Slow Craft &amp; Independent Publishing</span>
+  </div>
+
+  <div class="sf-container">
+    <div class="sf-left">
+      <span class="sf-kicker">Curated Print &amp; Field Notes</span>
+      <h1 class="sf-headline">
+        Ideas worth <em>lingering</em> over in ink and paper.
+      </h1>
+      <p class="sf-lead">
+        A warm, unhurried studio journal exploring tactile design, regional architecture, and independent creative practices—published without algorithms, pop-ups, or noise.
+      </p>
+
+      <div class="sf-cta-row">
+        <a class="sf-btn sf-btn-primary">
+          <span>Subscribe to Print Edition</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a class="sf-btn sf-btn-outline">
+          <span>Browse Past Issues</span>
+        </a>
+      </div>
+
+      <div class="sf-pillars">
+        <div>
+          <span class="sf-pillar-num">140+</span>
+          <span class="sf-pillar-label">Hand-bound essays &amp; visual monographs</span>
+        </div>
+        <div>
+          <span class="sf-pillar-num">0 Ads</span>
+          <span class="sf-pillar-label">100% reader &amp; collector supported</span>
+        </div>
+        <div>
+          <span class="sf-pillar-num">48 Cities</span>
+          <span class="sf-pillar-label">Independent bookshops stocking copies</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sf-right">
+      <div class="sf-showcase">
+        <div class="sf-showcase-top">
+          <span style="font-weight: 600; font-size: 0.85rem; color: var(--text);">Featured Dispatch</span>
+          <div class="sf-mode-group" role="group" aria-label="Dispatch Spotlight Switcher">
+            <button type="button" class="sf-mode-btn" aria-pressed="true" data-dispatch="essay">Essay</button>
+            <button type="button" class="sf-mode-btn" aria-pressed="false" data-dispatch="studio">Studio</button>
+            <button type="button" class="sf-mode-btn" aria-pressed="false" data-dispatch="archive">Archive</button>
+          </div>
+        </div>
+
+        <div class="sf-art-box" data-art-surface>
+          <span class="sf-art-caption" data-art-tag>Essay · Chapter III</span>
+          <p class="sf-art-quote" data-art-text>
+            “Courtyard light changes the geometry of a room every hour; good architecture simply makes room for time.”
+          </p>
+        </div>
+
+        <div class="sf-card-footer">
+          <span class="sf-card-author" data-art-author>Nadia Al-Mansoor</span>
+          <span data-art-meta>12 min read · Offset Risograph</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById('HeroSolarisEditorial');
+      if (!root) return;
+
+      const dispatches = {
+        essay: {
+          tag: 'Essay · Chapter III',
+          text: '“Courtyard light changes the geometry of a room every hour; good architecture simply makes room for time.”',
+          author: 'Nadia Al-Mansoor',
+          meta: '12 min read · Offset Risograph',
+          gradient: 'linear-gradient(145deg, #fde68a 0%, #fed7aa 48%, #bbf7d0 100%)'
+        },
+        studio: {
+          tag: 'Studio Note · Press Room',
+          text: '“Mixing soy pigments by hand reminds us that color isn’t a hex code—it’s a physical reaction to fiber.”',
+          author: 'Henrik Lindholm',
+          meta: '7 min read · Type & Paper',
+          gradient: 'linear-gradient(145deg, #fed7aa 0%, #fecdd3 52%, #fef08a 100%)'
+        },
+        archive: {
+          tag: 'Archive · 1978–1994',
+          text: '“Pocket timetables and civic signage once carried quiet civic pride in every typographic curve.”',
+          author: 'Claire Beaumont',
+          meta: '15 min read · Visual History',
+          gradient: 'linear-gradient(145deg, #bbf7d0 0%, #bae6fd 52%, #fde68a 100%)'
+        }
+      };
+
+      const buttons = root.querySelectorAll('.sf-mode-btn');
+      const artBox = root.querySelector('[data-art-surface]');
+      const tagEl = root.querySelector('[data-art-tag]');
+      const textEl = root.querySelector('[data-art-text]');
+      const authorEl = root.querySelector('[data-art-author]');
+      const metaEl = root.querySelector('[data-art-meta]');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-dispatch');
+          const item = dispatches[key];
+          if (!item) return;
+
+          buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+
+          if (tagEl) tagEl.textContent = item.tag;
+          if (textEl) textEl.textContent = item.text;
+          if (authorEl) authorEl.textContent = item.author;
+          if (metaEl) metaEl.textContent = item.meta;
+          if (artBox) artBox.style.background = item.gradient;
+        });
+      });
+    })();
+  </script>
+</section>

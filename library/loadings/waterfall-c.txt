@@ -1,0 +1,65 @@
+<div class="loading" id="Waterfall-C">
+    <style>
+        @keyframes Waterfall {
+            0% {
+                top: -20px;
+            }
+
+            100% {
+                top: 50px;
+            }
+        }
+
+        .loading#Waterfall-C.pause,
+        .loading#Waterfall-C.pause div {
+            animation-play-state: paused;
+        }
+
+        .loading#Waterfall-C {
+            --back: rgb(36, 64, 185);
+            --select: #6b85a5;
+            --view: 50px;
+            --dim: 13px;
+
+            overflow: hidden;
+            height: var(--view);
+            display: flex;
+            gap: 5px;
+        }
+
+        .loading#Waterfall-C div {
+            width: var(--dim);
+            height: var(--dim);
+            border-radius: 50%;
+            background: var(--back);
+            animation: Waterfall 1s infinite linear;
+            position: relative;
+        }
+
+        .loading#Waterfall-C div:nth-of-type(2) {
+            animation-duration: 1.5s;
+        }
+
+        .loading#Waterfall-C div:nth-of-type(3) {
+            animation-duration: 0.7s;
+        }
+
+        .loading#Waterfall-C div:nth-of-type(4) {
+            animation-duration: 2s;
+        }
+
+        .loading#Waterfall-C div:nth-of-type(5) {
+            animation-duration: 0.5s;
+        }
+
+        .loading#Waterfall-C div:nth-of-type(6) {
+            animation-duration: 1.8s;
+        }
+    </style>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+</div>

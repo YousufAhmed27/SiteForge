@@ -1,0 +1,638 @@
+<div id="Toast-2">
+  <style>
+    #Toast-2 {
+      --t2-surface: #ffffff;
+      --t2-surface-alt: #f8fafc;
+      --t2-text-main: #0f172a;
+      --t2-text-muted: #475569;
+      --t2-border: #e2e8f0;
+      --t2-info: #2563eb;
+      --t2-info-soft: #eff6ff;
+      --t2-info-border: #bfdbfe;
+      --t2-success: #059669;
+      --t2-success-soft: #ecfdf5;
+      --t2-success-border: #a7f3d0;
+      --t2-warning: #d97706;
+      --t2-warning-soft: #fffbeb;
+      --t2-warning-border: #fde68a;
+      --t2-error: #dc2626;
+      --t2-error-soft: #fef2f2;
+      --t2-error-border: #fecaca;
+      --t2-radius: 14px;
+      --t2-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12), 0 4px 10px -3px rgba(15, 23, 42, 0.06);
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #Toast-2 *,
+    #Toast-2 *::before,
+    #Toast-2 *::after {
+      box-sizing: border-box;
+    }
+
+    /* Controls Bar Matching Crisp Glass-Light Theme */
+    #Toast-2 .t2-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--t2-surface);
+      border: 1px solid var(--t2-border);
+      border-radius: var(--t2-radius);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    #Toast-2 .t2-trigger-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #Toast-2 .t2-trigger {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--t2-border);
+      background: var(--t2-surface);
+      color: var(--t2-text-main);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    #Toast-2 .t2-trigger-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    #Toast-2 .t2-trigger:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    #Toast-2 .t2-trigger:active {
+      transform: translateY(0);
+    }
+
+    /* Variant-Matched Buttons */
+    #Toast-2 .t2-trigger[data-variant="success"] {
+      background: var(--t2-success-soft);
+      border-color: var(--t2-success-border);
+      color: var(--t2-success);
+    }
+    #Toast-2 .t2-trigger[data-variant="success"] .t2-trigger-dot {
+      background: var(--t2-success);
+    }
+    #Toast-2 .t2-trigger[data-variant="success"]:hover {
+      background: #d1fae5;
+    }
+
+    #Toast-2 .t2-trigger[data-variant="info"] {
+      background: var(--t2-info-soft);
+      border-color: var(--t2-info-border);
+      color: var(--t2-info);
+    }
+    #Toast-2 .t2-trigger[data-variant="info"] .t2-trigger-dot {
+      background: var(--t2-info);
+    }
+    #Toast-2 .t2-trigger[data-variant="info"]:hover {
+      background: #dbeafe;
+    }
+
+    #Toast-2 .t2-trigger[data-variant="warning"] {
+      background: var(--t2-warning-soft);
+      border-color: var(--t2-warning-border);
+      color: var(--t2-warning);
+    }
+    #Toast-2 .t2-trigger[data-variant="warning"] .t2-trigger-dot {
+      background: var(--t2-warning);
+    }
+    #Toast-2 .t2-trigger[data-variant="warning"]:hover {
+      background: #fef3c7;
+    }
+
+    #Toast-2 .t2-trigger[data-variant="error"] {
+      background: var(--t2-error-soft);
+      border-color: var(--t2-error-border);
+      color: var(--t2-error);
+    }
+    #Toast-2 .t2-trigger[data-variant="error"] .t2-trigger-dot {
+      background: var(--t2-error);
+    }
+    #Toast-2 .t2-trigger[data-variant="error"]:hover {
+      background: #fee2e2;
+    }
+
+    #Toast-2 .t2-pos-select {
+      appearance: none;
+      border: 1px solid var(--t2-border);
+      background: var(--t2-surface-alt);
+      color: var(--t2-text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    #Toast-2 .t2-pos-select:focus {
+      border-color: var(--t2-info);
+    }
+
+    /* Persistent All-States Showcase Inside Parent */
+    #Toast-2 .t2-showcase {
+      background: var(--t2-surface-alt);
+      border: 1px solid var(--t2-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    #Toast-2 .t2-showcase-label {
+      margin: 0 0 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--t2-text-muted);
+    }
+
+    #Toast-2 .t2-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Fixed Edge Viewport Stack */
+    #Toast-2 .t2-viewport {
+      position: fixed;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 370px;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    #Toast-2 .t2-viewport[data-position="top-right"] {
+      top: 20px;
+      right: 20px;
+      flex-direction: column-reverse;
+    }
+
+    #Toast-2 .t2-viewport[data-position="top-left"] {
+      top: 20px;
+      left: 20px;
+      flex-direction: column-reverse;
+    }
+
+    #Toast-2 .t2-viewport[data-position="bottom-right"] {
+      bottom: 20px;
+      right: 20px;
+    }
+
+    #Toast-2 .t2-viewport[data-position="bottom-left"] {
+      bottom: 20px;
+      left: 20px;
+    }
+
+    /* Individual Toast Card (Crisp Elevated Light Card + Left Accent Bar) */
+    #Toast-2 .t2-item {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 14px 16px 18px;
+      background: var(--t2-surface);
+      color: var(--t2-text-main);
+      border: 1px solid var(--t2-border);
+      border-radius: var(--t2-radius);
+      box-shadow: var(--t2-shadow);
+    }
+
+    #Toast-2 .t2-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    #Toast-2 .t2-item[data-type="success"]::before {
+      background: var(--t2-success);
+    }
+
+    #Toast-2 .t2-item[data-type="info"]::before {
+      background: var(--t2-info);
+    }
+
+    #Toast-2 .t2-item[data-type="warning"]::before {
+      background: var(--t2-warning);
+    }
+
+    #Toast-2 .t2-item[data-type="error"]::before {
+      background: var(--t2-error);
+    }
+
+    #Toast-2 .t2-showcase .t2-item {
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    #Toast-2 .t2-viewport .t2-item {
+      animation: t2SlideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #Toast-2 .t2-viewport[data-position$="left"] .t2-item {
+      animation-name: t2SlideInLeft;
+    }
+
+    #Toast-2 .t2-viewport .t2-item.is-leaving {
+      animation: t2FadeOut 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    /* Icon Pill */
+    #Toast-2 .t2-icon {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    #Toast-2 .t2-item[data-type="success"] .t2-icon {
+      background: var(--t2-success-soft);
+      color: var(--t2-success);
+    }
+
+    #Toast-2 .t2-item[data-type="info"] .t2-icon {
+      background: var(--t2-info-soft);
+      color: var(--t2-info);
+    }
+
+    #Toast-2 .t2-item[data-type="warning"] .t2-icon {
+      background: var(--t2-warning-soft);
+      color: var(--t2-warning);
+    }
+
+    #Toast-2 .t2-item[data-type="error"] .t2-icon {
+      background: var(--t2-error-soft);
+      color: var(--t2-error);
+    }
+
+    /* Content */
+    #Toast-2 .t2-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #Toast-2 .t2-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--t2-text-main);
+    }
+
+    #Toast-2 .t2-msg {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--t2-text-muted);
+    }
+
+    /* Close Button */
+    #Toast-2 .t2-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 17px;
+      line-height: 1;
+      padding: 3px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    #Toast-2 .t2-close:hover {
+      color: var(--t2-text-main);
+      background: #f1f5f9;
+    }
+
+    /* Bottom Countdown Bar */
+    #Toast-2 .t2-progress {
+      position: absolute;
+      left: 4px;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      transform-origin: left;
+    }
+
+    #Toast-2 .t2-viewport .t2-progress {
+      animation-name: t2Countdown;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+
+    #Toast-2 .t2-viewport .t2-item:hover .t2-progress {
+      animation-play-state: paused;
+    }
+
+    #Toast-2 .t2-showcase .t2-progress {
+      transform: scaleX(0.6);
+    }
+
+    #Toast-2 .t2-item[data-type="success"] .t2-progress {
+      background: var(--t2-success);
+    }
+
+    #Toast-2 .t2-item[data-type="info"] .t2-progress {
+      background: var(--t2-info);
+    }
+
+    #Toast-2 .t2-item[data-type="warning"] .t2-progress {
+      background: var(--t2-warning);
+    }
+
+    #Toast-2 .t2-item[data-type="error"] .t2-progress {
+      background: var(--t2-error);
+    }
+
+    @keyframes t2SlideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes t2SlideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes t2FadeOut {
+      from {
+        opacity: 1;
+        transform: scale(1);
+      }
+      to {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+    }
+
+    @keyframes t2Countdown {
+      from {
+        transform: scaleX(1);
+      }
+      to {
+        transform: scaleX(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      #Toast-2 .t2-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #Toast-2 .t2-viewport {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+      }
+
+      #Toast-2 .t2-viewport[data-position="top-right"],
+      #Toast-2 .t2-viewport[data-position="top-left"] {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+      }
+
+      #Toast-2 .t2-viewport[data-position="bottom-right"],
+      #Toast-2 .t2-viewport[data-position="bottom-left"] {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+  </style>
+
+  <!-- Theme-Matched Trigger Bar -->
+  <div class="t2-controls">
+    <div class="t2-trigger-group">
+      <button type="button" class="t2-trigger" data-variant="success">
+        <span class="t2-trigger-dot"></span>Success
+      </button>
+      <button type="button" class="t2-trigger" data-variant="info">
+        <span class="t2-trigger-dot"></span>Info
+      </button>
+      <button type="button" class="t2-trigger" data-variant="warning">
+        <span class="t2-trigger-dot"></span>Warning
+      </button>
+      <button type="button" class="t2-trigger" data-variant="error">
+        <span class="t2-trigger-dot"></span>Error
+      </button>
+    </div>
+
+    <select class="t2-pos-select" aria-label="Toast screen position">
+      <option value="top-right" selected>Top Right</option>
+      <option value="top-left">Top Left</option>
+      <option value="bottom-right">Bottom Right</option>
+      <option value="bottom-left">Bottom Left</option>
+    </select>
+  </div>
+
+  <!-- Persistent All-States Showcase Inside Parent -->
+  <div class="t2-showcase" aria-label="All toast states preview">
+    <p class="t2-showcase-label">All States Preview</p>
+    <div class="t2-showcase-grid">
+      <div class="t2-item" data-type="success" role="status">
+        <span class="t2-icon" aria-hidden="true">✓</span>
+        <div class="t2-body">
+          <p class="t2-title">Payment confirmed</p>
+          <p class="t2-msg">Receipt #4092 has been sent to your email.</p>
+        </div>
+        <button type="button" class="t2-close" aria-label="Sample close button">&times;</button>
+        <span class="t2-progress"></span>
+      </div>
+
+      <div class="t2-item" data-type="info" role="status">
+        <span class="t2-icon" aria-hidden="true">i</span>
+        <div class="t2-body">
+          <p class="t2-title">New version available</p>
+          <p class="t2-msg">Refresh your workspace to apply v3.2 updates.</p>
+        </div>
+        <button type="button" class="t2-close" aria-label="Sample close button">&times;</button>
+        <span class="t2-progress"></span>
+      </div>
+
+      <div class="t2-item" data-type="warning" role="status">
+        <span class="t2-icon" aria-hidden="true">!</span>
+        <div class="t2-body">
+          <p class="t2-title">Storage almost full</p>
+          <p class="t2-msg">You have used 92% of your allocated cloud quota.</p>
+        </div>
+        <button type="button" class="t2-close" aria-label="Sample close button">&times;</button>
+        <span class="t2-progress"></span>
+      </div>
+
+      <div class="t2-item" data-type="error" role="alert">
+        <span class="t2-icon" aria-hidden="true">✕</span>
+        <div class="t2-body">
+          <p class="t2-title">Export interrupted</p>
+          <p class="t2-msg">Server timed out while compiling CSV report.</p>
+        </div>
+        <button type="button" class="t2-close" aria-label="Sample close button">&times;</button>
+        <span class="t2-progress"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Edge Toast Viewport -->
+  <div class="t2-viewport" data-position="top-right" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#Toast-2');
+      if (!root) return;
+
+      const viewport = root.querySelector('.t2-viewport');
+      const posSelect = root.querySelector('.t2-pos-select');
+      const triggers = root.querySelectorAll('.t2-trigger');
+
+      const presets = {
+        success: {
+          title: 'Payment confirmed',
+          message: 'Receipt #4092 has been sent to your email.'
+        },
+        info: {
+          title: 'New version available',
+          message: 'Refresh your workspace to apply v3.2 updates.'
+        },
+        warning: {
+          title: 'Storage almost full',
+          message: 'You have used 92% of your allocated cloud quota.'
+        },
+        error: {
+          title: 'Export interrupted',
+          message: 'Server timed out while compiling CSV report.'
+        }
+      };
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function createToast({ type = 'info', title = '', message = '', duration = 4000 }) {
+        const iconMap = { info: 'i', success: '✓', warning: '!', error: '✕' };
+        const toastEl = document.createElement('div');
+        toastEl.className = 't2-item';
+        toastEl.dataset.type = type;
+        toastEl.setAttribute('role', type === 'error' ? 'alert' : 'status');
+
+        toastEl.innerHTML = `
+          <span class="t2-icon" aria-hidden="true">${iconMap[type] || 'i'}</span>
+          <div class="t2-body">
+            <p class="t2-title">${escapeHTML(title)}</p>
+            ${message ? `<p class="t2-msg">${escapeHTML(message)}</p>` : ''}
+          </div>
+          <button type="button" class="t2-close" aria-label="Dismiss notification">&times;</button>
+          <span class="t2-progress" style="animation-duration: ${duration}ms;"></span>
+        `;
+
+        let remaining = duration;
+        let startTime = Date.now();
+        let timerId = null;
+        let isDismissed = false;
+
+        function dismiss() {
+          if (isDismissed) return;
+          isDismissed = true;
+          clearTimeout(timerId);
+          toastEl.classList.add('is-leaving');
+          toastEl.addEventListener('animationend', () => toastEl.remove(), { once: true });
+        }
+
+        function startTimer() {
+          startTime = Date.now();
+          timerId = setTimeout(dismiss, remaining);
+        }
+
+        function pauseTimer() {
+          clearTimeout(timerId);
+          remaining -= Date.now() - startTime;
+        }
+
+        toastEl.addEventListener('mouseenter', pauseTimer);
+        toastEl.addEventListener('mouseleave', startTimer);
+        toastEl.querySelector('.t2-close').addEventListener('click', dismiss);
+
+        viewport.appendChild(toastEl);
+        startTimer();
+
+        return { dismiss };
+      }
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const variant = btn.dataset.variant;
+          const preset = presets[variant] || presets.info;
+          createToast({
+            type: variant,
+            title: preset.title,
+            message: preset.message,
+            duration: 4000
+          });
+        });
+      });
+
+      posSelect.addEventListener('change', (e) => {
+        viewport.dataset.position = e.target.value;
+      });
+
+      root.showToast = createToast;
+    })();
+  </script>
+</div>

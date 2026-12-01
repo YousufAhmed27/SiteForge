@@ -1,0 +1,568 @@
+<div id="Quantum-Chrono-Loader" class="loading" role="status" aria-live="polite" aria-label="Loading system">
+    <style>
+        /* ==========================================================================
+    QUANTUM CHRONO LOADER - SCOPED STYLES
+    ========================================================================== */
+        #Quantum-Chrono-Loader {
+            --bg-void: #07090f;
+            --bg-surface: #0e1320;
+            --cyan-core: #00f0ff;
+            --violet-flux: #8b5cf6;
+            --amber-spark: #f59e0b;
+            --text-primary: #f1f5f9;
+            --text-muted: #64748b;
+            --border-subtle: rgba(0, 240, 255, 0.16);
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 460px;
+            padding: 40px 24px;
+            box-sizing: border-box;
+
+            color: var(--text-primary);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #Quantum-Chrono-Loader *,
+        #Quantum-Chrono-Loader *::before,
+        #Quantum-Chrono-Loader *::after {
+            box-sizing: border-box;
+        }
+
+        /* Ambient Quantum Grid Background */
+        #Quantum-Chrono-Loader .qcl-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+            pointer-events: none;
+        }
+
+        /* Main Gyroscopic Reactor Stage */
+        #Quantum-Chrono-Loader .qcl-stage {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 900px;
+            margin-bottom: 32px;
+            cursor: pointer;
+        }
+
+        /* Orbital Rings */
+        #Quantum-Chrono-Loader .qcl-ring {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            transform-style: preserve-3d;
+        }
+
+        #Quantum-Chrono-Loader .qcl-ring-outer {
+            width: 230px;
+            height: 230px;
+            border: 1px dashed rgba(0, 240, 255, 0.35);
+            animation: qcl-spin-cw 14s linear infinite;
+        }
+
+        #Quantum-Chrono-Loader .qcl-ring-outer::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan-core);
+            box-shadow: 0 0 12px var(--cyan-core), 0 0 24px var(--cyan-core);
+            transform: translateX(-50%);
+        }
+
+        #Quantum-Chrono-Loader .qcl-ring-gyro-1 {
+            width: 192px;
+            height: 192px;
+            border: 2px solid transparent;
+            border-top-color: var(--cyan-core);
+            border-bottom-color: var(--violet-flux);
+            box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.12);
+            animation: qcl-gyro-x 4.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        #Quantum-Chrono-Loader .qcl-ring-gyro-2 {
+            width: 158px;
+            height: 158px;
+            border: 2px solid transparent;
+            border-left-color: var(--amber-spark);
+            border-right-color: var(--cyan-core);
+            animation: qcl-gyro-y 3.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+        }
+
+        #Quantum-Chrono-Loader .qcl-ring-ticks {
+            width: 126px;
+            height: 126px;
+            border: 4px dotted rgba(139, 92, 246, 0.65);
+            animation: qcl-spin-ccw 8s linear infinite;
+        }
+
+        /* Singularity Core & Morphing Tesseract */
+        #Quantum-Chrono-Loader .qcl-core-wrap {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #Quantum-Chrono-Loader .qcl-core-aura {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.45) 0%, rgba(139, 92, 246, 0.18) 55%, transparent 75%);
+            filter: blur(6px);
+            animation: qcl-pulse-aura 2.2s ease-in-out infinite;
+        }
+
+        #Quantum-Chrono-Loader .qcl-core-prism {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--cyan-core), var(--violet-flux));
+            box-shadow:
+                0 0 20px rgba(0, 240, 255, 0.65),
+                inset 0 0 12px rgba(255, 255, 255, 0.8);
+            animation: qcl-morph-prism 3.6s ease-in-out infinite;
+            transition: transform 0.25s ease;
+        }
+
+        #Quantum-Chrono-Loader:not(.pause) .qcl-stage:hover .qcl-core-prism {
+            transform: scale(1.14);
+        }
+
+        /* Telemetry Readout Panel */
+        #Quantum-Chrono-Loader .qcl-telemetry {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        #Quantum-Chrono-Loader .qcl-status-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        #Quantum-Chrono-Loader .qcl-phase-label {
+            color: var(--cyan-core);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #Quantum-Chrono-Loader .qcl-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan-core);
+            box-shadow: 0 0 8px var(--cyan-core);
+            animation: qcl-blink 1s steps(2, start) infinite;
+        }
+
+        #Quantum-Chrono-Loader .qcl-percent {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Segmented Quantum Progress Track */
+        #Quantum-Chrono-Loader .qcl-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(0, 240, 255, 0.18);
+        }
+
+        #Quantum-Chrono-Loader .qcl-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--violet-flux), var(--cyan-core), var(--amber-spark));
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.75);
+            transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #Quantum-Chrono-Loader .qcl-subtext {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            min-height: 16px;
+        }
+
+        /* ==========================================================================
+    PAUSE STATE (.pause on root container)
+    ========================================================================== */
+        #Quantum-Chrono-Loader.pause,
+        #Quantum-Chrono-Loader.pause *,
+        #Quantum-Chrono-Loader.pause *::before,
+        #Quantum-Chrono-Loader.pause *::after {
+            animation-play-state: paused !important;
+            transition: none !important;
+        }
+
+        #Quantum-Chrono-Loader.pause .qcl-stage {
+            cursor: default;
+        }
+
+        #Quantum-Chrono-Loader.pause .qcl-live-dot {
+            background: var(--amber-spark);
+            box-shadow: 0 0 8px var(--amber-spark);
+        }
+
+        #Quantum-Chrono-Loader.pause .qcl-phase-label {
+            color: var(--amber-spark);
+        }
+
+        /* Keyframes */
+        @keyframes qcl-spin-cw {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes qcl-spin-ccw {
+            0% {
+                transform: rotate(360deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes qcl-gyro-x {
+            0% {
+                transform: rotateX(62deg) rotateY(0deg) rotateZ(0deg);
+            }
+
+            50% {
+                transform: rotateX(62deg) rotateY(180deg) rotateZ(180deg);
+            }
+
+            100% {
+                transform: rotateX(62deg) rotateY(360deg) rotateZ(360deg);
+            }
+        }
+
+        @keyframes qcl-gyro-y {
+            0% {
+                transform: rotateY(64deg) rotateX(0deg) rotateZ(0deg);
+            }
+
+            50% {
+                transform: rotateY(64deg) rotateX(-180deg) rotateZ(180deg);
+            }
+
+            100% {
+                transform: rotateY(64deg) rotateX(-360deg) rotateZ(360deg);
+            }
+        }
+
+        @keyframes qcl-morph-prism {
+
+            0%,
+            100% {
+                border-radius: 26% 74% 68% 32% / 36% 32% 68% 64%;
+                transform: rotate(0deg) scale(1);
+            }
+
+            33% {
+                border-radius: 66% 34% 30% 70% / 62% 68% 32% 38%;
+                transform: rotate(120deg) scale(1.08);
+            }
+
+            66% {
+                border-radius: 42% 58% 72% 28% / 28% 54% 46% 72%;
+                transform: rotate(240deg) scale(0.94);
+            }
+        }
+
+        @keyframes qcl-pulse-aura {
+
+            0%,
+            100% {
+                transform: scale(0.92);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.18);
+                opacity: 1;
+            }
+        }
+
+        @keyframes qcl-blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.25;
+            }
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 640px) {
+            #Quantum-Chrono-Loader {
+                min-height: 380px;
+                padding: 32px 16px;
+                border-radius: 12px;
+            }
+
+            #Quantum-Chrono-Loader .qcl-stage {
+                width: 190px;
+                height: 190px;
+                margin-bottom: 24px;
+            }
+
+            #Quantum-Chrono-Loader .qcl-ring-outer {
+                width: 184px;
+                height: 184px;
+            }
+
+            #Quantum-Chrono-Loader .qcl-ring-gyro-1 {
+                width: 152px;
+                height: 152px;
+            }
+
+            #Quantum-Chrono-Loader .qcl-ring-gyro-2 {
+                width: 122px;
+                height: 122px;
+            }
+
+            #Quantum-Chrono-Loader .qcl-ring-ticks {
+                width: 96px;
+                height: 96px;
+            }
+
+            #Quantum-Chrono-Loader .qcl-core-prism {
+                width: 36px;
+                height: 36px;
+            }
+
+            #Quantum-Chrono-Loader .qcl-status-row {
+                font-size: 11px;
+            }
+        }
+
+        /* ==========================================================================
+    MOBILE PREVIEW MIRROR (.is_mobile)
+    ========================================================================== */
+        #Quantum-Chrono-Loader {
+            width: 100%;
+            position: relative;
+        }
+
+        #Quantum-Chrono-Loader.is_mobile {
+            min-height: 380px;
+            padding: 32px 16px;
+            border-radius: 12px;
+        }
+
+        #Quantum-Chrono-Loader.is_mobile .qcl-stage {
+            width: 190px;
+            height: 190px;
+            margin-bottom: 24px;
+        }
+
+        #Quantum-Chrono-Loader.is_mobile .qcl-ring-outer {
+            width: 184px;
+            height: 184px;
+        }
+
+        #Quantum-Chrono-Loader.is_mobile .qcl-ring-gyro-1 {
+            width: 152px;
+            height: 152px;
+        }
+
+        #Quantum-Chrono-Loader.is_mobile .qcl-ring-gyro-2 {
+            width: 122px;
+            height: 122px;
+        }
+
+        #Quantum-Chrono-Loader.is_mobile .qcl-ring-ticks {
+            width: 96px;
+            height: 96px;
+        }
+
+        #Quantum-Chrono-Loader.is_mobile .qcl-core-prism {
+            width: 36px;
+            height: 36px;
+        }
+
+        #Quantum-Chrono-Loader.is_mobile .qcl-status-row {
+            font-size: 11px;
+        }
+    </style>
+
+    <div class="qcl-grid-bg" aria-hidden="true"></div>
+
+    <div class="qcl-stage" title="Click to pulse quantum core">
+        <div class="qcl-ring qcl-ring-outer"></div>
+        <div class="qcl-ring qcl-ring-gyro-1"></div>
+        <div class="qcl-ring qcl-ring-gyro-2"></div>
+        <div class="qcl-ring qcl-ring-ticks"></div>
+        <div class="qcl-core-wrap">
+            <div class="qcl-core-aura"></div>
+            <div class="qcl-core-prism"></div>
+        </div>
+    </div>
+
+    <div class="qcl-telemetry">
+        <div class="qcl-status-row">
+            <span class="qcl-phase-label">
+                <span class="qcl-live-dot"></span>
+                <span class="qcl-phase-text">CALIBRATING CORE</span>
+            </span>
+            <span class="qcl-percent">0%</span>
+        </div>
+        <div class="qcl-track">
+            <div class="qcl-bar"></div>
+        </div>
+        <div class="qcl-subtext">Initializing temporal lattice...</div>
+    </div>
+
+    <script>
+        (function () {
+            const root = document.querySelector('#Quantum-Chrono-Loader');
+            if (!root) return;
+
+            const phaseTextEl = root.querySelector('.qcl-phase-text');
+            const percentEl = root.querySelector('.qcl-percent');
+            const barEl = root.querySelector('.qcl-bar');
+            const subtextEl = root.querySelector('.qcl-subtext');
+            const stageEl = root.querySelector('.qcl-stage');
+
+            const stages = [
+                { max: 24, label: 'CALIBRATING CORE', sub: 'Aligning 3-axis magnetic gimbals...' },
+                { max: 52, label: 'SYNCHRONIZING FLUX', sub: 'Stabilizing quantum phase coherence...' },
+                { max: 81, label: 'COMPILING MATRIX', sub: 'Indexing spatial telemetry nodes...' },
+                { max: 99, label: 'FINALIZING LINK', sub: 'Verifying zero-latency handshake...' },
+                { max: 100, label: 'SYSTEM READY', sub: 'Quantum chrono stream locked.' }
+            ];
+
+            let progress = 0;
+            let timerId = null;
+
+            function isPaused() {
+                return root.classList.contains('pause');
+            }
+
+            function updateReadout(value) {
+                const clamped = Math.min(100, Math.max(0, Math.round(value)));
+                const currentStage = stages.find((s) => clamped <= s.max) || stages[stages.length - 1];
+
+                if (percentEl) percentEl.textContent = clamped + '%';
+                if (barEl) barEl.style.width = clamped + '%';
+                if (phaseTextEl) {
+                    phaseTextEl.textContent = isPaused() ? 'SYSTEM PAUSED' : currentStage.label;
+                }
+                if (subtextEl) {
+                    subtextEl.textContent = isPaused()
+                        ? 'Temporal sequence suspended.'
+                        : currentStage.sub;
+                }
+            }
+
+            function scheduleNext(delay) {
+                if (timerId) {
+                    window.clearTimeout(timerId);
+                    timerId = null;
+                }
+                if (isPaused()) return;
+                timerId = window.setTimeout(tick, delay);
+            }
+
+            function tick() {
+                if (isPaused()) return;
+
+                if (progress >= 100) {
+                    updateReadout(100);
+                    scheduleNext(1800);
+                    progress = 0;
+                    return;
+                }
+
+                const step = progress < 70 ? Math.random() * 5 + 1.5 : Math.random() * 2.5 + 0.5;
+                progress = Math.min(100, progress + step);
+                updateReadout(progress);
+                scheduleNext(140);
+            }
+
+            // Watch for `.pause` class added or removed on #Quantum-Chrono-Loader
+            const observer = new MutationObserver((mutations) => {
+                for (const mutation of mutations) {
+                    if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                        if (isPaused()) {
+                            if (timerId) {
+                                window.clearTimeout(timerId);
+                                timerId = null;
+                            }
+                            updateReadout(progress);
+                        } else {
+                            updateReadout(progress);
+                            if (!timerId) {
+                                scheduleNext(140);
+                            }
+                        }
+                    }
+                }
+            });
+
+            observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+
+            if (stageEl) {
+                stageEl.addEventListener('click', () => {
+                    if (isPaused()) return;
+                    progress = Math.min(100, progress + 12);
+                    updateReadout(progress);
+                });
+            }
+
+            updateReadout(0);
+            if (!isPaused()) {
+                scheduleNext(140);
+            }
+        })();
+    </script>
+</div>

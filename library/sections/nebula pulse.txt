@@ -1,0 +1,653 @@
+<section id="HeroNebulaPulse">
+  <style>
+    /* ==========================================================================
+       SiteForge Component: HeroNebulaPulse
+       Customizable Design Tokens (Edit these variables to theme the component)
+       ========================================================================== */
+    #HeroNebulaPulse {
+      --bg: #07080f;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --btn-text: #04060b;
+      --radius: 14px;
+      --padding-y: clamp(4.5rem, 9vw, 8rem);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      padding: var(--padding-y) 1.5rem;
+      isolation: isolate;
+      transition: 0.2s;
+    }
+
+    /* Scoped Reset */
+    #HeroNebulaPulse,
+    #HeroNebulaPulse *,
+    #HeroNebulaPulse *::before,
+    #HeroNebulaPulse *::after {
+      box-sizing: border-box;
+    }
+
+    /* Ambient Background Effects */
+    #HeroNebulaPulse .sf-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    #HeroNebulaPulse .sf-bg-orb {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.32;
+      z-index: -1;
+      pointer-events: none;
+      transition: transform 0.3s ease-out;
+    }
+
+    #HeroNebulaPulse .sf-bg-orb--1 {
+      top: -220px;
+      left: -120px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+    }
+
+    #HeroNebulaPulse .sf-bg-orb--2 {
+      bottom: -240px;
+      right: -100px;
+      background: radial-gradient(circle, var(--accent-secondary), transparent 70%);
+    }
+
+    /* Layout Container */
+    #HeroNebulaPulse .sf-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    /* Left Column: Copy & Actions */
+    #HeroNebulaPulse .sf-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    #HeroNebulaPulse .sf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    #HeroNebulaPulse .sf-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: sfPulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes sfPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    #HeroNebulaPulse .sf-title {
+      margin: 0 0 1.25rem 0;
+      font-size: clamp(2.35rem, 5vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    #HeroNebulaPulse .sf-title-gradient {
+      background: linear-gradient(125deg, var(--accent) 0%, var(--accent-secondary) 55%, #e879f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    #HeroNebulaPulse .sf-subtitle {
+      margin: 0 0 2rem 0;
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    /* CTA Buttons */
+    #HeroNebulaPulse .sf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      margin-bottom: 2.5rem;
+    }
+
+    #HeroNebulaPulse .sf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.875rem 1.65rem;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    #HeroNebulaPulse .sf-btn:active {
+      transform: translateY(1px);
+    }
+
+    #HeroNebulaPulse .sf-btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: var(--btn-text);
+      box-shadow: 0 10px 28px -6px var(--accent-glow);
+    }
+
+    #HeroNebulaPulse .sf-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -4px var(--accent-glow);
+    }
+
+    #HeroNebulaPulse .sf-btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    #HeroNebulaPulse .sf-btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* CLI Copy Pill */
+    #HeroNebulaPulse .sf-cli-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: calc(var(--radius) - 4px);
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--muted);
+      max-width: 100%;
+    }
+
+    #HeroNebulaPulse .sf-cli-cmd {
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #HeroNebulaPulse .sf-cli-cmd span {
+      color: var(--accent);
+      user-select: none;
+    }
+
+    #HeroNebulaPulse .sf-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    #HeroNebulaPulse .sf-copy-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Right Column: Interactive Glass Telemetry Console */
+    #HeroNebulaPulse .sf-visual {
+      position: relative;
+      width: 100%;
+    }
+
+    #HeroNebulaPulse .sf-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 6px);
+      padding: 1.5rem;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
+      transition: transform 0.25s ease-out;
+    }
+
+    #HeroNebulaPulse .sf-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #HeroNebulaPulse .sf-window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    #HeroNebulaPulse .sf-window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    #HeroNebulaPulse .sf-window-dots span:first-child { background: #fb7185; }
+    #HeroNebulaPulse .sf-window-dots span:nth-child(2) { background: #fbbf24; }
+    #HeroNebulaPulse .sf-window-dots span:nth-child(3) { background: #34d399; }
+
+    #HeroNebulaPulse .sf-region-tabs {
+      display: flex;
+      gap: 0.35rem;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    #HeroNebulaPulse .sf-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #HeroNebulaPulse .sf-tab[aria-selected="true"] {
+      background: var(--surface-hover);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Telemetry Metrics Grid */
+    #HeroNebulaPulse .sf-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    #HeroNebulaPulse .sf-metric-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 0.9rem 1rem;
+    }
+
+    #HeroNebulaPulse .sf-metric-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    #HeroNebulaPulse .sf-metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    #HeroNebulaPulse .sf-metric-delta {
+      font-size: 0.72rem;
+      color: #34d399;
+      margin-left: 0.35rem;
+    }
+
+    /* Animated Equalizer / Traffic Bars */
+    #HeroNebulaPulse .sf-stream-panel {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) - 2px);
+      padding: 1rem;
+    }
+
+    #HeroNebulaPulse .sf-stream-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    #HeroNebulaPulse .sf-status-pill {
+      color: #34d399;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    #HeroNebulaPulse .sf-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 76px;
+    }
+
+    #HeroNebulaPulse .sf-bar {
+      flex: 1;
+      border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(to top, rgba(56, 189, 248, 0.2), var(--accent));
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      min-height: 14%;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      #HeroNebulaPulse .sf-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      #HeroNebulaPulse .sf-content {
+        align-items: center;
+        text-align: center;
+      }
+
+      #HeroNebulaPulse .sf-actions {
+        justify-content: center;
+      }
+
+      #HeroNebulaPulse .sf-visual {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #HeroNebulaPulse {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      #HeroNebulaPulse .sf-btn {
+        width: 100%;
+      }
+
+      #HeroNebulaPulse .sf-cli-box {
+        width: 100%;
+      }
+
+      #HeroNebulaPulse .sf-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    /* ==========================================================================
+       Media class
+       Remove this block if managing responsive layouts externally via .is_mobile
+       ========================================================================== */
+
+    #HeroNebulaPulse.is_mobile {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        width: 480px;
+    }
+
+    #HeroNebulaPulse.is_mobile .sf-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    #HeroNebulaPulse.is_mobile .sf-content {
+        align-items: center;
+        text-align: center;
+    }
+
+    #HeroNebulaPulse.is_mobile .sf-actions {
+        justify-content: center;
+    }
+
+    #HeroNebulaPulse.is_mobile .sf-visual {
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    #HeroNebulaPulse.is_mobile .sf-btn {
+        width: 100%;
+    }
+
+    #HeroNebulaPulse.is_mobile .sf-cli-box {
+        width: 100%;
+    }
+
+    #HeroNebulaPulse.is_mobile .sf-metrics {
+        grid-template-columns: 1fr;
+    }
+  </style>
+
+  <div class="sf-bg-grid" aria-hidden="true"></div>
+  <div class="sf-bg-orb sf-bg-orb--1" aria-hidden="true"></div>
+  <div class="sf-bg-orb sf-bg-orb--2" aria-hidden="true"></div>
+
+  <div class="sf-container">
+    <!-- Left Content Column -->
+    <div class="sf-content">
+      <div class="sf-badge">
+        <span class="sf-badge-dot" aria-hidden="true"></span>
+        <span>v4.2 Edge Runtime Now Live</span>
+      </div>
+
+      <h1 class="sf-title">
+        Ship global infrastructure at <span class="sf-title-gradient">lightspeed.</span>
+      </h1>
+
+      <p class="sf-subtitle">
+        Deploy zero-cold-start compute, distributed state, and real-time telemetry across 310+ edge locations with a single command. Built for teams that refuse to wait on pipelines.
+      </p>
+
+      <div class="sf-actions">
+        <a class="sf-btn sf-btn-primary">
+          <span>Deploy Free Cluster</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a class="sf-btn sf-btn-secondary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>Watch 90s Demo</span>
+        </a>
+      </div>
+
+      <div class="sf-cli-box">
+        <code class="sf-cli-cmd"><span>$</span> npx create-nebula-edge@latest</code>
+        <button type="button" class="sf-copy-btn" data-copy="npx create-nebula-edge@latest" aria-label="Copy CLI command">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="sf-copy-label">Copy</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Interactive Telemetry Visual -->
+    <div class="sf-visual">
+      <div class="sf-card" data-tilt-card>
+        <div class="sf-card-header">
+          <div class="sf-window-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="sf-region-tabs" role="tablist" aria-label="Edge Region Selector">
+            <button type="button" class="sf-tab" role="tab" aria-selected="true" data-region="global">GLOBAL</button>
+            <button type="button" class="sf-tab" role="tab" aria-selected="false" data-region="eu">EU-WEST</button>
+            <button type="button" class="sf-tab" role="tab" aria-selected="false" data-region="apac">APAC</button>
+          </div>
+        </div>
+
+        <div class="sf-metrics">
+          <div class="sf-metric-box">
+            <span class="sf-metric-label">P99 Edge Latency</span>
+            <div class="sf-metric-value">
+              <span data-metric="latency">11.4ms</span>
+              <span class="sf-metric-delta">-38%</span>
+            </div>
+          </div>
+          <div class="sf-metric-box">
+            <span class="sf-metric-label">Throughput / sec</span>
+            <div class="sf-metric-value">
+              <span data-metric="rps">1.48M</span>
+              <span class="sf-metric-delta">+99.99%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sf-stream-panel">
+          <div class="sf-stream-top">
+            <span>Live Packet Routing</span>
+            <span class="sf-status-pill">● 312 Nodes Healthy</span>
+          </div>
+          <div class="sf-bars" aria-hidden="true">
+            <div class="sf-bar" style="height: 42%;"></div>
+            <div class="sf-bar" style="height: 68%;"></div>
+            <div class="sf-bar" style="height: 55%;"></div>
+            <div class="sf-bar" style="height: 88%;"></div>
+            <div class="sf-bar" style="height: 74%;"></div>
+            <div class="sf-bar" style="height: 95%;"></div>
+            <div class="sf-bar" style="height: 62%;"></div>
+            <div class="sf-bar" style="height: 81%;"></div>
+            <div class="sf-bar" style="height: 70%;"></div>
+            <div class="sf-bar" style="height: 91%;"></div>
+            <div class="sf-bar" style="height: 58%;"></div>
+            <div class="sf-bar" style="height: 84%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById('HeroNebulaPulse');
+      if (!root) return;
+
+      // 1. CLI Copy to Clipboard
+      const copyBtn = root.querySelector('.sf-copy-btn');
+      const copyLabel = root.querySelector('.sf-copy-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', async () => {
+          const text = copyBtn.getAttribute('data-copy') || '';
+          try {
+            await navigator.clipboard.writeText(text);
+            copyLabel.textContent = 'Copied!';
+            setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1800);
+          } catch (_) {
+            copyLabel.textContent = 'Done';
+            setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1800);
+          }
+        });
+      }
+
+      // 2. Interactive Region Telemetry Switcher
+      const telemetryData = {
+        global: { latency: '11.4ms', rps: '1.48M', bars: [42, 68, 55, 88, 74, 95, 62, 81, 70, 91, 58, 84] },
+        eu:     { latency: '6.8ms',  rps: '612K',  bars: [65, 82, 71, 60, 92, 86, 78, 69, 94, 80, 73, 89] },
+        apac:   { latency: '9.2ms',  rps: '540K',  bars: [50, 74, 89, 77, 64, 83, 96, 72, 66, 85, 90, 79] }
+      };
+
+      const tabs = root.querySelectorAll('.sf-tab');
+      const latencyEl = root.querySelector('[data-metric="latency"]');
+      const rpsEl = root.querySelector('[data-metric="rps"]');
+      const bars = root.querySelectorAll('.sf-bar');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const region = tab.getAttribute('data-region');
+          const data = telemetryData[region];
+          if (!data) return;
+
+          tabs.forEach((t) => t.setAttribute('aria-selected', 'false'));
+          tab.setAttribute('aria-selected', 'true');
+
+          if (latencyEl) latencyEl.textContent = data.latency;
+          if (rpsEl) rpsEl.textContent = data.rps;
+          bars.forEach((bar, idx) => {
+            if (data.bars[idx] !== undefined) {
+              bar.style.height = data.bars[idx] + '%';
+            }
+          });
+        });
+      });
+
+      // 3. Subtle Pointer Parallax on Telemetry Card (Desktop)
+      const card = root.querySelector('[data-tilt-card]');
+      if (card && window.matchMedia('(pointer: fine)').matches) {
+        root.addEventListener('mousemove', (e) => {
+          const rect = root.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+        });
+
+        root.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+        });
+      }
+    })();
+  </script>
+</section>

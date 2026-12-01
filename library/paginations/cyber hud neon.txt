@@ -1,0 +1,794 @@
+<div id="Pagination-5" class="pagination-component" role="region" aria-label="Pagination Component">
+    <style>
+        #Pagination-5 {
+            --pg-bg: #090b12;
+            --pg-surface: #121726;
+            --pg-surface-hover: #1b2338;
+            --pg-border: rgba(56, 189, 248, 0.22);
+            --pg-border-hover: rgba(34, 211, 238, 0.65);
+            --pg-text: #cbd5e1;
+            --pg-text-muted: #64748b;
+            --pg-neon-cyan: #22d3ee;
+            --pg-neon-magenta: #e879f9;
+            --pg-neon-contrast: #060913;
+            --pg-glow-cyan: rgba(34, 211, 238, 0.42);
+            --pg-glow-magenta: rgba(232, 121, 249, 0.35);
+            --pg-cut: 9px;
+            --pg-btn-size: 40px;
+            --pg-gap: 7px;
+            --pg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --pg-snap: cubic-bezier(0.2, 1.35, 0.4, 1);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #Pagination-5 *,
+        #Pagination-5 *::before,
+        #Pagination-5 *::after {
+            box-sizing: border-box;
+        }
+
+        #Pagination-5 .pg-nav {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 8px;
+            background:
+                linear-gradient(135deg, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+                linear-gradient(315deg, rgba(232, 121, 249, 0.07) 0%, transparent 50%),
+                var(--pg-surface);
+            border: 1px solid var(--pg-border);
+            clip-path: polygon(var(--pg-cut) 0,
+                    calc(100% - var(--pg-cut)) 0,
+                    100% var(--pg-cut),
+                    100% calc(100% - var(--pg-cut)),
+                    calc(100% - var(--pg-cut)) 100%,
+                    var(--pg-cut) 100%,
+                    0 calc(100% - var(--pg-cut)),
+                    0 var(--pg-cut));
+            box-shadow:
+                0 14px 32px -10px rgba(3, 6, 15, 0.85),
+                inset 0 0 18px rgba(34, 211, 238, 0.05);
+        }
+
+        #Pagination-5 .pagination-list,
+        #Pagination-5 .pg-list {
+            display: flex;
+            align-items: center;
+            gap: var(--pg-gap);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #Pagination-5 .pg-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            animation: pg2-hud-in 260ms var(--pg-ease) both;
+        }
+
+        #Pagination-5 .page-btn,
+        #Pagination-5 .pg-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: var(--pg-btn-size);
+            height: var(--pg-btn-size);
+            padding: 0 11px;
+            margin: 0;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 2px;
+            background: rgba(9, 11, 18, 0.72);
+            color: var(--pg-text);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+            user-select: none;
+            overflow: hidden;
+            clip-path: polygon(6px 0,
+                    100% 0,
+                    100% calc(100% - 6px),
+                    calc(100% - 6px) 100%,
+                    0 100%,
+                    0 6px);
+            transition:
+                transform 190ms var(--pg-snap),
+                background-color 180ms var(--pg-ease),
+                border-color 180ms var(--pg-ease),
+                color 180ms var(--pg-ease),
+                box-shadow 220ms var(--pg-ease);
+        }
+
+        #Pagination-5 .page-btn::after,
+        #Pagination-5 .pg-btn::after {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 45%;
+            background: linear-gradient(180deg,
+                    transparent 0%,
+                    rgba(34, 211, 238, 0.22) 50%,
+                    transparent 100%);
+            pointer-events: none;
+            transition: top 360ms var(--pg-ease);
+        }
+
+        #Pagination-5 .page-btn:not(:disabled):not(.active):not(.is-active):hover,
+        #Pagination-5 .pg-btn:not(:disabled):not(.active):not(.is-active):hover {
+            background: var(--pg-surface-hover);
+            border-color: var(--pg-border-hover);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow:
+                0 0 14px var(--pg-glow-cyan),
+                inset 0 0 10px rgba(34, 211, 238, 0.14);
+        }
+
+        #Pagination-5 .page-btn:not(:disabled):not(.active):not(.is-active):hover::after,
+        #Pagination-5 .pg-btn:not(:disabled):not(.active):not(.is-active):hover::after {
+            top: 120%;
+        }
+
+        #Pagination-5 .page-btn:not(:disabled):active,
+        #Pagination-5 .pg-btn:not(:disabled):active {
+            transform: translateY(0) scale(0.92);
+            transition-duration: 80ms;
+        }
+
+        #Pagination-5 .page-btn:focus-visible,
+        #Pagination-5 .pg-btn:focus-visible {
+            outline: none;
+            border-color: var(--pg-neon-cyan);
+            box-shadow: 0 0 0 2px var(--pg-bg), 0 0 0 4px var(--pg-neon-cyan);
+        }
+
+        #Pagination-5 .page-btn.active,
+        #Pagination-5 .page-btn.is-active,
+        #Pagination-5 .pg-btn.active,
+        #Pagination-5 .pg-btn.is-active {
+            background: linear-gradient(135deg, var(--pg-neon-cyan) 0%, #38bdf8 65%, var(--pg-neon-magenta) 155%);
+            border-color: rgba(255, 255, 255, 0.55);
+            color: var(--pg-neon-contrast);
+            font-weight: 800;
+            box-shadow:
+                0 0 18px var(--pg-glow-cyan),
+                0 0 28px -4px var(--pg-glow-magenta);
+            animation: pg2-lock-on 320ms var(--pg-snap) both;
+        }
+
+        #Pagination-5 .page-btn.active:hover,
+        #Pagination-5 .page-btn.is-active:hover,
+        #Pagination-5 .page-btn.active:hover,
+        #Pagination-5 .pg-btn.is-active:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                0 0 22px var(--pg-glow-cyan),
+                0 0 32px -2px var(--pg-glow-magenta);
+        }
+
+        #Pagination-5 .pg-prev,
+        #Pagination-5 .pg-next {
+            background: rgba(18, 23, 38, 0.92);
+            border-color: rgba(34, 211, 238, 0.28);
+            color: var(--pg-neon-cyan);
+        }
+
+        #Pagination-5 .pg-prev svg,
+        #Pagination-5 .pg-next svg {
+            display: block;
+            width: 16px;
+            height: 16px;
+            transition: transform 200ms var(--pg-snap), filter 200ms var(--pg-ease);
+        }
+
+        #Pagination-5 .pg-prev:not(:disabled):hover svg {
+            transform: translateX(-3px);
+            filter: drop-shadow(0 0 6px var(--pg-glow-cyan));
+        }
+
+        #Pagination-5 .pg-next:not(:disabled):hover svg {
+            transform: translateX(3px);
+            filter: drop-shadow(0 0 6px var(--pg-glow-cyan));
+        }
+
+        #Pagination-5 .page-btn:disabled,
+        #Pagination-5 .pg-btn:disabled {
+            opacity: 0.28;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            color: var(--pg-text-muted);
+        }
+
+        #Pagination-5 .page-ellipsis,
+        #Pagination-5 .pg-ellipsis {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: calc(var(--pg-btn-size) - 8px);
+            height: var(--pg-btn-size);
+            padding: 0 4px;
+            color: var(--pg-neon-cyan);
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            user-select: none;
+            text-shadow: 0 0 10px var(--pg-glow-cyan);
+            animation: pg2-signal-blink 1.9s steps(2, end) infinite;
+        }
+
+        @keyframes pg2-hud-in {
+            from {
+                opacity: 0;
+                transform: translateY(5px) scale(0.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pg2-lock-on {
+            0% {
+                transform: scale(0.84);
+                filter: brightness(1.4);
+            }
+
+            60% {
+                transform: scale(1.07);
+            }
+
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        @keyframes pg2-signal-blink {
+
+            0%,
+            100% {
+                opacity: 0.45;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #Pagination-5 {
+                --pg-btn-size: 34px;
+                --pg-gap: 4px;
+                --pg-cut: 7px;
+                padding: 8px;
+            }
+
+            #Pagination-5 .pg-nav {
+                padding: 4px 6px;
+            }
+
+            #Pagination-5 .page-btn,
+            #Pagination-5 .pg-btn {
+                padding: 0 8px;
+                font-size: 0.8rem;
+            }
+
+            #Pagination-5 .page-ellipsis,
+            #Pagination-5 .pg-ellipsis {
+                min-width: 24px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            #Pagination-5 .pg-item,
+            #Pagination-5 .page-btn,
+            #Pagination-5 .pg-btn,
+            #Pagination-5 .page-btn::after,
+            #Pagination-5 .pg-btn::after,
+            #Pagination-5 .pg-prev svg,
+            #Pagination-5 .pg-next svg,
+            #Pagination-5 .page-ellipsis,
+            #Pagination-5 .pg-ellipsis {
+                animation: none;
+                transition: none;
+            }
+        }
+
+        /* ==========================================================================
+     Mobile Preview Override (.is_mobile)
+     ========================================================================== */
+
+        #Pagination-5.is_mobile {
+            --pg-btn-size: 34px;
+            --pg-gap: 4px;
+            --pg-cut: 7px;
+            width: 100%;
+            padding: 8px;
+        }
+
+        #Pagination-5.is_mobile .pg-nav {
+            padding: 4px 6px;
+        }
+
+        #Pagination-5.is_mobile .page-btn,
+        #Pagination-5.is_mobile .pg-btn {
+            padding: 0 8px;
+            font-size: 0.8rem;
+        }
+
+        #Pagination-5.is_mobile .page-ellipsis,
+        #Pagination-5.is_mobile .pg-ellipsis {
+            min-width: 24px;
+            font-size: 0.8rem;
+        }
+    </style>
+
+    <script>
+        function createPagination({
+            containerId,
+            container: directContainer = null,
+            totalCount = 0,
+            itemsPerPage = 10,
+            totalPages: explicitTotalPages,
+            initialPage = 1,
+            maxVisible = 5,
+            format = 'sliding', // 'sliding' | 'numbers-only' | 'all' | 'edges' | (state) => items[]
+            showEllipsis = true,
+            showEdges = true,
+            keyboardNav = true,
+            onPageChange = () => { }
+        } = {}) {
+            function resolveContainer() {
+                if (directContainer && directContainer.nodeType === 1) {
+                    return directContainer;
+                }
+                if (!containerId) return null;
+                const normalizedId = String(containerId).replace(/^#/, '');
+                return document.getElementById(normalizedId) || document.querySelector(containerId);
+            }
+
+            let container = resolveContainer();
+            if (!container) {
+                return {
+                    setPage: () => { },
+                    next: () => { },
+                    prev: () => { },
+                    update: () => { },
+                    updateTotal: () => { },
+                    getState: () => ({ currentPage: 1, totalPages: 1 }),
+                    destroy: () => { }
+                };
+            }
+
+            let currentTotalCount = Math.max(0, Number.isFinite(Number(totalCount)) ? Math.floor(Number(totalCount)) : 0);
+            let currentItemsPerPage = Math.max(1, Number.isFinite(Number(itemsPerPage)) ? Math.floor(Number(itemsPerPage)) : 10);
+            let useExplicitTotal = explicitTotalPages !== undefined && explicitTotalPages !== null && String(explicitTotalPages).trim() !== '';
+            let currentExplicitTotalPages = useExplicitTotal
+                ? Math.max(1, Number.isFinite(Number(explicitTotalPages)) ? Math.floor(Number(explicitTotalPages)) : 1)
+                : null;
+            let currentMaxVisible = Math.max(1, Number.isFinite(Number(maxVisible)) ? Math.floor(Number(maxVisible)) : 5);
+            let currentFormat = format;
+            let currentShowEllipsis = Boolean(showEllipsis);
+            let currentShowEdges = Boolean(showEdges);
+            let currentOnPageChange = typeof onPageChange === 'function' ? onPageChange : () => { };
+
+            function computeTotalPages() {
+                if (useExplicitTotal && currentExplicitTotalPages !== null) {
+                    return currentExplicitTotalPages;
+                }
+                return Math.max(1, Math.ceil(currentTotalCount / currentItemsPerPage));
+            }
+
+            function clampPage(page, total) {
+                const parsed = Number(page);
+                if (!Number.isFinite(parsed)) return 1;
+                return Math.min(Math.max(Math.round(parsed), 1), total);
+            }
+
+            let totalPages = computeTotalPages();
+            let currentPage = clampPage(initialPage, totalPages);
+
+            function getStateSnapshot() {
+                const startItem = currentTotalCount === 0 ? 0 : (currentPage - 1) * currentItemsPerPage + 1;
+                const endItem = currentTotalCount === 0 ? 0 : Math.min(currentPage * currentItemsPerPage, currentTotalCount);
+
+                return {
+                    currentPage,
+                    totalPages,
+                    totalCount: currentTotalCount,
+                    itemsPerPage: currentItemsPerPage,
+                    maxVisible: currentMaxVisible,
+                    format: currentFormat,
+                    showEllipsis: currentShowEllipsis,
+                    startItem,
+                    endItem,
+                    hasPrev: currentPage > 1,
+                    hasNext: currentPage < totalPages
+                };
+            }
+
+            function getSlidingWindow(page, total, limit) {
+                const windowSize = Math.min(limit, total);
+                const half = Math.floor(windowSize / 2);
+
+                let start = page - half;
+                let end = start + windowSize - 1;
+
+                if (start < 1) {
+                    start = 1;
+                    end = windowSize;
+                }
+                if (end > total) {
+                    end = total;
+                    start = Math.max(1, total - windowSize + 1);
+                }
+
+                const pages = [];
+                for (let i = start; i <= end; i += 1) {
+                    pages.push(i);
+                }
+                return pages;
+            }
+
+            function buildFormatItems(state) {
+                const { currentPage: page, totalPages: total, maxVisible: limit, format: fmt, showEllipsis: allowEllipsis, showEdges: keepEdges } = state;
+
+                if (total <= 0) return [];
+                if (total === 1) return [1];
+
+                // Custom formatter function escape hatch
+                if (typeof fmt === 'function') {
+                    return fmt(state) || [];
+                }
+
+                // All page numbers, no ellipsis
+                if (fmt === 'all') {
+                    return Array.from({ length: total }, (_, idx) => idx + 1);
+                }
+
+                // Strictly numbers only — never render ellipsis
+                if (fmt === 'numbers-only') {
+                    return getSlidingWindow(page, total, limit);
+                }
+
+                // 'edges' or 'sliding'
+                if (fmt === 'edges' || (keepEdges && total > limit)) {
+                    const innerSlots = Math.max(1, limit - 2);
+                    const halfInner = Math.floor(innerSlots / 2);
+
+                    let start = page - halfInner;
+                    let end = start + innerSlots - 1;
+
+                    if (start <= 2) {
+                        start = 2;
+                        end = Math.min(total - 1, start + innerSlots - 1);
+                    }
+                    if (end >= total - 1) {
+                        end = total - 1;
+                        start = Math.max(2, end - innerSlots + 1);
+                    }
+
+                    const items = [1];
+                    if (start > 2 && allowEllipsis) {
+                        items.push('...');
+                    }
+                    for (let i = start; i <= end; i += 1) {
+                        if (i > 1 && i < total) items.push(i);
+                    }
+                    if (end < total - 1 && allowEllipsis) {
+                        items.push('...');
+                    }
+                    items.push(total);
+                    return items;
+                }
+
+                // Sliding window with optional ellipsis at outer boundaries
+                const windowPages = getSlidingWindow(page, total, limit);
+                if (!allowEllipsis) {
+                    return windowPages;
+                }
+
+                const items = [];
+                if (windowPages[0] > 1) items.push('...');
+                items.push(...windowPages);
+                if (windowPages[windowPages.length - 1] < total) items.push('...');
+                return items;
+            }
+
+            function createChevronSvg(direction) {
+                const svgNS = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(svgNS, 'svg');
+                svg.setAttribute('viewBox', '0 0 24 24');
+                svg.setAttribute('width', '16');
+                svg.setAttribute('height', '16');
+                svg.setAttribute('fill', 'none');
+                svg.setAttribute('stroke', 'currentColor');
+                svg.setAttribute('stroke-width', '2');
+                svg.setAttribute('stroke-linecap', 'round');
+                svg.setAttribute('stroke-linejoin', 'round');
+                svg.setAttribute('aria-hidden', 'true');
+
+                const polyline = document.createElementNS(svgNS, 'polyline');
+                polyline.setAttribute('points', direction === 'prev' ? '15 18 9 12 15 6' : '9 18 15 12 9 6');
+                svg.appendChild(polyline);
+
+                return svg;
+            }
+
+            function normalizeItem(item) {
+                if (item === '...' || item === '…') {
+                    return { type: 'ellipsis' };
+                }
+                if (typeof item === 'object' && item !== null && item.page !== undefined) {
+                    return {
+                        type: 'page',
+                        page: clampPage(item.page, totalPages),
+                        label: item.label !== undefined ? String(item.label) : String(item.page)
+                    };
+                }
+                const pageNum = clampPage(item, totalPages);
+                return { type: 'page', page: pageNum, label: String(pageNum) };
+            }
+
+            function render() {
+                container = resolveContainer();
+                if (!container) return;
+
+                if (container.querySelector("nav.pg-nav")) {
+                    container.querySelector("nav.pg-nav").remove();
+                }
+
+                if (!useExplicitTotal && currentTotalCount === 0) {
+                    return;
+                }
+
+                const nav = document.createElement('nav');
+                nav.className = 'pg-nav';
+                nav.setAttribute('aria-label', 'Pagination');
+
+                const ul = document.createElement('ul');
+                ul.className = 'pagination-list pg-list';
+
+                // Previous button
+                const prevLi = document.createElement('li');
+                prevLi.className = 'pg-item';
+                const prevBtn = document.createElement('button');
+                prevBtn.type = 'button';
+                prevBtn.className = 'page-btn pg-btn pg-prev';
+                prevBtn.setAttribute('aria-label', 'Previous page');
+                prevBtn.disabled = currentPage <= 1;
+                prevBtn.appendChild(createChevronSvg('prev'));
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage > 1) setPage(currentPage - 1);
+                });
+                prevLi.appendChild(prevBtn);
+                ul.appendChild(prevLi);
+
+                // Page buttons & optional ellipsis
+                const rawItems = buildFormatItems(getStateSnapshot());
+                rawItems.forEach((raw) => {
+                    const entry = normalizeItem(raw);
+                    const li = document.createElement('li');
+                    li.className = 'pg-item';
+
+                    if (entry.type === 'ellipsis') {
+                        const span = document.createElement('span');
+                        span.className = 'page-ellipsis pg-ellipsis';
+                        span.setAttribute('aria-hidden', 'true');
+                        span.textContent = '\u2026';
+                        li.appendChild(span);
+                    } else {
+                        const isCurrent = entry.page === currentPage;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = isCurrent ? 'page-btn pg-btn active is-active' : 'page-btn pg-btn';
+                        btn.setAttribute('data-pg-page', String(entry.page));
+                        btn.setAttribute('aria-label', `Page ${entry.page}`);
+                        if (isCurrent) btn.setAttribute('aria-current', 'page');
+                        btn.textContent = entry.label;
+                        btn.addEventListener('click', () => setPage(entry.page));
+                        li.appendChild(btn);
+                    }
+
+                    ul.appendChild(li);
+                });
+
+                // Next button
+                const nextLi = document.createElement('li');
+                nextLi.className = 'pg-item';
+                const nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
+                nextBtn.className = 'page-btn pg-btn pg-next';
+                nextBtn.setAttribute('aria-label', 'Next page');
+                nextBtn.disabled = currentPage >= totalPages;
+                nextBtn.appendChild(createChevronSvg('next'));
+                nextBtn.addEventListener('click', () => {
+                    if (currentPage < totalPages) setPage(currentPage + 1);
+                });
+                nextLi.appendChild(nextBtn);
+                ul.appendChild(nextLi);
+
+                nav.appendChild(ul);
+                container.appendChild(nav);
+            }
+
+            function setPage(targetPage, { silent = false } = {}) {
+                const nextPage = clampPage(targetPage, totalPages);
+                if (nextPage === currentPage) {
+                    render();
+                    return currentPage;
+                }
+                currentPage = nextPage;
+                render();
+                if (!silent) {
+                    currentOnPageChange(currentPage, getStateSnapshot());
+                }
+                return currentPage;
+            }
+
+            function next() {
+                return setPage(currentPage + 1);
+            }
+
+            function prev() {
+                return setPage(currentPage - 1);
+            }
+
+            function update(nextConfig = {}, resetToFirst = false) {
+                if (nextConfig.totalCount !== undefined) {
+                    useExplicitTotal = false;
+                    currentExplicitTotalPages = null;
+                    currentTotalCount = Math.max(
+                        0,
+                        Number.isFinite(Number(nextConfig.totalCount)) ? Math.floor(Number(nextConfig.totalCount)) : 0
+                    );
+                }
+
+                if (nextConfig.itemsPerPage !== undefined) {
+                    currentItemsPerPage = Math.max(
+                        1,
+                        Number.isFinite(Number(nextConfig.itemsPerPage)) ? Math.floor(Number(nextConfig.itemsPerPage)) : 10
+                    );
+                }
+
+                if (nextConfig.totalPages !== undefined) {
+                    if (nextConfig.totalPages === null || String(nextConfig.totalPages).trim() === '') {
+                        useExplicitTotal = false;
+                        currentExplicitTotalPages = null;
+                    } else {
+                        useExplicitTotal = true;
+                        currentExplicitTotalPages = Math.max(
+                            1,
+                            Number.isFinite(Number(nextConfig.totalPages)) ? Math.floor(Number(nextConfig.totalPages)) : 1
+                        );
+                    }
+                }
+
+                if (nextConfig.maxVisible !== undefined) {
+                    currentMaxVisible = Math.max(
+                        1,
+                        Number.isFinite(Number(nextConfig.maxVisible)) ? Math.floor(Number(nextConfig.maxVisible)) : 5
+                    );
+                }
+
+                if (nextConfig.format !== undefined) {
+                    currentFormat = nextConfig.format;
+                }
+
+                if (nextConfig.showEllipsis !== undefined) {
+                    currentShowEllipsis = Boolean(nextConfig.showEllipsis);
+                }
+
+                if (nextConfig.showEdges !== undefined) {
+                    currentShowEdges = Boolean(nextConfig.showEdges);
+                }
+
+                if (typeof nextConfig.onPageChange === 'function') {
+                    currentOnPageChange = nextConfig.onPageChange;
+                }
+
+                totalPages = computeTotalPages();
+
+                if (resetToFirst) {
+                    currentPage = 1;
+                } else if (nextConfig.initialPage !== undefined || nextConfig.page !== undefined) {
+                    const target = nextConfig.page !== undefined ? nextConfig.page : nextConfig.initialPage;
+                    currentPage = clampPage(target, totalPages);
+                } else {
+                    currentPage = clampPage(currentPage, totalPages);
+                }
+
+                render();
+                return getStateSnapshot();
+            }
+
+            function updateTotal(newTotalCount, resetToFirst = true) {
+                return update({ totalCount: newTotalCount }, resetToFirst);
+            }
+
+            function handleKeydown(event) {
+                if (event.key === 'ArrowLeft' && currentPage > 1) {
+                    event.preventDefault();
+                    setPage(currentPage - 1);
+                } else if (event.key === 'ArrowRight' && currentPage < totalPages) {
+                    event.preventDefault();
+                    setPage(currentPage + 1);
+                }
+            }
+
+            if (keyboardNav) {
+                container.addEventListener('keydown', handleKeydown);
+            }
+
+            render();
+
+            return {
+                setPage,
+                next,
+                prev,
+                update,
+                updateTotal,
+                getState: getStateSnapshot,
+                destroy: () => {
+                    if (keyboardNav && container) {
+                        container.removeEventListener('keydown', handleKeydown);
+                    }
+                    if (container) {
+                        while (container.firstChild) {
+                            container.removeChild(container.firstChild);
+                        }
+                    }
+                }
+            };
+        }
+
+        // Example usage:
+        // 1. Only page numbers (never shows ellipsis)
+        // let pager = 
+        createPagination({
+            containerId: 'Pagination-5',
+            totalCount: 120,
+            itemsPerPage: 10,
+            maxVisible: 5,
+            format: 'numbers-only'
+        });
+
+        // 2. Switch dynamically later to show all pages
+        // pager.update({ format: 'all' });
+
+        // 3. Custom format function (e.g., zero-padded labels or custom page selection)
+        // pager.update({
+        //     format: ({ currentPage, totalPages }) => {
+        //         const start = Math.max(1, currentPage - 1);
+        //         const end = Math.min(totalPages, currentPage + 1);
+        //         const list = [];
+        //         for (let p = start; p <= end; p++) {
+        //             list.push({ page: p, label: String(p).padStart(2, '0') });
+        //         }
+        //         return list;
+        //     }
+        // });
+    </script>
+</div>

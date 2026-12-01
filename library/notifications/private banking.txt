@@ -1,0 +1,428 @@
+<div id="Toast-4">
+  <style>
+    #Toast-4 {
+      --t4-bg: #ffffff;
+      --t4-surface: #f4f6f9;
+      --t4-navy: #0c2340;
+      --t4-gold: #b48a3c;
+      --t4-text: #0f172a;
+      --t4-muted: #475569;
+      --t4-border: #dbe2ea;
+      --t4-success: #15803d;
+      --t4-info: #1d4ed8;
+      --t4-warning: #b45309;
+      --t4-error: #b91c1c;
+      --t4-radius: 10px;
+      --t4-shadow: 0 12px 28px -6px rgba(12, 35, 64, 0.16), 0 4px 10px -2px rgba(12, 35, 64, 0.08);
+
+      font-family: Georgia, "Times New Roman", serif;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #Toast-4 *,
+    #Toast-4 *::before,
+    #Toast-4 *::after {
+      box-sizing: border-box;
+    }
+
+    #Toast-4 .t4-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--t4-bg);
+      border: 1px solid var(--t4-border);
+      border-top: 3px solid var(--t4-gold);
+      border-radius: var(--t4-radius);
+    }
+
+    #Toast-4 .t4-trigger-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #Toast-4 .t4-trigger {
+      appearance: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--t4-border);
+      background: var(--t4-navy);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    #Toast-4 .t4-trigger:hover {
+      background: #16375f;
+      transform: translateY(-1px);
+    }
+
+    #Toast-4 .t4-trigger[data-variant="success"] {
+      background: #14532d;
+      border-color: #166534;
+    }
+    #Toast-4 .t4-trigger[data-variant="info"] {
+      background: var(--t4-navy);
+      border-color: var(--t4-gold);
+    }
+    #Toast-4 .t4-trigger[data-variant="warning"] {
+      background: #78350f;
+      border-color: #92400e;
+    }
+    #Toast-4 .t4-trigger[data-variant="error"] {
+      background: #7f1d1d;
+      border-color: #991b1b;
+    }
+
+    #Toast-4 .t4-pos-select {
+      appearance: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--t4-border);
+      background: var(--t4-surface);
+      color: var(--t4-navy);
+      cursor: pointer;
+      outline: none;
+    }
+
+    #Toast-4 .t4-showcase {
+      background: var(--t4-surface);
+      border: 1px solid var(--t4-border);
+      border-radius: var(--t4-radius);
+      padding: 16px;
+    }
+
+    #Toast-4 .t4-showcase-label {
+      margin: 0 0 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--t4-gold);
+    }
+
+    #Toast-4 .t4-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    #Toast-4 .t4-viewport {
+      position: fixed;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 370px;
+      max-width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    #Toast-4 .t4-viewport[data-position="bottom-right"] { bottom: 20px; right: 20px; }
+    #Toast-4 .t4-viewport[data-position="bottom-left"] { bottom: 20px; left: 20px; }
+    #Toast-4 .t4-viewport[data-position="top-right"] { top: 20px; right: 20px; flex-direction: column-reverse; }
+    #Toast-4 .t4-viewport[data-position="top-left"] { top: 20px; left: 20px; flex-direction: column-reverse; }
+
+    #Toast-4 .t4-item {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px 15px;
+      background: var(--t4-bg);
+      color: var(--t4-text);
+      border: 1px solid var(--t4-border);
+      border-left: 4px solid var(--t4-navy);
+      border-radius: var(--t4-radius);
+      box-shadow: var(--t4-shadow);
+    }
+
+    #Toast-4 .t4-item[data-type="success"] { border-left-color: var(--t4-success); }
+    #Toast-4 .t4-item[data-type="info"] { border-left-color: var(--t4-gold); }
+    #Toast-4 .t4-item[data-type="warning"] { border-left-color: var(--t4-warning); }
+    #Toast-4 .t4-item[data-type="error"] { border-left-color: var(--t4-error); }
+
+    #Toast-4 .t4-viewport .t4-item {
+      animation: t4SlideIn 0.25s ease-out forwards;
+    }
+
+    #Toast-4 .t4-viewport .t4-item.is-leaving {
+      animation: t4FadeOut 0.2s ease-in forwards;
+    }
+
+    #Toast-4 .t4-badge {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--t4-surface);
+      border: 1px solid var(--t4-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--t4-navy);
+      margin-top: 1px;
+    }
+
+    #Toast-4 .t4-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #Toast-4 .t4-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--t4-navy);
+    }
+
+    #Toast-4 .t4-msg {
+      margin: 3px 0 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--t4-muted);
+    }
+
+    #Toast-4 .t4-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    #Toast-4 .t4-close:hover {
+      color: var(--t4-navy);
+    }
+
+    #Toast-4 .t4-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      transform-origin: left;
+    }
+
+    #Toast-4 .t4-viewport .t4-progress {
+      animation: t4Shrink linear forwards;
+    }
+
+    #Toast-4 .t4-viewport .t4-item:hover .t4-progress {
+      animation-play-state: paused;
+    }
+
+    #Toast-4 .t4-showcase .t4-progress {
+      transform: scaleX(0.65);
+    }
+
+    #Toast-4 .t4-item[data-type="success"] .t4-progress { background: var(--t4-success); }
+    #Toast-4 .t4-item[data-type="info"] .t4-progress { background: var(--t4-gold); }
+    #Toast-4 .t4-item[data-type="warning"] .t4-progress { background: var(--t4-warning); }
+    #Toast-4 .t4-item[data-type="error"] .t4-progress { background: var(--t4-error); }
+
+    @keyframes t4SlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes t4FadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @keyframes t4Shrink {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    @media (max-width: 640px) {
+      #Toast-4 .t4-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #Toast-4 .t4-viewport {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+        left: 12px;
+        right: 12px;
+      }
+    }
+
+    /* ==========================================================================
+       MOBILE PREVIEW MIRROR (.is_mobile)
+       ========================================================================== */
+  </style>
+
+  <div class="t4-controls">
+    <div class="t4-trigger-group">
+      <button type="button" class="t4-trigger" data-variant="success">Wire Cleared</button>
+      <button type="button" class="t4-trigger" data-variant="info">Statement Ready</button>
+      <button type="button" class="t4-trigger" data-variant="warning">Auth Check</button>
+      <button type="button" class="t4-trigger" data-variant="error">Card Declined</button>
+    </div>
+
+    <select class="t4-pos-select" aria-label="Alert position">
+      <option value="bottom-right" selected>Bottom Right</option>
+      <option value="bottom-left">Bottom Left</option>
+      <option value="top-right">Top Right</option>
+      <option value="top-left">Top Left</option>
+    </select>
+  </div>
+
+  <div class="t4-showcase" aria-label="All banking toast states">
+    <p class="t4-showcase-label">Treasury Alert States</p>
+    <div class="t4-showcase-grid">
+      <div class="t4-item" data-type="success" role="status">
+        <span class="t4-badge" aria-hidden="true">✓</span>
+        <div class="t4-body">
+          <p class="t4-title">Wire Transfer Settled</p>
+          <p class="t4-msg">$18,500.00 credited to Checking ••4821.</p>
+        </div>
+        <button type="button" class="t4-close" aria-label="Close">&times;</button>
+        <span class="t4-progress"></span>
+      </div>
+
+      <div class="t4-item" data-type="info" role="status">
+        <span class="t4-badge" aria-hidden="true">i</span>
+        <div class="t4-body">
+          <p class="t4-title">Monthly Statement Posted</p>
+          <p class="t4-msg">October ledger PDF is ready for review.</p>
+        </div>
+        <button type="button" class="t4-close" aria-label="Close">&times;</button>
+        <span class="t4-progress"></span>
+      </div>
+
+      <div class="t4-item" data-type="warning" role="status">
+        <span class="t4-badge" aria-hidden="true">!</span>
+        <div class="t4-body">
+          <p class="t4-title">2FA Verification Required</p>
+          <p class="t4-msg">Approve login from new device in Zurich.</p>
+        </div>
+        <button type="button" class="t4-close" aria-label="Close">&times;</button>
+        <span class="t4-progress"></span>
+      </div>
+
+      <div class="t4-item" data-type="error" role="alert">
+        <span class="t4-badge" aria-hidden="true">✕</span>
+        <div class="t4-body">
+          <p class="t4-title">Transfer Blocked</p>
+          <p class="t4-msg">Daily outbound limit of $25,000 reached.</p>
+        </div>
+        <button type="button" class="t4-close" aria-label="Close">&times;</button>
+        <span class="t4-progress"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="t4-viewport" data-position="bottom-right" aria-live="polite" aria-atomic="false"></div>
+
+  <script>
+    (function () {
+      const root = document.querySelector('#Toast-4');
+      if (!root) return;
+
+      const viewport = root.querySelector('.t4-viewport');
+      const posSelect = root.querySelector('.t4-pos-select');
+      const triggers = root.querySelectorAll('.t4-trigger');
+
+      const presets = {
+        success: { badge: '✓', title: 'Wire Transfer Settled', message: '$18,500.00 credited to Checking ••4821.' },
+        info: { badge: 'i', title: 'Monthly Statement Posted', message: 'October ledger PDF is ready for review.' },
+        warning: { badge: '!', title: '2FA Verification Required', message: 'Approve login from new device in Zurich.' },
+        error: { badge: '✕', title: 'Transfer Blocked', message: 'Daily outbound limit of $25,000 reached.' }
+      };
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function createToast({ type = 'info', badge = 'i', title = '', message = '', duration = 4000 }) {
+        const el = document.createElement('div');
+        el.className = 't4-item';
+        el.dataset.type = type;
+        el.setAttribute('role', type === 'error' ? 'alert' : 'status');
+        el.innerHTML = `
+          <span class="t4-badge" aria-hidden="true">${escapeHTML(badge)}</span>
+          <div class="t4-body">
+            <p class="t4-title">${escapeHTML(title)}</p>
+            ${message ? `<p class="t4-msg">${escapeHTML(message)}</p>` : ''}
+          </div>
+          <button type="button" class="t4-close" aria-label="Dismiss">&times;</button>
+          <span class="t4-progress" style="animation-duration:${duration}ms;"></span>
+        `;
+
+        let remaining = duration;
+        let start = Date.now();
+        let timer = null;
+        let done = false;
+
+        function dismiss() {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          el.classList.add('is-leaving');
+          el.addEventListener('animationend', () => el.remove(), { once: true });
+        }
+
+        function startTimer() {
+          start = Date.now();
+          timer = setTimeout(dismiss, remaining);
+        }
+
+        function pauseTimer() {
+          clearTimeout(timer);
+          remaining -= Date.now() - start;
+        }
+
+        el.addEventListener('mouseenter', pauseTimer);
+        el.addEventListener('mouseleave', startTimer);
+        el.querySelector('.t4-close').addEventListener('click', dismiss);
+
+        viewport.appendChild(el);
+        startTimer();
+        return { dismiss };
+      }
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = presets[btn.dataset.variant] || presets.info;
+          createToast({ type: btn.dataset.variant, badge: p.badge, title: p.title, message: p.message, duration: 4000 });
+        });
+      });
+
+      posSelect.addEventListener('change', (e) => {
+        viewport.dataset.position = e.target.value;
+      });
+
+      root.showToast = createToast;
+    })();
+  </script>
+</div>

@@ -1,0 +1,41 @@
+<div class="loading" id="Split">
+    <style>
+        @keyframes Basic {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading#Split.pause,
+        .loading#Split.pause::before {
+            animation-play-state: paused;
+        }
+
+        .loading#Split {
+            --back: rgb(36, 64, 185);
+            --select: #6b85a5;
+            --dim: 50px;
+
+            border-radius: 50%;
+            width: var(--dim);
+            height: var(--dim);
+            border: 10px solid var(--back);
+            border-color: var(--back) transparent;
+
+            position: relative;
+            animation: Basic 1s infinite linear;
+        }
+
+        .loading#Split::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: calc(var(--dim) * 0.3);
+            height: calc(var(--dim) * 0.3);
+            border-radius: 50%;
+            background-color: var(--back);
+        }
+    </style>
+</div>
