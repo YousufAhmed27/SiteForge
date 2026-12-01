@@ -3,7 +3,7 @@
     navbar.classList.add("navbar");
     navbar.id = "Navbar";
     const loc = document.body.dataset.nav;
-    const isCat = document.body.dataset.page ? ".." : ".";
+    const isCat = document.body.dataset.error ? "/SiteForge" : (document.body.dataset.page ? ".." : ".");
     navbar.innerHTML = `
         <div class="nav-container">
             <a href="${isCat}/" class="logo">
