@@ -75,7 +75,7 @@
         try {
             let htmlContent = await SiteForge.getTemplateCode(currentTemplate.url);
 
-            const previewInjection = `<script src="${window.location.origin}/assets/js/templateMain.js"></script></body>`;
+            const previewInjection = `<script src="/SiteForge/assets/js/templateMain.js"></script></body>`;
 
             if (htmlContent.includes('</body>')) {
                 htmlContent = htmlContent.replace('</body>', previewInjection);
